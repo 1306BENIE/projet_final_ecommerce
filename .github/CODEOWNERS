@@ -1,0 +1,7 @@
+# Relecteurs demandés automatiquement sur chaque PR.
+# Ajoute les membres de l'équipe par partie du projet, par exemple :
+#   /dashboard/  @pseudo-front
+#   /backend/    @pseudo-back
+
+*              @1306BENIE
+/.github/      @1306BENIE

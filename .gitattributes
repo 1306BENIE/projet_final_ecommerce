@@ -1,0 +1,11 @@
+# Fins de ligne normalisées (LF) pour toute l'équipe, Windows comme Mac/Linux
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
