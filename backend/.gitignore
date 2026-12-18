@@ -1,0 +1,12 @@
+node_modules
+dist
+package-lock.json
+yarn.lock
+.DS_Store
+.vscode
+.idea
+.env
+.env.development.local
+
+.env.local
+.env.*.local
