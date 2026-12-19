@@ -5,30 +5,49 @@ import { FaEdit, FaImage, FaTrash } from "react-icons/fa";
 import { IoMdCloseCircle } from "react-icons/io";
 import { PropagateLoader } from "react-spinners";
 import { toast, Toaster } from "sonner";
-import { useNavigate } from "react-router-dom";
 import { OverrideStyle } from "../../utils/utils";
 import { useDispatch, useSelector } from "react-redux";
 import {
   categoryAdd,
+  get_category,
   messageClear,
 } from "../../store/Reducers/categoryReducer";
 
 const Category = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [parPage, setParPage] = useState(5);
+  const [searchValue, setSearchValue] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [show, setShow] = useState(false);
   const [imageShow, setImageShow] = useState("");
-  const { loader, errorMessage, successMessage } = useSelector(
-    (state) => state.category
-  );
+  const { loader, errorMessage, successMessage, categorys, totalCategory } =
+    useSelector((state) => state.category);
 
   const [state, setState] = useState({
     name: "",
     image: "",
   });
+
+  // Attend 400 ms après la dernière frappe avant de lancer la recherche.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchValue.trim());
+      setCurrentPage(1);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchValue]);
+
+  useEffect(() => {
+    dispatch(
+      get_category({
+        parPage,
+        page: currentPage,
+        searchValue: debouncedSearch,
+      })
+    );
+  }, [dispatch, parPage, currentPage, debouncedSearch]);
 
   const imageHandle = (e) => {
     let files = e.target.files;
@@ -55,11 +74,20 @@ const Category = () => {
     if (successMessage) {
       toast.success(successMessage);
       dispatch(messageClear());
-      setTimeout(() => {
-        navigate("/");
-      }, 2000);
+      // Réinitialise le formulaire et recharge la liste : la nouvelle
+      // catégorie apparaît en tête de la page 1.
+      setState({ name: "", image: "" });
+      setImageShow("");
+      setShow(false);
+      setSearchValue("");
+      setDebouncedSearch("");
+      if (currentPage === 1) {
+        dispatch(get_category({ parPage, page: 1, searchValue: "" }));
+      } else {
+        setCurrentPage(1);
+      }
     }
-  }, [errorMessage, successMessage, dispatch, navigate]);
+  }, [errorMessage, successMessage, dispatch, currentPage, parPage]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -80,8 +108,11 @@ const Category = () => {
           <div className="w-full p-4 bg-[#6a5fdf] rounded-md">
             <div className="flex justify-between items-center">
               <select
-                onChange={(e) => setParPage(parseInt(e.target.value))}
-                value={state.name}
+                onChange={(e) => {
+                  setParPage(parseInt(e.target.value, 10));
+                  setCurrentPage(1);
+                }}
+                value={parPage}
                 className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 
                 rounded-md text-[#d0d2d6]"
               >
@@ -95,6 +126,8 @@ const Category = () => {
               rounded-md text-[#d0d2d6]"
                 type="text"
                 placeholder="Recherche"
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
               />
             </div>
 
@@ -119,26 +152,35 @@ const Category = () => {
 
                 {/* Corps du tableau */}
                 <tbody className="text-sm text-[#d0d2d6] border-b border-slate-700">
-                  {[1, 2, 3].map((d, index) => (
-                    <tr key={index}>
+                  {categorys.length === 0 && (
+                    <tr>
+                      <td colSpan={4} className="py-6 px-4 text-center">
+                        {debouncedSearch
+                          ? `Aucune catégorie ne correspond à « ${debouncedSearch} »`
+                          : "Aucune catégorie pour le moment"}
+                      </td>
+                    </tr>
+                  )}
+                  {categorys.map((category, index) => (
+                    <tr key={category._id}>
                       <td
                         className="py-1 px-4 font-medium withespace-nowrap"
                       >
-                        {d}
+                        {(currentPage - 1) * parPage + index + 1}
                       </td>
                       <td
                         className="py-1 px-4 font-medium withespace-nowrap"
                       >
                         <img
-                          className="w-[45px] h-[45px]"
-                          src={`http://localhost:3000/images/category/${d}.jpg`}
-                          alt={`${d}`}
+                          className="w-[45px] h-[45px] object-cover rounded"
+                          src={category.image}
+                          alt={category.name}
                         />
                       </td>
                       <td
                         className="py-1 px-4 font-medium withespace-nowrap"
                       >
-                        T-Shirt
+                        {category.name}
                       </td>
                       <td
                         className="py-1 px-4 font-medium withespace-nowrap"
@@ -165,15 +207,17 @@ const Category = () => {
               </table>
             </div>
 
-            <div className="w-full flex justify-end mt-4 bottom-4 right-4">
-              <Pagination
-                pageNumber={currentPage}
-                setpageNumber={setCurrentPage}
-                totalItem={50}
-                parPage={parPage}
-                showItem={3}
-              />
-            </div>
+            {totalCategory > parPage && (
+              <div className="w-full flex justify-end mt-4 bottom-4 right-4">
+                <Pagination
+                  pageNumber={currentPage}
+                  setpageNumber={setCurrentPage}
+                  totalItem={totalCategory}
+                  parPage={parPage}
+                  showItem={3}
+                />
+              </div>
+            )}
           </div>
         </div>
 
