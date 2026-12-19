@@ -64,6 +64,7 @@ Le dashboard doit tourner sur le port **3000** : c'est la seule origine autoris�
 | `backend` | `npm run dev` | API avec rechargement automatique (nodemon) |
 | `backend` | `npm start` | API sans rechargement |
 | `backend` | `npm run check` | Vérifie la syntaxe de tous les fichiers JS |
+| `backend` | `npm test` | Tests de sécurité de l'API (authentification, rôles, validation) |
 | `backend` | `npm run reset:admin -- <email> <motDePasse>` | Réinitialise le mot de passe d'un admin |
 | `dashboard` | `npm start` | Serveur de développement React |
 | `dashboard` | `npm run lint` | Vérifie le code avec ESLint (0 avertissement toléré) |
