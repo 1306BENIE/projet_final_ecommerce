@@ -58,13 +58,11 @@ const Products = () => {
               {[1, 2, 3].map((d, index) => (
                 <tr key={index}>
                   <td
-                    scope="row"
                     className="py-1 px-4 font-medium withespace-nowrap"
                   >
                     {d}
                   </td>
                   <td
-                    scope="row"
                     className="py-1 px-4 font-medium withespace-nowrap"
                   >
                     <img
@@ -74,43 +72,36 @@ const Products = () => {
                     />
                   </td>
                   <td
-                    scope="row"
                     className="py-1 px-4 font-medium withespace-nowrap"
                   >
                     kaki-Men
                   </td>
                   <td
-                    scope="row"
                     className="py-1 px-4 font-medium withespace-nowrap"
                   >
                     T-Shirt
                   </td>
                   <td
-                    scope="row"
                     className="py-1 px-4 font-medium withespace-nowrap"
                   >
                     Puma
                   </td>
                   <td
-                    scope="row"
                     className="py-1 px-4 font-medium withespace-nowrap"
                   >
                     $232
                   </td>
                   <td
-                    scope="row"
                     className="py-1 px-4 font-medium withespace-nowrap"
                   >
                     15%
                   </td>
                   <td
-                    scope="row"
                     className="py-1 px-4 font-medium withespace-nowrap"
                   >
                     15
                   </td>
                   <td
-                    scope="row"
                     className="py-1 px-4 font-medium withespace-nowrap"
                   >
                     <div className="flex justify-start items-center gap-4">

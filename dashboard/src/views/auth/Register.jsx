@@ -51,7 +51,7 @@ const Register = () => {
       toast.error(errorMessage);
       dispatch(messageClear());
     }
-  }, [successMessage, errorMessage]);
+  }, [successMessage, errorMessage, dispatch, navigate]);
 
   return (
     <div className="min-w-screen min-h-screen flex justify-center items-center bg-[#cdcae9]">

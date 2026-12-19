@@ -11,7 +11,6 @@ const outerElementType = forwardRef((props, ref) => (
   <div ref={ref} onWheel={handleOnWheel} {...props} />
 ));
 const Payments = () => {
-  const array = [1, 2, 3, 4];
 
   const Row = ({ index, style }) => {
     return (

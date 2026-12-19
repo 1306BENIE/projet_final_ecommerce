@@ -47,7 +47,7 @@ const Login = () => {
         navigate("/");
       }, 2000);
     }
-  }, [errorMessage, successMessage]);
+  }, [errorMessage, successMessage, dispatch, navigate]);
 
   return (
     <div className="min-w-screen min-h-screen flex justify-center items-center bg-[#cdcae9]">

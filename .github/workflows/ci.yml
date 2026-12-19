@@ -41,8 +41,7 @@ jobs:
           cache: npm
           cache-dependency-path: dashboard/package-lock.json
       - run: npm ci
-      # CI=false : les avertissements ESLint existants ne bloquent pas encore le build.
-      # À passer à true une fois les avertissements corrigés.
+      # Tout avertissement ESLint fait échouer la CI.
+      - run: npm run lint
+      # GitHub Actions définit CI=true : le build échoue aussi au moindre avertissement.
       - run: npm run build
-        env:
-          CI: false

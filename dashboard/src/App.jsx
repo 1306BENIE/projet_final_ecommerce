@@ -16,14 +16,14 @@ const App = () => {
   useEffect(() => {
     const routes = getRoutes();
     // console.log(routes);
-    setAllRoutes([...allRoutes, routes]);
+    setAllRoutes([...publicRoutes, routes]);
   }, []);
 
   useEffect(() => {
     if (token) {
       dispatch(get_user_info());
     }
-  }, [token]);
+  }, [token, dispatch]);
 
   return <Router allRoutes={allRoutes} />;
 };

@@ -10,7 +10,6 @@ const outerElementType = forwardRef((props, ref) => (
 ));
 
 const PaymentRequest = () => {
-  const array = [1, 2, 3, 4];
 
   const Row = ({ index, style }) => {
     return (

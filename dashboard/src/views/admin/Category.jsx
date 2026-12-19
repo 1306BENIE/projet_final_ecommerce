@@ -18,7 +18,6 @@ const Category = () => {
   const navigate = useNavigate();
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [searchValue, setSearchValue] = useState("");
   const [parPage, setParPage] = useState(5);
   const [show, setShow] = useState(false);
   const [imageShow, setImageShow] = useState("");
@@ -60,7 +59,7 @@ const Category = () => {
         navigate("/");
       }, 2000);
     }
-  }, [errorMessage, successMessage]);
+  }, [errorMessage, successMessage, dispatch, navigate]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -123,13 +122,11 @@ const Category = () => {
                   {[1, 2, 3].map((d, index) => (
                     <tr key={index}>
                       <td
-                        scope="row"
                         className="py-1 px-4 font-medium withespace-nowrap"
                       >
                         {d}
                       </td>
                       <td
-                        scope="row"
                         className="py-1 px-4 font-medium withespace-nowrap"
                       >
                         <img
@@ -139,13 +136,11 @@ const Category = () => {
                         />
                       </td>
                       <td
-                        scope="row"
                         className="py-1 px-4 font-medium withespace-nowrap"
                       >
                         T-Shirt
                       </td>
                       <td
-                        scope="row"
                         className="py-1 px-4 font-medium withespace-nowrap"
                       >
                         <div className="flex justify-start items-center gap-4">
