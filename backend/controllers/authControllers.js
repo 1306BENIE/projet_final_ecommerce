@@ -1,121 +1,96 @@
-const bcrpty = require("bcrypt");
+const bcrypt = require("bcrypt");
 const adminModel = require("../models/adminModel");
 const sellerModel = require("../models/sellerModel");
 const sellerCustomerModel = require("../models/chat/sellerCustomerModel");
 const responseReturn = require("../utiles/response");
 const createToken = require("../utiles/tokenCreate");
+const { setAuthCookie, clearAuthCookie } = require("../utiles/authCookie");
+
+// Message unique pour email inconnu ET mauvais mot de passe : on ne révèle pas
+// quels comptes existent.
+const INVALID_CREDENTIALS = "Email ou mot de passe incorrect";
+
+// Hash factice comparé quand l'email est inconnu, pour que la réponse prenne
+// le même temps que pour un compte existant (évite de deviner les emails au chronomètre).
+const DUMMY_HASH = bcrypt.hashSync("dummy-password-for-timing", 10);
+
+// Données publiques renvoyées au front (jamais le mot de passe).
+const publicUser = (user) => ({
+  _id: user._id,
+  name: user.name,
+  email: user.email,
+  role: user.role,
+  image: user.image,
+  ...(user.role === "seller" && {
+    status: user.status,
+    payment: user.payment,
+    shopInfo: user.shopInfo,
+  }),
+});
+
+const login = async (Model, req, res) => {
+  const { email, password } = req.body;
+  const user = await Model.findOne({ email }).select("+password");
+  const isMatch = await bcrypt.compare(password, user ? user.password : DUMMY_HASH);
+  if (!user || !isMatch) {
+    return responseReturn(res, 401, { error: INVALID_CREDENTIALS });
+  }
+  const token = await createToken({ id: user._id, role: user.role });
+  setAuthCookie(res, token);
+  return responseReturn(res, 200, {
+    message: "Connexion réussie !",
+    userInfo: publicUser(user),
+  });
+};
 
 class authControllers {
-  admin_login = async (req, res) => {
-    const { email, password } = req.body;
-    try {
-      const admin = await adminModel.findOne({ email }).select("+password");
-      // console.log(admin);
-      if (!admin) {
-        return responseReturn(res, 404, {
-          error: "Email incorrect !",
-        });
-      }
-      const isMatch = await bcrpty.compare(password, admin.password);
-      // console.log(isMatch);
-      if (!isMatch) {
-        return responseReturn(res, 404, {
-          error: "Mot de passe incorrect !",
-        });
-      }
-      const token = await createToken({
-        id: admin._id,
-        role: admin.role,
-      });
-      res.cookie("accessToken", token, {
-        expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-      });
-      responseReturn(res, 200, { token, message: "Connexion réussie !" });
-    } catch (error) {
-      responseReturn(res, 500, { error: error.message });
-    }
-  };
+  admin_login = (req, res) => login(adminModel, req, res);
 
-  // End Method
-  seller_login = async (req, res) => {
-    const { email, password } = req.body;
-    try {
-      const seller = await sellerModel.findOne({ email }).select("+password");
-      // console.log(seller);
-      if (!seller) {
-        return responseReturn(res, 404, {
-          error: "Email incorrect !",
-        });
-      }
-      const isMatch = await bcrpty.compare(password, seller.password);
-      // console.log(isMatch);
-      if (!isMatch) {
-        return responseReturn(res, 404, {
-          error: "Mot de passe incorrect !",
-        });
-      }
-      const token = await createToken({
-        id: seller._id,
-        role: seller.role,
-      });
-      res.cookie("accessToken", token, {
-        expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-      });
-      responseReturn(res, 200, { token, message: "Connexion réussie !" });
-    } catch (error) {
-      responseReturn(res, 500, { error: error.message });
-    }
-  };
-
-  // End method
+  seller_login = (req, res) => login(sellerModel, req, res);
 
   seller_register = async (req, res) => {
     const { name, email, password } = req.body;
-    try {
-      const getUser = await sellerModel.findOne({ email });
-      if (getUser) {
-        responseReturn(res, 404, { error: "Email exist déjà" });
-      } else {
-        const seller = await sellerModel.create({
-          name,
-          email,
-          password: await bcrpty.hash(password, 10),
-          method: "manually",
-          shopInfo: {},
-        });
-        await sellerCustomerModel.create({
-          myId: seller.id,
-        });
-        const token = await createToken({
-          id: seller.id,
-          role: seller.role,
-        });
-        res.cookie("accessToken", token, {
-          expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-        });
-        responseReturn(res, 201, {
-          token,
-          message: "Enregistrer avec success",
-        });
-      }
-    } catch (error) {
-      console.log("Error : ", error.message);
+    if (await sellerModel.exists({ email })) {
+      return responseReturn(res, 409, { error: "Un compte existe déjà avec cet email" });
     }
+    let seller;
+    try {
+      seller = await sellerModel.create({
+        name,
+        email,
+        password: await bcrypt.hash(password, 10),
+        method: "manually",
+      });
+    } catch (error) {
+      // Deux inscriptions simultanées : l'index unique sur l'email tranche.
+      if (error.code === 11000) {
+        return responseReturn(res, 409, { error: "Un compte existe déjà avec cet email" });
+      }
+      throw error;
+    }
+    await sellerCustomerModel.create({ myId: seller.id });
+    const token = await createToken({ id: seller.id, role: seller.role });
+    setAuthCookie(res, token);
+    return responseReturn(res, 201, {
+      message: "Inscription réussie !",
+      userInfo: publicUser(seller),
+    });
   };
 
   getUser = async (req, res) => {
-    const { id, role } = req;
-    try {
-      if (role == "admin") {
-        const user = await adminModel.findById(id);
-        responseReturn(res, 200, { userInfo: user });
-      } else {
-        const seller = await sellerModel.findById(id);
-        responseReturn(res, 200, { userInfo: seller });
-      }
-    } catch (error) {
-      responseReturn(res, 500, { error: error.message });
+    const Model = req.role === "admin" ? adminModel : sellerModel;
+    const user = await Model.findById(req.id);
+    if (!user) {
+      // Compte supprimé depuis l'émission du jeton : la session n'est plus valide.
+      clearAuthCookie(res);
+      return responseReturn(res, 401, { error: "Session invalide, veuillez vous reconnecter" });
     }
+    return responseReturn(res, 200, { userInfo: publicUser(user) });
+  };
+
+  logout = (req, res) => {
+    clearAuthCookie(res);
+    return responseReturn(res, 200, { message: "Déconnexion réussie" });
   };
 }
 

@@ -1,63 +1,56 @@
-const formidable = require("formidable");
 const responseReturn = require("../../utiles/response");
-const cloudinary = require("cloudinary").v2;
+const cloudinary = require("../../utiles/cloudinary");
+const { parseImageForm, removeTempFile, slugify } = require("../../utiles/upload");
 const categoryModel = require("../../models/categoryModel");
 
 class categoryController {
+  // POST /api/category-add (multipart : name, image) — admin
   add_category = async (req, res) => {
-    const form = formidable();
-    form.parse(req, async (err, fields, files) => {
-      if (err) {
-        return responseReturn(res, 400, { error: "Quelque chose s'est mal passé" });
-      }
-      let { name } = fields;
-      let { image } = files;
-      name = (name || "").trim();
+    let fields, files;
+    try {
+      ({ fields, files } = await parseImageForm(req));
+    } catch (error) {
+      return responseReturn(res, error.status || 400, { error: error.message });
+    }
+
+    const { image } = files;
+    try {
+      const name = typeof fields.name === "string" ? fields.name.trim() : "";
       if (!name || !image) {
         return responseReturn(res, 400, {
-          error: "Le nom et l'image de la catégorie sont obligatoires",
+          error: "Le nom et une image (JPEG, PNG, WebP ou GIF) sont obligatoires",
         });
       }
-      const slug = name.split(" ").join("-").toLowerCase();
+      if (name.length > 50) {
+        return responseReturn(res, 400, { error: "Nom trop long (50 caractères maximum)" });
+      }
+      const slug = slugify(name);
+      if (!slug) {
+        return responseReturn(res, 400, { error: "Le nom doit contenir des lettres ou des chiffres" });
+      }
+      if (await categoryModel.exists({ slug })) {
+        return responseReturn(res, 409, { error: "Cette catégorie existe déjà" });
+      }
 
-      cloudinary.config({
-        cloud_name: process.env.CLOUDINARY_NAME,
-        api_key: process.env.CLOUDINARY_API_KEY,
-        api_secret: process.env.CLOUDINARY_API_SECRET,
-        secure: true,
-      });
-      try {
-        const result = await cloudinary.uploader.upload(image.filepath, {
-          folder: "categorys",
-        });
-        if (result) {
-          const category = await categoryModel.create({
-            name,
-            slug,
-            image: result.url,
-          });
-          responseReturn(res, 201, {
-            category,
-            message: "Catégorie ajoutée avec succès",
-          });
-        } else {
-          responseReturn(res, 404, {
-            error: "L'image n'a pas été téléchargée",
-          });
-        }
-      } catch (error) {
-        return responseReturn(res, 500, {
-          error: "Internal server error",
-        });
+      const result = await cloudinary.uploader.upload(image.filepath, { folder: "categorys" });
+      const category = await categoryModel.create({ name, slug, image: result.secure_url });
+      return responseReturn(res, 201, { category, message: "Catégorie ajoutée avec succès" });
+    } catch (error) {
+      if (error.code === 11000) {
+        return responseReturn(res, 409, { error: "Cette catégorie existe déjà" });
       }
-    });
+      throw error; // → gestionnaire d'erreurs central (500 générique)
+    } finally {
+      await removeTempFile(image);
+    }
   };
 
-  // GET /api/category-get?page=1&parPage=5&searchValue=chaus
+  // GET /api/category-get?page=1&parPage=5&searchValue=chaus — admin, vendeur
   get_category = async (req, res) => {
     const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
     const parPage = Math.min(Math.max(parseInt(req.query.parPage, 10) || 5, 1), 50);
-    const searchValue = (req.query.searchValue || "").trim();
+    // ?searchValue=a&searchValue=b donne un tableau : on n'accepte qu'une chaîne.
+    const searchValue = typeof req.query.searchValue === "string" ? req.query.searchValue.trim() : "";
 
     // Recherche partielle, insensible à la casse ; les caractères spéciaux sont échappés.
     const filter = searchValue
@@ -69,21 +62,17 @@ class categoryController {
         }
       : {};
 
-    try {
-      const [categorys, totalCategory] = await Promise.all([
-        categoryModel
-          .find(filter)
-          // _id départage les dates identiques : sans lui, une catégorie peut
-          // apparaître sur deux pages et une autre sur aucune.
-          .sort({ createdAt: -1, _id: -1 })
-          .skip((page - 1) * parPage)
-          .limit(parPage),
-        categoryModel.countDocuments(filter),
-      ]);
-      responseReturn(res, 200, { categorys, totalCategory });
-    } catch (error) {
-      responseReturn(res, 500, { error: "Internal server error" });
-    }
+    const [categorys, totalCategory] = await Promise.all([
+      categoryModel
+        .find(filter)
+        // _id départage les dates identiques : sans lui, une catégorie peut
+        // apparaître sur deux pages et une autre sur aucune.
+        .sort({ createdAt: -1, _id: -1 })
+        .skip((page - 1) * parPage)
+        .limit(parPage),
+      categoryModel.countDocuments(filter),
+    ]);
+    return responseReturn(res, 200, { categorys, totalCategory });
   };
 }
 

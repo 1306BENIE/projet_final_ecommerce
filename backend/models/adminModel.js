@@ -5,14 +5,19 @@ const adminSchema = new Schema(
     name: {
       type: String,
       required: true,
+      trim: true,
     },
     email: {
       type: String,
       required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
     },
     password: {
       type: String,
       required: true,
+      select: false, // jamais renvoyé, sauf .select("+password") explicite
     },
     image: {
       type: String,
@@ -20,6 +25,7 @@ const adminSchema = new Schema(
     },
     role: {
       type: String,
+      enum: ["admin"],
       default: "admin",
     },
   },

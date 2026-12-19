@@ -13,6 +13,7 @@ Ce document décrit comment l'équipe travaille sur le projet. Lis-le en entier 
 7. [Mettre en production (develop → main)](#7-mettre-en-production-develop--main)
 8. [Corriger un bug en production (hotfix)](#8-corriger-un-bug-en-production-hotfix)
 9. [Règles d'or](#9-règles-dor)
+10. [Définition de « terminé »](#10-définition-de--terminé-)
 
 ---
 
@@ -188,3 +189,26 @@ git switch -c hotfix/backend-crash-paiement
 3. **Jamais de `git push --force`** sur une branche partagée.
 4. **Une tâche = une issue = une branche = une PR.**
 5. **Si ça casse `develop`, on répare en priorité.**
+
+## 10. Définition de « terminé »
+
+Une fonctionnalité n'est mergée dans `develop` que si **toutes** les cases sont cochées. Le projet de référence du cours sert de cahier des charges (quoi construire), jamais de code à copier tel quel.
+
+### Backend
+
+- [ ] **Authentification** : chaque route privée passe par `authMiddleware`.
+- [ ] **Rôle** : chaque route réservée passe par `requireRole("admin" | "seller" | ...)`.
+- [ ] **Propriétaire** : toute lecture ou modification d'une donnée filtre sur son propriétaire (`{ _id, sellerId: req.id }`). L'identité vient **toujours** de `req.id`, jamais du body ni de l'URL.
+- [ ] **Validation** : le body est validé par un schéma zod (`validate(schema)`) ; les paramètres de requête sont bornés (pagination ≤ 50).
+- [ ] **Argent** : les montants sont calculés par le serveur à partir de la base, en centimes entiers ; un paiement n'est validé que par le webhook Stripe signé.
+- [ ] **Données** : identifiants en `ObjectId` avec `ref`, statuts en `enum`, index uniques là où un doublon serait une erreur, modifications de stock atomiques (`$inc` conditionnel).
+- [ ] **Erreurs** : codes HTTP corrects (400, 401, 403, 404, 409) ; aucune erreur interne renvoyée au client (le gestionnaire central s'en charge).
+- [ ] **Tests** : `npm test` couvre au minimum les refus d'accès (401, 403) et la validation (400) des nouvelles routes.
+
+### Dashboard et boutique
+
+- [ ] `npm run lint` passe (0 avertissement) et `CI=true npm run build` compile.
+- [ ] États **chargement**, **erreur** et **vide** gérés sur chaque écran qui appelle l'API.
+- [ ] Aucune URL en dur : `api` pour l'API, chemins relatifs pour les images.
+- [ ] Écouteurs (socket, timers, `URL.createObjectURL`) nettoyés au démontage.
+- [ ] Testé dans le navigateur, console sans erreur.
