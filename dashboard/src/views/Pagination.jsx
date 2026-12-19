@@ -11,24 +11,19 @@ const Pagination = ({
   parPage,
   showItem,
 }) => {
-  let totalPage = Math.ceil(totalItem / parPage);
-  let startPage = pageNumber;
+  const totalPage = Math.max(1, Math.ceil(totalItem / parPage));
 
-  let dif = totalPage - pageNumber;
-
-  if (dif <= showItem) {
-    startPage = totalPage - showItem;
-  }
-
-  let endPage = startPage < 0 ? showItem : showItem + startPage;
-
-  if (startPage <= 0) {
-    startPage = 1;
-  }
+  // Fenêtre de `showItem` numéros centrée sur la page courante,
+  // sans jamais dépasser la première ni la dernière page.
+  const startPage = Math.max(
+    1,
+    Math.min(pageNumber - Math.floor(showItem / 2), totalPage - showItem + 1)
+  );
+  const endPage = Math.min(totalPage, startPage + showItem - 1);
 
   const createBtn = () => {
     const btns = [];
-    for (let i = startPage; i < endPage; i++) {
+    for (let i = startPage; i <= endPage; i++) {
       btns.push(
         <li
           key={i}
