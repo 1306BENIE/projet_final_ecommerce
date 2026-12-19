@@ -3,27 +3,22 @@ import Router from "./router/Router";
 import "./App.css";
 import publicRoutes from "./router/routes/publicRoutes";
 import getRoutes from "./router/routes";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { get_user_info } from "./store/Reducers/authReducer";
 
 const App = () => {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.auth);
-
   const [allRoutes, setAllRoutes] = useState([...publicRoutes]);
-  // console.log(allRoutes)
 
   useEffect(() => {
     const routes = getRoutes();
-    // console.log(routes);
     setAllRoutes([...publicRoutes, routes]);
   }, []);
 
+  // Au démarrage, on demande au serveur si une session (cookie) est active.
   useEffect(() => {
-    if (token) {
-      dispatch(get_user_info());
-    }
-  }, [token, dispatch]);
+    dispatch(get_user_info());
+  }, [dispatch]);
 
   return <Router allRoutes={allRoutes} />;
 };

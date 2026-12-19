@@ -47,7 +47,7 @@ const OrdersDetails = () => {
                   <div className="flex gap-3 text-md">
                     <img
                       className="w-[50px] h-[50px]"
-                      src="http://localhost:3000/images/category/1.jpg"
+                      src="/images/category/1.jpg"
                       alt="category"
                     />
                     <div>
@@ -67,7 +67,7 @@ const OrdersDetails = () => {
                   <div className="flex gap-3 text-md">
                     <img
                       className="w-[50px] h-[50px]"
-                      src="http://localhost:3000/images/category/1.jpg"
+                      src="/images/category/1.jpg"
                       alt="category"
                     />
                     <div>
@@ -87,7 +87,7 @@ const OrdersDetails = () => {
                   <div className="flex gap-3 text-md">
                     <img
                       className="w-[50px] h-[50px]"
-                      src="http://localhost:3000/images/category/1.jpg"
+                      src="/images/category/1.jpg"
                       alt="category"
                     />
                     <div>

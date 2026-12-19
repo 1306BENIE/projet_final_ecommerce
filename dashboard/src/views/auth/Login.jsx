@@ -5,7 +5,7 @@ import { FaFacebook } from "react-icons/fa";
 import { OverrideStyle } from "../../utils/utils";
 import { useDispatch, useSelector } from "react-redux";
 import { PropagateLoader } from "react-spinners";
-import { toast, Toaster } from "sonner";
+import { toast } from "sonner";
 import { seller_login, messageClear } from "../../store/Reducers/authReducer";
 import { useNavigate } from "react-router-dom";
 
@@ -43,15 +43,12 @@ const Login = () => {
     if (successMessage) {
       toast.success(successMessage);
       dispatch(messageClear());
-      setTimeout(() => {
-        navigate("/");
-      }, 2000);
+      navigate("/", { replace: true });
     }
   }, [errorMessage, successMessage, dispatch, navigate]);
 
   return (
     <div className="min-w-screen min-h-screen flex justify-center items-center bg-[#cdcae9]">
-      <Toaster position="top-right" richColors />
       <div className="w-[450px] text-white p-2">
         <div className="bg-[#6968d1] p-4 rounded-md">
           <h2 className="text-xl mb-4 font-bold">
@@ -92,7 +89,7 @@ const Login = () => {
 
             <button
               disabled={loader ? true : false}
-              className="bg-slate-800 w-full p-2 hover:shadow-blue-300/ hover:shadow-lg text-white rounded-md px-7
+              className="bg-slate-800 w-full p-2 hover:shadow-blue-300/50 hover:shadow-lg text-white rounded-md px-7
             py-2 text-xl font-bold mb-3"
             >
               {loader ? (

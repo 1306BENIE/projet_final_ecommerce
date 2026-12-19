@@ -66,10 +66,7 @@ const EditProduct = () => {
   const [imageShow, setImageShow] = useState([]);
 
   const changeImage = (img, files) => {
-    if (files.length > 0) {
-      console.log(img);
-      console.log(files[0]);
-    }
+    // Remplacement d'image : branché à l'API avec la gestion des produits (phase 2).
   };
 
   useEffect(() => {
@@ -83,9 +80,9 @@ const EditProduct = () => {
     });
     setCategory("Mobile");
     setImageShow([
-      "http://localhost:3000/images/admin.jpg",
-      "http://localhost:3000/images/demo.jpg",
-      "http://localhost:3000/images/seller.png",
+      "/images/admin.jpg",
+      "/images/demo.jpg",
+      "/images/seller.png",
     ]);
   }, []);
 
@@ -168,9 +165,10 @@ const EditProduct = () => {
                   </div>
 
                   <div className="pt-14"></div>
-                  <div className="flex justify-start items-start flex-col h-[200px] overflow-x-scrool">
-                    {allCategory.map((c, i) => (
+                  <div className="flex justify-start items-start flex-col h-[200px] overflow-y-auto">
+                    {allCategory.map((c) => (
                       <span
+                        key={c.name}
                         className={`px-4 py-2 hover:bg-indigo-500 hover:text-white hover:shadow-lg w-full cursor-pointer
                           ${category === c.name && "bg-indigo-500"}`}
                         onClick={() => {
@@ -250,7 +248,7 @@ const EditProduct = () => {
             <div className="grid lg:grid-cols-4 grid-cols-1 md:grid-cols-3 sm:grid-cols-2 sm:gap-4 md:gap-4 gap-3 w-full mb-4 text-[#d0d2d6]"></div>
             <div className="flex gap-4">
               {imageShow.map((img, i) => (
-                <label htmlFor={i}>
+                <label key={i} htmlFor={i}>
                   <img className="h-[150px] w-[250px]" src={img} alt="" />
                   <input
                     onChange={(e) => changeImage(img, e.target.files)}

@@ -19,7 +19,7 @@ const Profile = () => {
                   className="h-[150px] w-[200px] cursor-pointer relative p-3 overflow-hidden"
                   htmlFor="img"
                 >
-                  <img src="http://localhost:3000/images/demo.jpg" alt="demo" />
+                  <img src="/images/demo.jpg" alt="demo" />
 
                   {!loader && (
                     <div className="bg-slate-600 top-0 left-0 opacity-70 w-full h-full absolute flex justify-center items-center z-20">

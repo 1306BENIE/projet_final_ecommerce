@@ -1,5 +1,4 @@
 import React, { lazy } from "react";
-const Home = lazy(() => import("../../views/Home"));
 const SellerDashboard = lazy(() =>
   import("../../views/seller/SellerDashboard")
 );
@@ -21,11 +20,6 @@ const Pending = lazy(() => import("../../views/Pending"));
 const Deactive = lazy(() => import("../../views/Deactive"));
 
 const sellerRoutes = [
-  {
-    path: "/",
-    element: <Home />,
-    visibility: ["admin", "seller"],
-  },
   {
     path: "/seller/account-pending",
     element: <Pending />,
@@ -103,10 +97,12 @@ const sellerRoutes = [
     visibility: ["active", "deactive", "pending"],
   },
   {
+    // Accessible aux vendeurs en attente : ils doivent pouvoir compléter les
+    // informations de leur boutique pour être validés par l'admin.
     path: "/seller/dashboard/profile",
     element: <Profile />,
     role: "seller",
-    status: "active",
+    visibility: ["active", "deactive", "pending"],
   },
 ];
 

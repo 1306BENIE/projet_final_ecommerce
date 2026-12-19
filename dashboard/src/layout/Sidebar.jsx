@@ -1,11 +1,22 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { BiLogOutCircle } from "react-icons/bi";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "sonner";
 import getNav from "../Navigation/index";
+import { logout } from "../store/Reducers/authReducer";
 
 const Sidebar = ({ showSidebar, setShowSidebar }) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { role } = useSelector((state) => state.auth);
+
+  const handleLogout = async () => {
+    const loginPage = role === "admin" ? "/admin/login" : "/login";
+    await dispatch(logout());
+    toast.success("Vous êtes déconnecté");
+    navigate(loginPage, { replace: true });
+  };
 
   const { pathname } = useLocation();
   const [allNav, setAllNav] = useState([]);
@@ -22,7 +33,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
         onClick={() => setShowSidebar(false)}
         className={`fixed duration-200 ${
           !showSidebar ? "invisible" : "visible"
-        } w-screen h-screen bg-[#8cbce780 ] top-0 left-0 z-10`}
+        } w-screen h-screen bg-[#8cbce780] top-0 left-0 z-10`}
       ></div>
 
       <div
@@ -33,7 +44,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
           <Link to="/" className="w-[180px] h-[50px]">
             <img
               className="w-full h-full"
-              src="http://localhost:3000/images/logo.png"
+              src="/images/logo.png"
               alt="Logo"
             />
           </Link>
@@ -59,6 +70,8 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
             ))}
             <li>
               <button
+                type="button"
+                onClick={handleLogout}
                 className="text-[#030811] font-bold duration-200 px-[12px]  py-[9px] rounded-sm flex
                 justify-start items-center gap-[12px] hover:pl-4 transition-all w-full mb-1"
               >

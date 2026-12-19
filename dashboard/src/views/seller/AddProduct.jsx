@@ -186,9 +186,10 @@ const AddProduct = () => {
                   </div>
 
                   <div className="pt-14"></div>
-                  <div className="flex justify-start items-start flex-col h-[200px] overflow-x-scrool">
-                    {allCategory.map((c, i) => (
+                  <div className="flex justify-start items-start flex-col h-[200px] overflow-y-auto">
+                    {allCategory.map((c) => (
                       <span
+                        key={c.name}
                         className={`px-4 py-2 hover:bg-indigo-500 hover:text-white hover:shadow-lg w-full cursor-pointer
                           ${category === c.name && "bg-indigo-500"}`}
                         onClick={() => {
@@ -267,7 +268,7 @@ const AddProduct = () => {
 
             <div className="grid lg:grid-cols-4 grid-cols-1 md:grid-cols-3 sm:grid-cols-2 sm:gap-4 md:gap-4 gap-3 w-full mb-4 text-[#d0d2d6]">
               {imageShow.map((img, i) => (
-                <div className="h-[180px] relative">
+                <div key={i} className="h-[180px] relative">
                   <label htmlFor={i}>
                     <img
                       className="w-full h-full rounded-sm"
