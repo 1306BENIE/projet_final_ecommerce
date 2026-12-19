@@ -5,10 +5,14 @@ const sellerSchema = new Schema(
     name: {
       type: String,
       required: true,
+      trim: true,
     },
     email: {
       type: String,
       required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
     },
     password: {
       type: String,
@@ -17,14 +21,17 @@ const sellerSchema = new Schema(
     },
     role: {
       type: String,
+      enum: ["seller"],
       default: "seller",
     },
     status: {
       type: String,
+      enum: ["pending", "active", "deactive"],
       default: "pending",
     },
     payment: {
       type: String,
+      enum: ["inactive", "active"],
       default: "inactive",
     },
     method: {
@@ -37,7 +44,7 @@ const sellerSchema = new Schema(
     },
     shopInfo: {
       type: Object,
-      required: {},
+      default: {},
     },
   },
   { timestamps: true }

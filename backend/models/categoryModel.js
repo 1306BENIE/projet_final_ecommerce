@@ -5,6 +5,8 @@ const categorySchema = new Schema(
     name: {
       type: String,
       required: true,
+      trim: true,
+      maxlength: 50,
     },
     image: {
       type: String,
@@ -13,6 +15,7 @@ const categorySchema = new Schema(
     slug: {
       type: String,
       required: true,
+      unique: true,
     },
   },
   { timestamps: true }
