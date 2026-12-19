@@ -8,4 +8,29 @@ cloudinary.config({
   secure: true,
 });
 
-module.exports = cloudinary;
+// Envoie un fichier local vers Cloudinary. Renvoie l'URL HTTPS et l'identifiant.
+const uploadImage = async (filepath, folder) => {
+  const result = await cloudinary.uploader.upload(filepath, { folder });
+  return { url: result.secure_url, publicId: result.public_id };
+};
+
+// Retrouve l'identifiant Cloudinary depuis une URL (images enregistrées avant
+// l'ajout du champ imagePublicId).
+// https://res.cloudinary.com/x/image/upload/v123/categorys/abc.jpg → "categorys/abc"
+const publicIdFromUrl = (url) => {
+  const match = /\/upload\/(?:v\d+\/)?(.+?)\.[a-z0-9]+$/i.exec(url || "");
+  return match ? match[1] : null;
+};
+
+// Supprime une image sans faire échouer la requête : la donnée en base est la
+// source de vérité, une image orpheline est un moindre mal qu'une erreur 500.
+const destroyImage = async (publicId) => {
+  if (!publicId) return;
+  try {
+    await cloudinary.uploader.destroy(publicId);
+  } catch (error) {
+    console.error(`Suppression Cloudinary impossible (${publicId}) :`, error.message);
+  }
+};
+
+module.exports = { cloudinary, uploadImage, destroyImage, publicIdFromUrl };

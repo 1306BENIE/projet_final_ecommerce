@@ -6,21 +6,34 @@ const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 // Lit un formulaire multipart contenant des images (5 Mo max, types image uniquement).
 // Résout { fields, files } ; rejette avec une erreur `status` 400 si le fichier est refusé.
+const badRequest = (message) => Object.assign(new Error(message), { status: 400 });
+
 const parseImageForm = (req) =>
   new Promise((resolve, reject) => {
+    // Un fichier refusé doit produire une erreur explicite : l'ignorer en
+    // silence ferait croire à l'utilisateur que son image a été enregistrée.
+    let rejectedFile = false;
     const form = formidable({
       maxFileSize: MAX_IMAGE_SIZE,
-      filter: ({ mimetype }) => IMAGE_TYPES.includes(mimetype),
+      filter: ({ mimetype, originalFilename }) => {
+        const accepted = IMAGE_TYPES.includes(mimetype);
+        if (!accepted && originalFilename) rejectedFile = true;
+        return accepted;
+      },
     });
     form.parse(req, (err, fields, files) => {
       if (err) {
-        const error = new Error(
-          err.httpCode === 413 || /maxFileSize/i.test(err.message)
-            ? "Image trop volumineuse (5 Mo maximum)"
-            : "Formulaire invalide"
+        return reject(
+          badRequest(
+            err.httpCode === 413 || /maxFileSize/i.test(err.message)
+              ? "Image trop volumineuse (5 Mo maximum)"
+              : "Formulaire invalide"
+          )
         );
-        error.status = 400;
-        return reject(error);
+      }
+      if (rejectedFile) {
+        Object.values(files).forEach(removeTempFile);
+        return reject(badRequest("Format d'image non accepté (JPEG, PNG, WebP ou GIF)"));
       }
       resolve({ fields, files });
     });
