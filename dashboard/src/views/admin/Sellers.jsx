@@ -69,51 +69,51 @@ const Sellers = () => {
               {[1, 2, 3].map((d, index) => (
                 <tr key={index}>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     {d}
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     <img
                       className="w-[45px] h-[45px]"
-                      src={`http://localhost:3000/images/category/${d}.jpg`}
+                      src={`/images/category/${d}.jpg`}
                       alt={`${d}`}
                     />
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     BENIE SYLVESTRE
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     Anidassor
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     <span>Pending</span>
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     sylvestrebenie@gmail.com
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     Gontougo
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     Tankéssé
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     <div className="flex justify-start items-center gap-4">
                       <Link

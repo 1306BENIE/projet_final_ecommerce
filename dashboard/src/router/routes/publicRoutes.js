@@ -10,7 +10,6 @@ const publicRoutes = [
   {
     path: "/",
     element: <Home />,
-    ability: ["admin", "seller"],
   },
   {
     path: "/login",

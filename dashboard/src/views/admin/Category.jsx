@@ -4,7 +4,7 @@ import Pagination from "../Pagination";
 import { FaEdit, FaImage, FaTrash } from "react-icons/fa";
 import { IoMdCloseCircle } from "react-icons/io";
 import { PropagateLoader } from "react-spinners";
-import { toast, Toaster } from "sonner";
+import { toast } from "sonner";
 import { OverrideStyle } from "../../utils/utils";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -91,7 +91,6 @@ const Category = () => {
 
   return (
     <div className="px-2 lg:px-7 pt-5">
-      <Toaster position="top-right" richColors />
       <div className="flex lg:hidden justify-between items-center mb-5 p-4 bg-[#6a5fdf] rounded-md">
         <h1 className="text-[#d0d2d6] font-semibold text-lg">Catégorie</h1>
         <button
@@ -164,12 +163,12 @@ const Category = () => {
                   {categorys.map((category, index) => (
                     <tr key={category._id}>
                       <td
-                        className="py-1 px-4 font-medium withespace-nowrap"
+                        className="py-1 px-4 font-medium whitespace-nowrap"
                       >
                         {(currentPage - 1) * parPage + index + 1}
                       </td>
                       <td
-                        className="py-1 px-4 font-medium withespace-nowrap"
+                        className="py-1 px-4 font-medium whitespace-nowrap"
                       >
                         <img
                           className="w-[45px] h-[45px] object-cover rounded"
@@ -178,12 +177,12 @@ const Category = () => {
                         />
                       </td>
                       <td
-                        className="py-1 px-4 font-medium withespace-nowrap"
+                        className="py-1 px-4 font-medium whitespace-nowrap"
                       >
                         {category.name}
                       </td>
                       <td
-                        className="py-1 px-4 font-medium withespace-nowrap"
+                        className="py-1 px-4 font-medium whitespace-nowrap"
                       >
                         <div className="flex justify-start items-center gap-4">
                           <Link

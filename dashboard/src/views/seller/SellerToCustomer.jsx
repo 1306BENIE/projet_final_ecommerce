@@ -32,7 +32,7 @@ const SellerToCustomer = () => {
                 <div className="relative">
                   <img
                     className="w-[38px] h-[38px] border-white border-2 max-w-[38px] p-[2x] rounded-full"
-                    src="http://localhost:3000/images/admin.jpg"
+                    src="/images/admin.jpg"
                     alt="admin"
                   />
                   <div className="w-[10px] h-[10px] rounded-full right-0 bottom-0 absolute bg-green-500"></div>
@@ -51,7 +51,7 @@ const SellerToCustomer = () => {
                 <div className="relative">
                   <img
                     className="w-[38px] h-[38px] border-white border-2 max-w-[38px] p-[2x] rounded-full"
-                    src="http://localhost:3000/images/admin.jpg"
+                    src="/images/admin.jpg"
                     alt="admin"
                   />
                   <div className="w-[10px] h-[10px] rounded-full right-0 bottom-0 absolute bg-green-500"></div>
@@ -72,7 +72,7 @@ const SellerToCustomer = () => {
                 <div className="relative">
                   <img
                     className="w-[38px] h-[38px] border-white border-2 max-w-[38px] p-[2x] rounded-full"
-                    src="http://localhost:3000/images/admin.jpg"
+                    src="/images/admin.jpg"
                     alt="admin"
                   />
                   <div className="w-[10px] h-[10px] rounded-full right-0 bottom-0 absolute bg-green-500"></div>
@@ -94,7 +94,7 @@ const SellerToCustomer = () => {
                   <div className="relative">
                     <img
                       className="w-[45px] h-[45px] border-green-500 border-2 max-w-[45px] p-[2x] rounded-full"
-                      src="http://localhost:3000/images/demo.jpg"
+                      src="/images/demo.jpg"
                       alt="admin"
                     />
                     <div className="w-[10px] h-[10px] rounded-full right-0 bottom-0 absolute bg-green-500"></div>
@@ -123,7 +123,7 @@ const SellerToCustomer = () => {
                     <div>
                       <img
                         className="w-[38px] h-[38px] rounded-full border-2 border-white max-w-[38px] p-[2px]"
-                        src="http://localhost:3000/images/admin.jpg"
+                        src="/images/admin.jpg"
                         alt="demo"
                       />
                     </div>
@@ -148,7 +148,7 @@ const SellerToCustomer = () => {
                     <div>
                       <img
                         className="w-[38px] h-[38px] rounded-full border-2 border-white max-w-[38px] p-[2px]"
-                        src="http://localhost:3000/images/demo.jpg"
+                        src="/images/demo.jpg"
                         alt="demo"
                       />
                     </div>
@@ -160,7 +160,7 @@ const SellerToCustomer = () => {
                     <div>
                       <img
                         className="w-[38px] h-[38px] rounded-full border-2 border-white max-w-[38px] p-[2px]"
-                        src="http://localhost:3000/images/admin.jpg"
+                        src="/images/admin.jpg"
                         alt="demo"
                       />
                     </div>

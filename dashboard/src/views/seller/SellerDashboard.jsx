@@ -162,7 +162,7 @@ const SellerDashboard = () => {
                     <div className="absolute flex -left-5 shadow-lg justify-center items-center w-10 h-10 bg-[#6a5fdf] p-[4px] rounded-full border-2 border-slate-700 z-10">
                       <img
                         className="w-full h-full rounded-full"
-                        src="http://localhost:3000/images/admin.jpg"
+                        src="/images/admin.jpg"
                         alt="admin"
                       />
                     </div>
@@ -227,27 +227,27 @@ const SellerDashboard = () => {
               {[1, 2, 3].map((_, index) => (
                 <tr key={index}>
                   <td
-                    className="py-3 px-4 font-medium withespace-nowrap"
+                    className="py-3 px-4 font-medium whitespace-nowrap"
                   >
                     #34344
                   </td>
                   <td
-                    className="py-3 px-4 font-medium withespace-nowrap"
+                    className="py-3 px-4 font-medium whitespace-nowrap"
                   >
                     $344
                   </td>
                   <td
-                    className="py-3 px-4 font-medium withespace-nowrap"
+                    className="py-3 px-4 font-medium whitespace-nowrap"
                   >
                     En attente
                   </td>
                   <td
-                    className="py-3 px-4 font-medium withespace-nowrap"
+                    className="py-3 px-4 font-medium whitespace-nowrap"
                   >
                     En attente
                   </td>
                   <td
-                    className="py-3 px-4 font-medium withespace-nowrap"
+                    className="py-3 px-4 font-medium whitespace-nowrap"
                   >
                     <Link to="/">Voir</Link>
                   </td>

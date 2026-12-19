@@ -59,32 +59,32 @@ const SellerRequest = () => {
               {[1, 2, 3].map((d, index) => (
                 <tr className="border-b border-slate-700" key={index}>
                   <td
-                    className="py-2 px-4 font-medium withespace-nowrap"
+                    className="py-2 px-4 font-medium whitespace-nowrap"
                   >
                     {d}
                   </td>
                   <td
-                    className="py-2 px-4 font-medium withespace-nowrap"
+                    className="py-2 px-4 font-medium whitespace-nowrap"
                   >
                     BENIE SYLVESTRE
                   </td>
                   <td
-                    className="py-2 px-4 font-medium withespace-nowrap"
+                    className="py-2 px-4 font-medium whitespace-nowrap"
                   >
                     benie@gmail.com
                   </td>
                   <td
-                    className="py-2 px-4 font-medium withespace-nowrap"
+                    className="py-2 px-4 font-medium whitespace-nowrap"
                   >
                     <span>Inactif</span>
                   </td>
                   <td
-                    className="py-2 px-4 font-medium withespace-nowrap"
+                    className="py-2 px-4 font-medium whitespace-nowrap"
                   >
                     En attente
                   </td>
                   <td
-                    className="py-2 px-4 font-medium withespace-nowrap"
+                    className="py-2 px-4 font-medium whitespace-nowrap"
                   >
                     <div className="flex justify-start items-center gap-4">
                       <Link

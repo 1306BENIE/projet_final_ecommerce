@@ -3,12 +3,8 @@ import { MdCurrencyExchange } from "react-icons/md"; // Icônes de React Icons
 
 import { FixedSizeList as List } from "react-window";
 
-const handleOnWheel = ({ deltaY }) => {
-  console.log("handleOnWheel", deltaY);
-};
-
 const outerElementType = forwardRef((props, ref) => (
-  <div ref={ref} onWheel={handleOnWheel} {...props} />
+  <div ref={ref} {...props} />
 ));
 const Payments = () => {
 

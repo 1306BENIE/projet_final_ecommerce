@@ -9,7 +9,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
 import { FaFacebook } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
-import { toast, Toaster } from "sonner";
+import { toast } from "sonner";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -42,9 +42,7 @@ const Register = () => {
     if (successMessage) {
       toast.success(successMessage);
       dispatch(messageClear());
-      setTimeout(() => {
-        navigate("/");
-      }, 2000);
+      navigate("/", { replace: true });
     }
 
     if (errorMessage) {
@@ -55,7 +53,6 @@ const Register = () => {
 
   return (
     <div className="min-w-screen min-h-screen flex justify-center items-center bg-[#cdcae9]">
-      <Toaster position="top-right" richColors />
       <div className="w-[450px] text-white p-2">
         <div className="bg-[#6968d1] p-4 rounded-md">
           <h2 className="text-xl mb-4 font-bold">
@@ -95,7 +92,7 @@ const Register = () => {
             </div>
 
             <div className="flex flex-col w-full gap-1 mb-3">
-              <label htmlFor="name">Mot de passe</label>
+              <label htmlFor="password">Mot de passe</label>
               <input
                 onChange={inputHandle}
                 value={state.password}
@@ -123,7 +120,7 @@ const Register = () => {
 
             <button
               disabled={loader ? true : false}
-              className="bg-slate-800 w-full p-2 hover:shadow-blue-300/ hover:shadow-lg text-white rounded-md px-7
+              className="bg-slate-800 w-full p-2 hover:shadow-blue-300/50 hover:shadow-lg text-white rounded-md px-7
             py-2 text-xl font-bold mb-3"
             >
               {loader ? (

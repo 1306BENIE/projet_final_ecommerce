@@ -46,28 +46,28 @@ const Orders = () => {
               {[1, 2, 3].map((d, index) => (
                 <tr key={index}>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     #5354
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     $253
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     Pending
                   </td>
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     Pending
                   </td>
 
                   <td
-                    className="py-1 px-4 font-medium withespace-nowrap"
+                    className="py-1 px-4 font-medium whitespace-nowrap"
                   >
                     <div className="flex justify-start items-center gap-4">
                       <Link
