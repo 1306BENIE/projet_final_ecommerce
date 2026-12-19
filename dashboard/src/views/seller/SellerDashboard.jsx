@@ -227,31 +227,26 @@ const SellerDashboard = () => {
               {[1, 2, 3].map((_, index) => (
                 <tr key={index}>
                   <td
-                    scope="row"
                     className="py-3 px-4 font-medium withespace-nowrap"
                   >
                     #34344
                   </td>
                   <td
-                    scope="row"
                     className="py-3 px-4 font-medium withespace-nowrap"
                   >
                     $344
                   </td>
                   <td
-                    scope="row"
                     className="py-3 px-4 font-medium withespace-nowrap"
                   >
                     En attente
                   </td>
                   <td
-                    scope="row"
                     className="py-3 px-4 font-medium withespace-nowrap"
                   >
                     En attente
                   </td>
                   <td
-                    scope="row"
                     className="py-3 px-4 font-medium withespace-nowrap"
                   >
                     <Link to="/">Voir</Link>

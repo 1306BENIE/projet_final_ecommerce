@@ -26,5 +26,6 @@ Closes #
 
 - [ ] Ma branche est à jour avec `develop` et sans conflit
 - [ ] J'ai testé en local (dashboard et/ou backend démarrent)
+- [ ] `npm run lint` passe dans `dashboard/` (0 avertissement)
 - [ ] Aucun secret, `console.log` de debug ou code commenté inutile
 - [ ] Nouvelle variable d'environnement ? Ajoutée dans `backend/.env.example`

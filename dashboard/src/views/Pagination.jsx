@@ -31,6 +31,7 @@ const Pagination = ({
     for (let i = startPage; i < endPage; i++) {
       btns.push(
         <li
+          key={i}
           onClick={() => setpageNumber(i)}
           className={` ${
             pageNumber === i

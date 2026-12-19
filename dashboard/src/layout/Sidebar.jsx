@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { BiLogOutCircle } from "react-icons/bi";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import getNav from "../Navigation/index";
 
 const Sidebar = ({ showSidebar, setShowSidebar }) => {
-  const dispatch = useDispatch();
   const { role } = useSelector((state) => state.auth);
 
   const { pathname } = useLocation();

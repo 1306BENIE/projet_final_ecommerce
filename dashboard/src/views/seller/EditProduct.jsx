@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { IoIosImages } from "react-icons/io";
-import { IoMdCloseCircle } from "react-icons/io";
 
 const EditProduct = () => {
   const categorys = [
@@ -65,7 +63,6 @@ const EditProduct = () => {
     setAllCategory(srcValue);
   };
 
-  const [images, setImages] = useState([]);
   const [imageShow, setImageShow] = useState([]);
 
   const changeImage = (img, files) => {
