@@ -1,25 +1,12 @@
 // Tests de sécurité de l'API, sans base de données : chaque cas est refusé
 // AVANT tout accès à MongoDB (authentification, rôle, validation).
 // Lancer : npm test
-process.env.TOKEN_SECRET = "test-secret-de-test-suffisamment-long-0123456789";
-process.env.CLIENT_URLS = "http://localhost:3000";
-
+const { asRole } = require("./helpers");
 const { test, describe } = require("node:test");
 const assert = require("node:assert/strict");
 const request = require("supertest");
 const jwt = require("jsonwebtoken");
-const mongoose = require("mongoose");
 const app = require("../app");
-
-// Sans connexion, une requête MongoDB échoue immédiatement au lieu d'attendre :
-// si un test atteint la base par erreur, il échoue clairement.
-mongoose.set("bufferCommands", false);
-
-const tokenFor = (role) =>
-  jwt.sign({ id: new mongoose.Types.ObjectId().toString(), role }, process.env.TOKEN_SECRET, {
-    expiresIn: "5m",
-  });
-const asRole = (role) => `accessToken=${tokenFor(role)}`;
 
 describe("Authentification", () => {
   test("GET /api/get-user sans cookie → 401", async () => {
