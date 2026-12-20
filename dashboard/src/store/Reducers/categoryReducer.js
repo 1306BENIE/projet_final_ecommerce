@@ -29,6 +29,20 @@ export const get_category = createAsyncThunk(
   }
 );
 
+// OPTIONS du sélecteur de catégorie (formulaire produit) : recherche côté
+// serveur, sans toucher à la liste de la page Catégories.
+export const fetchCategoryOptions = createAsyncThunk(
+  "category/fetchCategoryOptions",
+  async (searchValue, { rejectWithValue }) => {
+    try {
+      const { data } = await api.get("/category-get", { params: { page: 1, parPage: 20, searchValue } });
+      return data;
+    } catch (error) {
+      return rejectWithValue(errorPayload(error));
+    }
+  }
+);
+
 // AJOUT (nom + image obligatoire)
 export const categoryAdd = createAsyncThunk("category/categoryAdd", async (category, { rejectWithValue }) => {
   try {

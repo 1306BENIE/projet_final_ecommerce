@@ -1,327 +1,110 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { IoIosImages } from "react-icons/io";
-import { IoMdCloseCircle } from "react-icons/io";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { PropagateLoader } from "react-spinners";
+import { toast } from "sonner";
+import { add_product } from "../../store/Reducers/productReducer";
+import { EMPTY_PRODUCT_FORM, PRODUCT_LIMITS, toProductPayload } from "../../utils/productRules";
+import { OverrideStyle } from "../../utils/utils";
+import ProductFields from "./ProductFields";
+import ImageGrid from "./ImageGrid";
 
 const AddProduct = () => {
-  const categorys = [
-    {
-      id: 1,
-      name: "Sport",
-    },
-    {
-      id: 2,
-      name: "Mobile",
-    },
-    {
-      id: 3,
-      name: "Computer",
-    },
-    {
-      id: 4,
-      name: "Watch",
-    },
-    {
-      id: 5,
-      name: "Pant",
-    },
-    {
-      id: 6,
-      name: "Tshirt",
-    },
-  ];
-
-  const [state, setState] = useState({
-    name: "",
-    description: "",
-    discount: "",
-    price: "",
-    brand: "",
-    stock: "",
-  });
-
-  const inputHandle = (e) => {
-    setState({
-      ...state,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const [cateshow, setCateShow] = useState(false);
-  const [category, setCategory] = useState("");
-  const [allCategory, setAllCategory] = useState(categorys);
-  const [searchvalue, setSearchValue] = useState("");
-
-  const categorySearch = (e) => {
-    const value = e.target.value;
-    setSearchValue(value);
-    if (!value) {
-      setAllCategory(categorys);
-    }
-
-    let srcValue = allCategory.filter(
-      (c) => c.name.toLowerCase().indexOf(value.toLowerCase()) > -1
-    );
-    setAllCategory(srcValue);
-  };
-
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { saving } = useSelector((state) => state.product);
+  const [form, setForm] = useState(EMPTY_PRODUCT_FORM);
+  // Images choisies, pas encore envoyées : { key, file, url (aperçu local) }
   const [images, setImages] = useState([]);
-  const [imageShow, setImageShow] = useState([]);
+  const nextKey = useRef(0);
 
-  const imageHandle = (e) => {
-    const files = e.target.files;
-    const length = files.length;
-    // console.log(e.target.files);
-    if (length > 0) {
-      setImages([...images, ...files]);
-      let imageUrl = [];
-      for (let i = 0; i < length; i++) {
-        imageUrl.push({
-          url: URL.createObjectURL(files[i]),
-        });
-      }
-      setImageShow([...imageShow, ...imageUrl]);
-    }
-  };
-  // console.log(images);
-  // console.log(imageShow);
+  // Les aperçus locaux occupent de la mémoire : libérés au démontage de la page.
+  const imagesRef = useRef(images);
+  useEffect(() => {
+    imagesRef.current = images;
+  }, [images]);
+  useEffect(() => () => imagesRef.current.forEach((image) => URL.revokeObjectURL(image.url)), []);
 
-  const changeImage = (img, index) => {
-    if (img) {
-      let tempUrl = imageShow;
-      let tempImages = images;
-
-      tempImages[index] = img;
-      tempUrl[index] = { url: URL.createObjectURL(img) };
-
-      setImageShow([...tempUrl]);
-      setImages([...tempImages]);
-    }
+  const toPreview = (file) => {
+    nextKey.current += 1;
+    return { key: nextKey.current, file, url: URL.createObjectURL(file) };
   };
 
-  const removeImage = (i) => {
-    const filterImage = images.filter((img, index) => index !== i);
-    const filterImageUrl = imageShow.filter((img, index) => index !== i);
+  // Effets de bord (création / libération des aperçus) hors des fonctions de
+  // mise à jour d'état : React peut exécuter celles-ci deux fois en mode strict.
+  const addImages = (files) => setImages([...images, ...files.map(toPreview)]);
 
-    setImages(filterImage);
-    setImageShow(filterImageUrl);
+  const replaceImage = (key, file) => {
+    const old = images.find((image) => image.key === key);
+    if (!old) return;
+    URL.revokeObjectURL(old.url);
+    const fresh = toPreview(file);
+    setImages(images.map((image) => (image.key === key ? fresh : image)));
+  };
+
+  const removeImage = (key) => {
+    const old = images.find((image) => image.key === key);
+    if (old) URL.revokeObjectURL(old.url);
+    setImages(images.filter((image) => image.key !== key));
+  };
+
+  const resetForm = () => {
+    images.forEach((image) => URL.revokeObjectURL(image.url));
+    setImages([]);
+    setForm(EMPTY_PRODUCT_FORM);
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const { fields, error } = toProductPayload(form);
+    if (error) return toast.error(error);
+    if (images.length === 0) return toast.error("Ajoutez au moins une image");
+
+    try {
+      const { message } = await dispatch(add_product({ fields, images: images.map((i) => i.file) })).unwrap();
+      // Le formulaire est vidé pour enchaîner un autre ajout.
+      resetForm();
+      toast.success(message, {
+        action: { label: "Voir mes produits", onClick: () => navigate("/seller/dashboard/products") },
+      });
+    } catch (err) {
+      toast.error(err?.error || "Une erreur inattendue est survenue");
+    }
   };
 
   return (
     <div className="px-2 lg:px-7 pt-5">
       <div className="w-full bg-[#6a5fdf] p-4 rounded-md">
         <div className="flex justify-between items-center pb-4">
-          <h1 className="font-semibold text-lg text-[#d0d2d6]">
-            Ajout Produit
-          </h1>
+          <h1 className="font-semibold text-lg text-[#d0d2d6]">Ajouter un produit</h1>
           <Link
             to="/seller/dashboard/products"
-            className="px-7 py-2 my-2 rounded-md text-white hover:shadow-lg bg-blue-500 hover:shadow-blue-500/50 font-serif"
+            className="px-7 py-2 my-2 rounded-md text-white hover:shadow-lg bg-blue-500 hover:shadow-blue-500/50"
           >
-            Tous les produits
+            Mes produits
           </Link>
         </div>
 
-        <div>
-          <form>
-            <div className="flex flex-col mb-3 md:flex-row gap-4 w-full text-[#d0d2d6]">
-              <div className="flex flex-col w-full gap-1">
-                <label htmlFor="name">Nom Produit</label>
-                <input
-                  className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700
-                  rounded-md text-[#d0d2d6]"
-                  onChange={inputHandle}
-                  value={state.name}
-                  type="text"
-                  id="name"
-                  name="name"
-                  placeholder="Ajouter un produit"
-                />
-              </div>
+        <form onSubmit={submit} noValidate>
+          <ProductFields form={form} setForm={setForm} disabled={saving} />
 
-              <div className="flex flex-col w-full gap-1">
-                <label htmlFor="name">Marque Produit</label>
-                <input
-                  className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700
-                  rounded-md text-[#d0d2d6]"
-                  onChange={inputHandle}
-                  value={state.brand}
-                  type="text"
-                  id="brand"
-                  name="brand"
-                  placeholder="Marque du Produit"
-                />
-              </div>
-            </div>
+          <ImageGrid
+            images={images}
+            max={PRODUCT_LIMITS.MAX_IMAGES}
+            onAdd={addImages}
+            onReplace={replaceImage}
+            onRemove={removeImage}
+            disabled={saving}
+          />
 
-            <div className="flex flex-col mb-3 md:flex-row gap-4 w-full text-[#d0d2d6]">
-              <div className="flex flex-col w-full gap-1 relative">
-                <label htmlFor="category">Catégorie</label>
-                <input
-                  className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700
-                  rounded-md text-[#d0d2d6]"
-                  readOnly
-                  onClick={() => setCateShow(!cateshow)}
-                  onChange={inputHandle}
-                  value={category}
-                  type="text"
-                  id="category"
-                  placeholder="--Selectionne Catégorie--"
-                />
-
-                <div
-                  className={`absolute top-[101%] bg-[#455769] w-full transition-all ${
-                    cateshow ? "scale-100" : "scale-0"
-                  }`}
-                >
-                  <div className="w-full px-4 py-2 fixed">
-                    <input
-                      value={searchvalue}
-                      onChange={categorySearch}
-                      className="px-3 py-1 focus:border-indigo-500 outline-none bg-transparent border border-slate-700
-                      rounded-md w-full text-[#d0d2d6] overflow-hidden"
-                      type="text"
-                      placeholder="Recherche"
-                    />
-                  </div>
-
-                  <div className="pt-14"></div>
-                  <div className="flex justify-start items-start flex-col h-[200px] overflow-y-auto">
-                    {allCategory.map((c) => (
-                      <span
-                        key={c.name}
-                        className={`px-4 py-2 hover:bg-indigo-500 hover:text-white hover:shadow-lg w-full cursor-pointer
-                          ${category === c.name && "bg-indigo-500"}`}
-                        onClick={() => {
-                          setCateShow(false);
-                          setCategory(c.name);
-                          setSearchValue("");
-                          setAllCategory(categorys);
-                        }}
-                      >
-                        {c.name}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col w-full gap-1">
-                <label htmlFor="stock">Stock Produit</label>
-                <input
-                  className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700
-                  rounded-md text-[#d0d2d6]"
-                  onChange={inputHandle}
-                  value={state.stock}
-                  type="text"
-                  id="stock"
-                  name="stock"
-                  placeholder="Stock du produit"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-col mb-3 md:flex-row gap-4 w-full text-[#d0d2d6]">
-              <div className="flex flex-col w-full gap-1">
-                <label htmlFor="price">Prix</label>
-                <input
-                  className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700
-                  rounded-md text-[#d0d2d6]"
-                  onChange={inputHandle}
-                  value={state.price}
-                  type="number"
-                  id="price"
-                  name="price"
-                  placeholder="Prix"
-                />
-              </div>
-
-              <div className="flex flex-col w-full gap-1">
-                <label htmlFor="discount">Réduction</label>
-                <input
-                  className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700
-                  rounded-md text-[#d0d2d6]"
-                  onChange={inputHandle}
-                  value={state.discount}
-                  type="number"
-                  id="discount"
-                  name="discount"
-                  placeholder="Réduction en %"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-col w-full gap-1 text-[#d0d2d6] mb-5">
-              <label htmlFor="description">Description</label>
-              <textarea
-                className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700
-                  rounded-md text-[#d0d2d6]"
-                onChange={inputHandle}
-                value={state.price}
-                id="description"
-                name="description"
-                placeholder="Description..."
-                cols="10"
-                rows="4"
-              ></textarea>
-            </div>
-
-            <div className="grid lg:grid-cols-4 grid-cols-1 md:grid-cols-3 sm:grid-cols-2 sm:gap-4 md:gap-4 gap-3 w-full mb-4 text-[#d0d2d6]">
-              {imageShow.map((img, i) => (
-                <div key={i} className="h-[180px] relative">
-                  <label htmlFor={i}>
-                    <img
-                      className="w-full h-full rounded-sm"
-                      src={img.url}
-                      alt=""
-                    />
-                  </label>
-                  <input
-                    className="hidden"
-                    onChange={(e) => changeImage(e.target.files[0], i)}
-                    type="file"
-                    id={i}
-                  />
-
-                  <span
-                    onClick={() => removeImage(i)}
-                    className="p-2 z-10 cursor-pointer bg-slate-700 hover:shadow-lg hover:shadow-slate-400/50 text-white absolute
-                   top-1 right-1 rounded-full"
-                  >
-                    <IoMdCloseCircle />
-                  </span>
-                </div>
-              ))}
-
-              <label
-                className="flex justify-center items-center flex-col cursor-pointer h-[180px] border border-dashed hover:border-red-500
-                w-full text-[#d0d2d6]"
-                htmlFor="image"
-              >
-                <span>
-                  <IoIosImages />
-                </span>
-                <span>selectione image</span>
-              </label>
-              <input
-                className="hidden"
-                multiple
-                type="file"
-                onChange={imageHandle}
-                id="image"
-              />
-            </div>
-
-            <div>
-              <button
-                className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md
-                  px-7 py-2 my-2"
-              >
-                Ajout Produit
-              </button>
-            </div>
-          </form>
-        </div>
+          <button
+            type="submit"
+            disabled={saving}
+            className="bg-red-500 w-[280px] hover:shadow-red-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3 disabled:opacity-70"
+          >
+            {saving ? <PropagateLoader color="#fff" cssOverride={OverrideStyle} /> : "Ajouter le produit"}
+          </button>
+        </form>
       </div>
     </div>
   );
