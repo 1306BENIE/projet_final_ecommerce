@@ -12,6 +12,11 @@ const categorySchema = new Schema(
       type: String,
       required: true,
     },
+    // Identifiant Cloudinary de l'image : nécessaire pour la supprimer
+    // quand la catégorie est modifiée ou supprimée.
+    imagePublicId: {
+      type: String,
+    },
     slug: {
       type: String,
       required: true,
