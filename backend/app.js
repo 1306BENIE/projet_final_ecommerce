@@ -3,6 +3,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const authRoute = require("./routes/authRoutes");
 const categoryRoute = require("./routes/dashboard/categoryRoutes");
+const productRoute = require("./routes/dashboard/productRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 
 // Origines autorisées : CLIENT_URLS="http://localhost:3000,http://localhost:3001"
@@ -20,6 +21,7 @@ app.use(cors({ origin: allowedOrigins, credentials: true }));
 
 app.use("/api", authRoute);
 app.use("/api", categoryRoute);
+app.use("/api", productRoute);
 
 app.use(notFound);
 app.use(errorHandler);
