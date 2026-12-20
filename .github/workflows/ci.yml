@@ -17,6 +17,9 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    env:
+      # Binaire MongoDB utilisé par les tests (mongodb-memory-server), mis en cache.
+      MONGOMS_DOWNLOAD_DIR: ${{ github.workspace }}/.mongodb-binaries
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,6 +27,10 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: backend/package-lock.json
+      - uses: actions/cache@v4
+        with:
+          path: .mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('backend/package-lock.json') }}
       - run: npm ci
       - run: npm run check
       - run: npm test

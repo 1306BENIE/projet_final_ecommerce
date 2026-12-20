@@ -29,7 +29,7 @@ class categoryController {
       return responseReturn(res, error.status || 400, { error: error.message });
     }
 
-    const { image } = files;
+    const image = files.image?.[0];
     let uploaded = null;
     try {
       const { name, slug, error } = readCategoryName(fields.name);
@@ -98,7 +98,7 @@ class categoryController {
       return responseReturn(res, error.status || 400, { error: error.message });
     }
 
-    const { image } = files;
+    const image = files.image?.[0];
     let uploaded = null;
     try {
       const { name, slug, error } = readCategoryName(fields.name);
