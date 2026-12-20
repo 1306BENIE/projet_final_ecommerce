@@ -5,6 +5,7 @@ const sellerCustomerModel = require("../models/chat/sellerCustomerModel");
 const responseReturn = require("../utiles/response");
 const createToken = require("../utiles/tokenCreate");
 const { setAuthCookie, clearAuthCookie } = require("../utiles/authCookie");
+const { publicUser, modelForRole } = require("../utiles/publicUser");
 
 // Message unique pour email inconnu ET mauvais mot de passe : on ne révèle pas
 // quels comptes existent.
@@ -13,20 +14,6 @@ const INVALID_CREDENTIALS = "Email ou mot de passe incorrect";
 // Hash factice comparé quand l'email est inconnu, pour que la réponse prenne
 // le même temps que pour un compte existant (évite de deviner les emails au chronomètre).
 const DUMMY_HASH = bcrypt.hashSync("dummy-password-for-timing", 10);
-
-// Données publiques renvoyées au front (jamais le mot de passe).
-const publicUser = (user) => ({
-  _id: user._id,
-  name: user.name,
-  email: user.email,
-  role: user.role,
-  image: user.image,
-  ...(user.role === "seller" && {
-    status: user.status,
-    payment: user.payment,
-    shopInfo: user.shopInfo,
-  }),
-});
 
 const login = async (Model, req, res) => {
   const { email, password } = req.body;
@@ -78,14 +65,35 @@ class authControllers {
   };
 
   getUser = async (req, res) => {
-    const Model = req.role === "admin" ? adminModel : sellerModel;
-    const user = await Model.findById(req.id);
+    const Model = modelForRole(req.role);
+    const user = Model && (await Model.findById(req.id));
     if (!user) {
       // Compte supprimé depuis l'émission du jeton : la session n'est plus valide.
       clearAuthCookie(res);
       return responseReturn(res, 401, { error: "Session invalide, veuillez vous reconnecter" });
     }
     return responseReturn(res, 200, { userInfo: publicUser(user) });
+  };
+
+  // PUT /api/change-password — admin ou vendeur connecté.
+  // L'utilisateur est celui de la session (req.id), jamais un email envoyé par le client.
+  change_password = async (req, res) => {
+    const { oldPassword, newPassword } = req.body;
+    const Model = modelForRole(req.role);
+    const user = Model && (await Model.findById(req.id).select("+password"));
+    if (!user) {
+      clearAuthCookie(res);
+      return responseReturn(res, 401, { error: "Session invalide, veuillez vous reconnecter" });
+    }
+    if (!(await bcrypt.compare(oldPassword, user.password))) {
+      // 400 et non 401 : la session reste valide, seule la saisie est fausse.
+      return responseReturn(res, 400, { error: "Ancien mot de passe incorrect" });
+    }
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+    // Nouveau jeton pour la session en cours.
+    setAuthCookie(res, await createToken({ id: user._id, role: user.role }));
+    return responseReturn(res, 200, { message: "Mot de passe modifié" });
   };
 
   logout = (req, res) => {
