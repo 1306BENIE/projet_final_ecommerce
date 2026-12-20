@@ -68,7 +68,8 @@ describe("DELETE /api/category/:id", () => {
     assert.equal(res.status, 400);
   });
 
-  test.todo("catégorie utilisée par des produits → 409 (phase 2 : services/categoryUsage.js)");
+  // « Catégorie utilisée par des produits → 409 » : testé avec une vraie base
+  // dans product.test.js (describe « Catégories utilisées »).
 });
 
 describe("Utilitaires", () => {
