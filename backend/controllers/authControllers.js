@@ -1,4 +1,3 @@
-const bcrypt = require("bcrypt");
 const adminModel = require("../models/adminModel");
 const sellerModel = require("../models/sellerModel");
 const sellerCustomerModel = require("../models/chat/sellerCustomerModel");
@@ -6,19 +5,12 @@ const responseReturn = require("../utiles/response");
 const createToken = require("../utiles/tokenCreate");
 const { setAuthCookie, clearAuthCookie } = require("../utiles/authCookie");
 const { publicUser, modelForRole } = require("../utiles/publicUser");
-
-// Message unique pour email inconnu ET mauvais mot de passe : on ne révèle pas
-// quels comptes existent.
-const INVALID_CREDENTIALS = "Email ou mot de passe incorrect";
-
-// Hash factice comparé quand l'email est inconnu, pour que la réponse prenne
-// le même temps que pour un compte existant (évite de deviner les emails au chronomètre).
-const DUMMY_HASH = bcrypt.hashSync("dummy-password-for-timing", 10);
+const { INVALID_CREDENTIALS, hashPassword, checkPassword } = require("../utiles/passwords");
 
 const login = async (Model, req, res) => {
   const { email, password } = req.body;
   const user = await Model.findOne({ email }).select("+password");
-  const isMatch = await bcrypt.compare(password, user ? user.password : DUMMY_HASH);
+  const isMatch = await checkPassword(password, user);
   if (!user || !isMatch) {
     return responseReturn(res, 401, { error: INVALID_CREDENTIALS });
   }
@@ -45,7 +37,7 @@ class authControllers {
       seller = await sellerModel.create({
         name,
         email,
-        password: await bcrypt.hash(password, 10),
+        password: await hashPassword(password),
         method: "manually",
       });
     } catch (error) {
@@ -85,11 +77,11 @@ class authControllers {
       clearAuthCookie(res);
       return responseReturn(res, 401, { error: "Session invalide, veuillez vous reconnecter" });
     }
-    if (!(await bcrypt.compare(oldPassword, user.password))) {
+    if (!(await checkPassword(oldPassword, user))) {
       // 400 et non 401 : la session reste valide, seule la saisie est fausse.
       return responseReturn(res, 400, { error: "Ancien mot de passe incorrect" });
     }
-    user.password = await bcrypt.hash(newPassword, 10);
+    user.password = await hashPassword(newPassword);
     await user.save();
     // Nouveau jeton pour la session en cours.
     setAuthCookie(res, await createToken({ id: user._id, role: user.role }));

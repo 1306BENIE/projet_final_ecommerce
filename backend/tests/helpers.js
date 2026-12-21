@@ -21,4 +21,13 @@ const asRole = (role) => `accessToken=${tokenFor(role)}`;
 // En-tête Cookie d'un utilisateur précis (créé en base par le test).
 const cookieFor = (user) => `accessToken=${tokenFor(user.role, user._id)}`;
 
-module.exports = { tokenFor, asRole, cookieFor, randomId };
+// En-tête Cookie d'un client de la boutique (cookie distinct : customerToken).
+// tv : version des sessions copiée dans le jeton (voir customerModel.tokenVersion).
+const customerCookie = (customer, tv = customer.tokenVersion ?? 0) =>
+  `customerToken=${jwt.sign({ id: String(customer._id), role: "customer", tv }, process.env.TOKEN_SECRET, { expiresIn: "5m" })}`;
+
+// Cookie renvoyé par une réponse (Set-Cookie), prêt à être renvoyé tel quel.
+const cookieFrom = (res, name) =>
+  (res.headers["set-cookie"] || []).map((c) => c.split(";")[0]).find((c) => c.startsWith(`${name}=`));
+
+module.exports = { tokenFor, asRole, cookieFor, customerCookie, cookieFrom, randomId };
