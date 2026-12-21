@@ -1,6 +1,7 @@
 const cartItemModel = require("../models/cartItemModel");
 const { CART_LIMITS } = require("../models/cartItemModel");
-const { visibleSellerIds, populateProduct, toPublicProduct } = require("./storefront");
+const { Types } = require("mongoose");
+const { isVisibleSeller, lookupProduct, toPublicProduct } = require("./storefront");
 
 // Problèmes possibles d'une ligne, recalculés à chaque lecture du panier :
 // - unavailable : le vendeur n'est plus visible (suspendu...) ;
@@ -26,16 +27,17 @@ const issueOf = (product, quantity, visible) => {
 // Forme : { shops: [{ shop, items, subtotal }], unavailable: [items], count,
 //           itemCount, subtotal, canCheckout }
 const loadCart = async (customerId) => {
-  const [sellerIds, lines] = await Promise.all([
-    visibleSellerIds(),
-    cartItemModel.find({ customerId }).sort({ createdAt: 1, _id: 1 }).populate(populateProduct).lean(),
+  // Une seule requête : lignes + produits + vendeurs + catégories.
+  const lines = await cartItemModel.aggregate([
+    { $match: { customerId: new Types.ObjectId(String(customerId)) } },
+    { $sort: { createdAt: 1, _id: 1 } },
+    ...lookupProduct("productId"),
   ]);
 
   // Produit supprimé par son vendeur : la ligne n'a plus de sens, on la retire.
   const orphans = lines.filter((line) => !line.productId).map((line) => line._id);
   if (orphans.length) await cartItemModel.deleteMany({ _id: { $in: orphans } });
 
-  const visible = new Set(sellerIds.map(String));
   const shops = new Map();
   const unavailable = [];
   let count = 0;
@@ -46,7 +48,7 @@ const loadCart = async (customerId) => {
   for (const line of lines) {
     if (!line.productId) continue;
     const product = toPublicProduct(line.productId);
-    const issue = issueOf(product, line.quantity, product.shop && visible.has(String(product.shop._id)));
+    const issue = issueOf(product, line.quantity, isVisibleSeller(line.productId.sellerId));
     const item = {
       product,
       quantity: line.quantity,

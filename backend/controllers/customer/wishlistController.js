@@ -16,11 +16,14 @@ class wishlistController {
     const { productId } = req.params;
     const customerId = req.customer._id;
 
-    if (!(await findVisibleProduct(productId))) {
-      return responseReturn(res, 404, { error: "Produit introuvable" });
-    }
-    const exists = await wishlistItemModel.exists({ customerId, productId });
-    if (!exists && (await wishlistItemModel.countDocuments({ customerId })) >= WISHLIST_LIMITS.ITEMS_MAX) {
+    // Lectures indépendantes lancées ensemble.
+    const [product, exists, count] = await Promise.all([
+      findVisibleProduct(productId),
+      wishlistItemModel.exists({ customerId, productId }),
+      wishlistItemModel.countDocuments({ customerId }),
+    ]);
+    if (!product) return responseReturn(res, 404, { error: "Produit introuvable" });
+    if (!exists && count >= WISHLIST_LIMITS.ITEMS_MAX) {
       return responseReturn(res, 409, {
         error: `Votre liste de souhaits est pleine (${WISHLIST_LIMITS.ITEMS_MAX} produits au maximum)`,
       });

@@ -21,12 +21,15 @@ class cartController {
     const { productId, quantity } = req.body;
     const customerId = req.customer._id;
 
-    const product = await findVisibleProduct(productId);
+    // Lectures indépendantes lancées ensemble (une base distante coûte ~150 ms par aller-retour).
+    const [product, line, lineCount] = await Promise.all([
+      findVisibleProduct(productId),
+      cartItemModel.findOne({ customerId, productId }).select("quantity").lean(),
+      cartItemModel.countDocuments({ customerId }),
+    ]);
     if (!product) return responseReturn(res, 404, { error: NOT_FOUND });
     if (product.stock < 1) return responseReturn(res, 409, { error: OUT_OF_STOCK });
-
-    const line = await cartItemModel.findOne({ customerId, productId }).select("quantity").lean();
-    if (!line && (await cartItemModel.countDocuments({ customerId })) >= CART_LIMITS.LINES_MAX) {
+    if (!line && lineCount >= CART_LIMITS.LINES_MAX) {
       return responseReturn(res, 409, {
         error: `Votre panier est plein (${CART_LIMITS.LINES_MAX} articles différents au maximum)`,
       });
@@ -56,10 +59,11 @@ class cartController {
     const { quantity } = req.body;
     const customerId = req.customer._id;
 
-    if (!(await cartItemModel.exists({ customerId, productId }))) {
-      return responseReturn(res, 404, { error: "Ce produit n'est plus dans votre panier" });
-    }
-    const product = await findVisibleProduct(productId);
+    const [inCart, product] = await Promise.all([
+      cartItemModel.exists({ customerId, productId }),
+      findVisibleProduct(productId),
+    ]);
+    if (!inCart) return responseReturn(res, 404, { error: "Ce produit n'est plus dans votre panier" });
     if (!product) return responseReturn(res, 409, { error: "Ce produit n'est plus disponible" });
     if (product.stock < 1) return responseReturn(res, 409, { error: OUT_OF_STOCK });
     const max = Math.min(product.stock, CART_LIMITS.QUANTITY_MAX);
