@@ -1,4 +1,5 @@
 const { Schema, model } = require("mongoose");
+const { discountedPrice } = require("../utiles/pricing");
 
 // Limites partagées avec la validation zod (validators/productSchemas.js).
 const PRODUCT_LIMITS = Object.freeze({
@@ -59,14 +60,27 @@ const productSchema = new Schema(
         message: `Entre 1 et ${PRODUCT_LIMITS.MAX_IMAGES} images`,
       },
     },
+    // Prix payé par le client (après remise), calculé par le serveur à chaque
+    // enregistrement : jamais envoyé par le client. Sert aux filtres et tris de prix.
+    finalPrice: { type: Number, min: 0, validate: isInteger },
     // Mise à jour par les avis clients (phase 7).
     rating: { type: Number, default: 0, min: 0, max: 5 },
   },
   { timestamps: true }
 );
 
+// create() et save() passent ici : finalPrice suit toujours price et discount.
+// (Les mises à jour d'images par findOneAndUpdate ne touchent pas au prix.)
+productSchema.pre("validate", function computeFinalPrice() {
+  if (Number.isInteger(this.price)) this.finalPrice = discountedPrice(this.price, this.discount ?? 0);
+});
+
 // Liste « mes produits » du vendeur, du plus récent au plus ancien.
 productSchema.index({ sellerId: 1, createdAt: -1, _id: -1 });
+// Vitrine : tris « nouveautés », « prix » et « mieux notés ».
+productSchema.index({ createdAt: -1, _id: -1 });
+productSchema.index({ finalPrice: 1, _id: 1 });
+productSchema.index({ rating: -1, _id: -1 });
 
 const Products = model("products", productSchema);
 module.exports = Products;
