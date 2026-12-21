@@ -54,13 +54,14 @@ class homeController {
     const { category, q, minPrice, maxPrice, rating, sort, page, parPage } = req.validQuery;
     const empty = { products: [], total: 0, page, parPage, priceRange: { min: 0, max: 0 }, category: null };
 
-    const filter = { sellerId: { $in: await visibleSellerIds() } };
-    let categoryInfo = null;
-    if (category) {
-      categoryInfo = await categoryModel.findOne({ slug: category }).select("name slug").lean();
-      if (!categoryInfo) return responseReturn(res, 200, empty);
-      filter.categoryId = categoryInfo._id;
-    }
+    // Lectures indépendantes lancées en parallèle (chaque aller-retour vers la base compte).
+    const [sellerIds, categoryInfo] = await Promise.all([
+      visibleSellerIds(),
+      category ? categoryModel.findOne({ slug: category }).select("name slug").lean() : null,
+    ]);
+    if (category && !categoryInfo) return responseReturn(res, 200, empty);
+    const filter = { sellerId: { $in: sellerIds } };
+    if (categoryInfo) filter.categoryId = categoryInfo._id;
     if (q) {
       const pattern = { $regex: escapeRegex(q), $options: "i" };
       filter.$or = [{ name: pattern }, { brand: pattern }];
@@ -99,12 +100,14 @@ class homeController {
   product = async (req, res) => {
     if (!productSlugSchema.safeParse(req.params.slug).success) return responseReturn(res, 404, { error: NOT_FOUND });
 
-    const sellerIds = await visibleSellerIds();
-    const doc = await withRefs(
-      productModel.findOne({ slug: req.params.slug, sellerId: { $in: sellerIds } }).select(`${PUBLIC_FIELDS} description`)
-    ).lean();
+    // Produit et vendeurs visibles lus en parallèle, visibilité vérifiée ensuite.
+    const [sellerIds, doc] = await Promise.all([
+      visibleSellerIds(),
+      withRefs(productModel.findOne({ slug: req.params.slug }).select(`${PUBLIC_FIELDS} description`)).lean(),
+    ]);
     // Produit inexistant OU vendeur suspendu : même réponse.
-    if (!doc) return responseReturn(res, 404, { error: NOT_FOUND });
+    const visible = doc?.sellerId && sellerIds.some((id) => id.equals(doc.sellerId._id));
+    if (!visible) return responseReturn(res, 404, { error: NOT_FOUND });
 
     const product = toPublicProduct(doc);
     const others = { _id: { $ne: product._id } };
