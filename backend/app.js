@@ -5,10 +5,12 @@ const authRoute = require("./routes/authRoutes");
 const categoryRoute = require("./routes/dashboard/categoryRoutes");
 const productRoute = require("./routes/dashboard/productRoutes");
 const sellerRoute = require("./routes/dashboard/sellerRoutes");
+const homeRoute = require("./routes/home/homeRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 
-// Origines autorisées : CLIENT_URLS="http://localhost:3000,http://localhost:3001"
-const allowedOrigins = (process.env.CLIENT_URLS || "http://localhost:3000")
+// Origines autorisées : dashboard (3000) et boutique (3001) par défaut.
+// En production : CLIENT_URLS="https://dashboard.exemple.com,https://boutique.exemple.com"
+const allowedOrigins = (process.env.CLIENT_URLS || "http://localhost:3000,http://localhost:3001")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -24,6 +26,7 @@ app.use("/api", authRoute);
 app.use("/api", categoryRoute);
 app.use("/api", productRoute);
 app.use("/api", sellerRoute);
+app.use("/api", homeRoute);
 
 app.use(notFound);
 app.use(errorHandler);
