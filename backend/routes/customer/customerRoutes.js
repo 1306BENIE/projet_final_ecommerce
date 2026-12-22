@@ -3,6 +3,8 @@ const customerAuthController = require("../../controllers/customer/customerAuthC
 const cartController = require("../../controllers/customer/cartController");
 const wishlistController = require("../../controllers/customer/wishlistController");
 const orderController = require("../../controllers/customer/orderController");
+const reviewController = require("../../controllers/customer/reviewController");
+const { reviewSchema } = require("../../validators/reviewSchemas");
 const customerAuth = require("../../middleware/customerAuth");
 const validate = require("../../middleware/validate");
 const validateObjectId = require("../../middleware/validateObjectId");
@@ -44,5 +46,10 @@ router.post("/customer/orders", customerAuth, validate(createOrderSchema), order
 router.get("/customer/orders", customerAuth, validateQuery(customerOrderQuerySchema), orderController.orders_get);
 router.get("/customer/orders/:id", customerAuth, orderId, orderController.order_get);
 router.post("/customer/orders/:id/cancel", customerAuth, orderId, orderController.order_cancel);
+
+// Avis (achat vérifié : commande payée contenant le produit)
+router.get("/customer/reviews/:productId", customerAuth, productId, reviewController.review_get);
+router.put("/customer/reviews/:productId", customerAuth, productId, validate(reviewSchema), reviewController.review_put);
+router.delete("/customer/reviews/:productId", customerAuth, productId, reviewController.review_delete);
 
 module.exports = router;
