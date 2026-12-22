@@ -5,11 +5,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import getNav from "../Navigation/index";
 import { logout } from "../store/Reducers/authReducer";
+import { selectChatBadges } from "../store/Reducers/chatReducer";
+import { unreadLabel } from "../utils/chat";
 
 const Sidebar = ({ showSidebar, setShowSidebar }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { role } = useSelector((state) => state.auth);
+  const badges = useSelector(selectChatBadges);
 
   const handleLogout = async () => {
     const loginPage = role === "admin" ? "/admin/login" : "/login";
@@ -65,6 +68,12 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
                 >
                   <span>{nav.icon}</span>
                   <span>{nav.title}</span>
+                  {badges[nav.path] > 0 && (
+                    <span className="ml-auto min-w-[20px] h-[20px] px-1 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">
+                      <span aria-hidden="true">{badges[nav.path] > 99 ? "99+" : badges[nav.path]}</span>
+                      <span className="sr-only">{unreadLabel(badges[nav.path])}</span>
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}

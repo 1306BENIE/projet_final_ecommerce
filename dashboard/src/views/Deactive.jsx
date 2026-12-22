@@ -21,7 +21,7 @@ const Deactive = () => {
         )}
         <p className="mb-5">
           Vous pouvez toujours consulter vos commandes et mettre à jour votre profil. Corrigez le problème indiqué puis
-          contactez l'administrateur.
+          écrivez à l'administrateur depuis l'assistance.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link to="/seller/dashboard/profile" className="bg-red-500 text-white rounded-md px-5 py-2">
@@ -29,6 +29,9 @@ const Deactive = () => {
           </Link>
           <Link to="/seller/dashboard/orders" className="border border-[#d0d2d6] rounded-md px-5 py-2">
             Mes commandes
+          </Link>
+          <Link to="/seller/dashboard/chat-support" className="border border-[#d0d2d6] rounded-md px-5 py-2">
+            Contacter le support
           </Link>
         </div>
       </div>

@@ -1,199 +1,80 @@
-import React, { useState } from "react";
-import { IoMdCloseCircle } from "react-icons/io";
-import { FaList } from "react-icons/fa";
+import React, { useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { get_chat_conversations } from "../../store/Reducers/chatReducer";
+import ChatLayout from "../components/chat/ChatLayout";
+import ConversationSidebar from "../components/chat/ConversationSidebar";
+import ChatThread from "../components/chat/ChatThread";
+import ChatComposer from "../components/chat/ChatComposer";
+import PeerHeader from "../components/chat/PeerHeader";
+import useChatThread from "../components/chat/useChatThread";
 
+const BASE = "/seller/dashboard/chat-customer";
+
+const previewOf = (conversation) => {
+  const last = conversation.lastMessage;
+  if (!last) return "Nouvelle conversation";
+  return `${last.senderRole === "seller" ? "Vous : " : ""}${last.text}`;
+};
+
+// Messages des clients de la boutique (ils écrivent depuis une fiche produit).
 const SellerToCustomer = () => {
-  const [show, setShow] = useState(false);
-  const sellerId = 65;
+  const dispatch = useDispatch();
+  const { conversationId } = useParams();
+  const list = useSelector((state) => state.chat.list);
+  const conversations = list.scope === "customers" ? list.conversations : [];
+  const active = conversations.find((c) => c._id === conversationId);
+  const { thread, sending, send, loadOlder, reload } = useChatThread("customers", conversationId, active?.unread ?? 0);
+  const customerName = active?.customer?.name || "Client";
+
+  useEffect(() => {
+    dispatch(get_chat_conversations("customers"));
+  }, [dispatch]);
+
+  const items = conversations.map((c) => ({
+    id: c._id,
+    to: `${BASE}/${c._id}`,
+    name: c.customer?.name || "Client",
+    online: c.online,
+    unread: c.unread,
+    preview: previewOf(c),
+    date: c.lastMessageAt,
+  }));
 
   return (
-    <div className="px-2 lg:px-7 pt-5">
-      <div className="bg-[#6a5fdf] px-4 py-4 rounded-md w-full h-[calc(100vh-140px)]">
-        <div className="flex h-full w-full relative">
-          <div
-            className={`w-[280px] h-full absolute z-10 ${
-              show ? "-left-[16px]" : "-left-[336px]"
-            } md:left-0 md:relative transition-all`}
-          >
-            <div className="w-full h-[calc(100vh-177px)] bg-[#9e97e9] md:bg-transparent overflow-y-auto">
-              <div className="flex text-xl justify-between items-center p-4 md:p-0 md:px-3 md:pb-3 text-white">
-                <h2>Clients</h2>
-                <span
-                  onClick={() => setShow(!show)}
-                  className="block cursor-pointer md:hidden"
-                >
-                  <IoMdCloseCircle />
-                </span>
-              </div>
-
-              <div
-                className={`h-[60px] flex justify-start items-center gap-2 bg-[#8288ed] text-white px-2 py-2 rounded-md cursor-pointer`}
-              >
-                <div className="relative">
-                  <img
-                    className="w-[38px] h-[38px] border-white border-2 max-w-[38px] p-[2x] rounded-full"
-                    src="/images/admin.jpg"
-                    alt="admin"
-                  />
-                  <div className="w-[10px] h-[10px] rounded-full right-0 bottom-0 absolute bg-green-500"></div>
-                </div>
-
-                <div className="flex justify-center items-start flex-col w-full">
-                  <div className="flex justify-between items-center w-full">
-                    <h2 className="text-base font-semibold">BENIE SYLVESTRE</h2>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                className={`h-[60px] flex justify-start items-center gap-2 text-white px-2 py-2 rounded-sm cursor-pointer`}
-              >
-                <div className="relative">
-                  <img
-                    className="w-[38px] h-[38px] border-white border-2 max-w-[38px] p-[2x] rounded-full"
-                    src="/images/admin.jpg"
-                    alt="admin"
-                  />
-                  <div className="w-[10px] h-[10px] rounded-full right-0 bottom-0 absolute bg-green-500"></div>
-                </div>
-
-                <div className="flex justify-center items-start flex-col w-full">
-                  <div className="flex justify-between items-center w-full">
-                    <h2 className="text-base font-semibold">
-                      WUREDOU JEAN-JOEL
-                    </h2>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                className={`h-[60px] flex justify-start items-center gap-2 text-white px-2 py-2 rounded-sm cursor-pointer`}
-              >
-                <div className="relative">
-                  <img
-                    className="w-[38px] h-[38px] border-white border-2 max-w-[38px] p-[2x] rounded-full"
-                    src="/images/admin.jpg"
-                    alt="admin"
-                  />
-                  <div className="w-[10px] h-[10px] rounded-full right-0 bottom-0 absolute bg-green-500"></div>
-                </div>
-
-                <div className="flex justify-center items-start flex-col w-full">
-                  <div className="flex justify-between items-center w-full">
-                    <h2 className="text-base font-semibold">N'ZIAN ANDERSON</h2>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="w-full md:w-[calc(100%-200px)] md:pl-4">
-            <div className="flex justify-between items-center">
-              {sellerId && (
-                <div className="flex justify-start items-center gap-3">
-                  <div className="relative">
-                    <img
-                      className="w-[45px] h-[45px] border-green-500 border-2 max-w-[45px] p-[2x] rounded-full"
-                      src="/images/demo.jpg"
-                      alt="admin"
-                    />
-                    <div className="w-[10px] h-[10px] rounded-full right-0 bottom-0 absolute bg-green-500"></div>
-                  </div>
-                  <h2 className="text-[#d0d2d6] font-semibold text-base">
-                    Kouman Tchouwa
-                  </h2>
-                </div>
-              )}
-
-              <div
-                onClick={() => setShow(!show)}
-                className="w-[35px] flex md:hidden h-[35px] rounded-sm bg-blue-500 shadow-lg hover:shadow-blue-500/50
-                 justify-center items-center cursor-pointer text-white"
-              >
-                <span>
-                  <FaList />
-                </span>
-              </div>
-            </div>
-
-            <div className="py-4">
-              <div className="bg-[#475569] h-[calc(100vh-290px)] rounded-md p-3 overflow-y-auto">
-                <div className="w-full flex justify-start items-center">
-                  <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
-                    <div>
-                      <img
-                        className="w-[38px] h-[38px] rounded-full border-2 border-white max-w-[38px] p-[2px]"
-                        src="/images/admin.jpg"
-                        alt="demo"
-                      />
-                    </div>
-
-                    <div
-                      className=" flex justify-center items-start flex-col w-full py-1 px-2 rounded-md text-white bg-blue-500
-                      shadow-md shadow-blue-500/50"
-                    >
-                      <span>Comment vas-tu ?</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="w-full flex justify-end items-center">
-                  <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
-                    <div
-                      className=" flex justify-center items-start flex-col w-full py-1 px-2 rounded-md text-white bg-red-500
-                      shadow-md shadow-red-500/50"
-                    >
-                      <span>Comment vas-tu ?</span>
-                    </div>
-                    <div>
-                      <img
-                        className="w-[38px] h-[38px] rounded-full border-2 border-white max-w-[38px] p-[2px]"
-                        src="/images/demo.jpg"
-                        alt="demo"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="w-full flex justify-start items-center">
-                  <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
-                    <div>
-                      <img
-                        className="w-[38px] h-[38px] rounded-full border-2 border-white max-w-[38px] p-[2px]"
-                        src="/images/admin.jpg"
-                        alt="demo"
-                      />
-                    </div>
-
-                    <div
-                      className=" flex justify-center items-start flex-col w-full py-1 px-2 rounded-md text-white bg-blue-500
-                      shadow-md shadow-blue-500/50"
-                    >
-                      <span>Comment vas-tu ?</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <form className="flex gap-3">
-              <input
-                className="w-full flex justify-between px-2 border border-slate-700 items-center py-[5px] focus:border-blue-500
-              rounded-md outline-none bg-transparent text-[#d0d2d6]"
-                type="text"
-                placeholder="Saisissez vote message..."
-              />
-              <button
-                className="flex justify-center items-center shadow-lg bg-[#06b6d4] hover:shadow-cyan-500/50 font-semibold
-                w-[85px] h-[35px] rounded-md text-white"
-              >
-                Envoyer
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
+    <ChatLayout
+      title="Messages des clients"
+      renderSidebar={(close) => (
+        <ConversationSidebar
+          title="Clients"
+          items={items}
+          activeId={conversationId}
+          status={list.scope === "customers" ? list.status : "loading"}
+          error={list.error}
+          onRetry={() => dispatch(get_chat_conversations("customers"))}
+          emptyText="Aucun message pour l'instant. Les clients vous écrivent depuis les fiches de vos produits."
+          onSelect={close}
+        />
+      )}
+      header={conversationId && active ? <PeerHeader name={customerName} online={active.online} /> : null}
+    >
+      {conversationId ? (
+        <ChatThread
+          thread={thread}
+          myRole="seller"
+          peerName={customerName}
+          emptyText="Aucun message dans cette conversation."
+          backTo={BASE}
+          onLoadOlder={loadOlder}
+          onRetry={reload}
+          composer={<ChatComposer onSend={send} sending={sending} />}
+        />
+      ) : (
+        <p className="flex-1 flex items-center justify-center text-center text-white px-4">
+          Choisissez une conversation pour l'afficher.
+        </p>
+      )}
+    </ChatLayout>
   );
 };
 

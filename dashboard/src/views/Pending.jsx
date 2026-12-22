@@ -67,6 +67,9 @@ const Pending = () => {
           >
             {checking ? "Vérification…" : "Vérifier mon statut"}
           </button>
+          <Link to="/seller/dashboard/chat-support" className="border border-[#d0d2d6] rounded-md px-5 py-2">
+            Contacter le support
+          </Link>
         </div>
       </div>
     </div>

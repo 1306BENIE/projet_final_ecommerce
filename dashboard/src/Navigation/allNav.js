@@ -72,7 +72,7 @@ export const allNav = [
   },
   {
     id: 8,
-    title: "chat en direct",
+    title: "Support vendeurs",
     icon: <IoIosChatbubbles />,
     role: "admin",
     path: "/admin/dashboard/chat-seller",
@@ -121,7 +121,7 @@ export const allNav = [
   },
   {
     id: 15,
-    title: "Chat-client",
+    title: "Messages clients",
     icon: <IoIosChatbubbles />,
     role: "seller",
     path: "/seller/dashboard/chat-customer",
