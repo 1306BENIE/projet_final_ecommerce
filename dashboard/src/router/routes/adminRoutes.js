@@ -9,6 +9,7 @@ const SellerRequest = lazy(() => import("../../views/admin/SellerRequest"));
 const SellersDetails = lazy(() => import("../../views/admin/SellersDetails"));
 const ChatSeller = lazy(() => import("../../views/admin/ChatSeller"));
 const OrdersDetails = lazy(() => import("../../views/admin/OrdersDetails"));
+const Reviews = lazy(() => import("../../views/admin/Reviews"));
 
 const adminRoutes = [
   {
@@ -65,6 +66,11 @@ const adminRoutes = [
   {
     path: "admin/dashboard/order/details/:orderId",
     element: <OrdersDetails />,
+    role: "admin",
+  },
+  {
+    path: "admin/dashboard/reviews",
+    element: <Reviews />,
     role: "admin",
   },
 ];

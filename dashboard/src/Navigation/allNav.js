@@ -7,7 +7,7 @@ import { MdPayment } from "react-icons/md";
 import { FaCodePullRequest } from "react-icons/fa6";
 import { IoIosChatbubbles } from "react-icons/io";
 import { IoAddSharp } from "react-icons/io5";
-import { MdViewList } from "react-icons/md";
+import { MdViewList, MdRateReview } from "react-icons/md";
 import { TbBasketDiscount } from "react-icons/tb";
 import { LiaLuggageCartSolid } from "react-icons/lia";
 import { BsChatQuoteFill } from "react-icons/bs";
@@ -34,6 +34,13 @@ export const allNav = [
     icon: <BiCategory />,
     role: "admin",
     path: "/admin/dashboard/category",
+  },
+  {
+    id: 18,
+    title: "Avis clients",
+    icon: <MdRateReview />,
+    role: "admin",
+    path: "/admin/dashboard/reviews",
   },
   {
     id: 4,
