@@ -109,6 +109,9 @@ orderSchema.index({ status: 1, expiresAt: 1 });
 orderSchema.index({ "payment.sessionId": 1 }, { unique: true, partialFilterExpression: { "payment.sessionId": { $type: "string" } } });
 // Liste de l'admin.
 orderSchema.index({ status: 1, createdAt: -1, _id: -1 });
+// Statistiques : ventes datées du paiement (plateforme, puis boutique).
+orderSchema.index({ status: 1, "payment.paidAt": 1 });
+orderSchema.index({ "shops.sellerId": 1, status: 1, "payment.paidAt": 1 });
 
 const Orders = model("orders", orderSchema);
 module.exports = Orders;

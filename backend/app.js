@@ -11,6 +11,7 @@ const orderRoute = require("./routes/dashboard/orderRoutes");
 const paymentController = require("./controllers/paymentController");
 const chatRoute = require("./routes/dashboard/chatRoutes");
 const payoutRoute = require("./routes/dashboard/payoutRoutes");
+const analyticsRoute = require("./routes/dashboard/analyticsRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 const { allowedOrigins } = require("./utiles/origins");
 
@@ -39,6 +40,7 @@ app.use("/api", customerRoute);
 app.use("/api", orderRoute);
 app.use("/api", chatRoute);
 app.use("/api", payoutRoute);
+app.use("/api", analyticsRoute);
 
 app.use(notFound);
 app.use(errorHandler);
