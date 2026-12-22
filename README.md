@@ -76,6 +76,7 @@ Le dashboard tourne sur le port **3000** et la boutique sur le port **3001** : c
 | Panier (client connecté) | http://localhost:3001/cart |
 | Commander (adresse, paiement Stripe) | http://localhost:3001/checkout |
 | Espace client : commandes, liste de souhaits, mot de passe | http://localhost:3001/account |
+| Messages avec les boutiques (client connecté) | http://localhost:3001/account/messages |
 
 La boutique n'affiche que les produits des vendeurs **actifs** qui ont renseigné leur **boutique** (profil vendeur).
 

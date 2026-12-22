@@ -7,9 +7,10 @@ import cart from "./cartSlice";
 import wishlist from "./wishlistSlice";
 import order from "./orderSlice";
 import review from "./reviewSlice";
+import chat from "./chatSlice";
 
 const store = configureStore({
-  reducer: { home, catalog, product, auth, cart, wishlist, order, review },
+  reducer: { home, catalog, product, auth, cart, wishlist, order, review, chat },
 });
 
 export default store;

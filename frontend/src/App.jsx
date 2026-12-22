@@ -14,6 +14,7 @@ import Wishlist from "./pages/account/Wishlist";
 import Orders from "./pages/account/Orders";
 import OrderDetails from "./pages/account/OrderDetails";
 import ChangePassword from "./pages/account/ChangePassword";
+import Messages from "./pages/account/Messages";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -34,6 +35,8 @@ const App = () => (
             <Route path="orders" element={<Orders />} />
             <Route path="orders/:id" element={<OrderDetails />} />
             <Route path="wishlist" element={<Wishlist />} />
+            <Route path="messages" element={<Messages />} />
+            <Route path="messages/:conversationId" element={<Messages />} />
             <Route path="password" element={<ChangePassword />} />
           </Route>
         </Route>

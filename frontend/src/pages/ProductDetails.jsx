@@ -12,6 +12,7 @@ import ProductImage from "../components/product/ProductImage";
 import AddToCart from "../components/product/AddToCart";
 import ProductTabs from "../components/product/ProductTabs";
 import ProductReviews from "../components/review/ProductReviews";
+import ContactSellerButton from "../components/chat/ContactSellerButton";
 import { DetailsSkeleton } from "../components/ui/Skeletons";
 import { ErrorMessage } from "../components/ui/StatusMessage";
 
@@ -87,7 +88,10 @@ const Info = ({ product, onShowReviews }) => {
         {product.shop?.name && (
           <>
             <dt className="font-semibold text-slate-800">Vendu par</dt>
-            <dd>{product.shop.name}</dd>
+            <dd className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {product.shop.name}
+              {product.shop._id && <ContactSellerButton shop={product.shop} />}
+            </dd>
           </>
         )}
       </dl>
