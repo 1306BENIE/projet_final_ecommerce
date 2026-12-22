@@ -126,7 +126,10 @@ const RequestForm = ({ balance, minAmount, busy, onSubmit }) => {
           inputMode="decimal"
           autoComplete="off"
           value={amount}
-          onChange={(e) => setAmount(e.target.value)}
+          onChange={(e) => {
+            setAmount(e.target.value);
+            setError("");
+          }}
           disabled={!canWithdraw || busy === "request"}
           aria-invalid={Boolean(error)}
           aria-describedby={`${id}-help${error ? ` ${id}-error` : ""}`}
@@ -134,7 +137,10 @@ const RequestForm = ({ balance, minAmount, busy, onSubmit }) => {
         />
         <button
           type="button"
-          onClick={() => setAmount(minorToInput(balance.available))}
+          onClick={() => {
+            setAmount(minorToInput(balance.available));
+            setError("");
+          }}
           disabled={!canWithdraw || busy === "request"}
           className="rounded-md px-4 py-2 border border-[#d0d2d6] font-medium disabled:opacity-60"
         >
