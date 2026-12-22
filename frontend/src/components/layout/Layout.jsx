@@ -8,12 +8,15 @@ import { get_categories } from "../../store/homeSlice";
 import { get_me } from "../../store/authSlice";
 import { get_cart } from "../../store/cartSlice";
 import { get_wishlist } from "../../store/wishlistSlice";
+import useChatSocket from "../../realtime/useChatSocket";
 
 // Cadre commun à toutes les pages : en-tête, contenu, pied de page.
 const Layout = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const userId = useSelector((state) => state.auth.userInfo?._id);
+  // Messages en temps réel (et compteur de non-lus) tant que le client est connecté.
+  useChatSocket();
 
   // Catégories (en-tête, accueil, filtres) et session du client.
   useEffect(() => {
