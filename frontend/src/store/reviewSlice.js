@@ -36,21 +36,23 @@ export const delete_review = sessionThunk(
   async (productId) => (await api.delete(`/customer/reviews/${productId}`)).data
 );
 
-const emptySummary = { average: 0, count: 0, distribution: [5, 4, 3, 2, 1].map((rating) => ({ rating, count: 0 })) };
-
-const initialState = {
-  productId: null, // produit affiché : les réponses d'un autre produit sont ignorées
-  list: { reviews: [], total: 0, page: 1, summary: emptySummary, status: "idle", error: "", requestId: null },
-  mine: { review: null, canReview: false, status: "idle" },
+// Toujours des objets NEUFS : un objet déjà placé dans l'état est gelé par
+// Immer, le réutiliser puis le modifier ferait échouer le reducer.
+const emptySummary = () => ({ average: 0, count: 0, distribution: [5, 4, 3, 2, 1].map((rating) => ({ rating, count: 0 })) });
+const emptyMine = () => ({ review: null, canReview: false, status: "idle" });
+const freshState = (productId = null) => ({
+  productId, // produit affiché : les réponses d'un autre produit sont ignorées
+  list: { reviews: [], total: 0, page: 1, summary: emptySummary(), status: "idle", error: "", requestId: null },
+  mine: emptyMine(),
   saving: false,
   deleting: false,
-};
+});
 
 const forOtherProduct = (state, productId) => productId !== state.productId;
 
 const reviewSlice = createSlice({
   name: "review",
-  initialState,
+  initialState: freshState(),
   reducers: {},
   extraReducers: (builder) => {
     builder
@@ -58,7 +60,7 @@ const reviewSlice = createSlice({
         const { productId, page = 1 } = meta.arg;
         if (forOtherProduct(state, productId)) {
           // Nouveau produit : rien de l'ancien ne reste affiché.
-          Object.assign(state, initialState, { productId });
+          Object.assign(state, freshState(productId));
         }
         state.list.page = page;
         state.list.status = "loading";
@@ -119,10 +121,10 @@ const reviewSlice = createSlice({
 
       // Déconnexion ou session expirée : l'avis et le droit de noter appartenaient au compte précédent.
       .addCase(logout.fulfilled, (state) => {
-        state.mine = initialState.mine;
+        state.mine = emptyMine();
       })
       .addMatcher(isSessionExpired, (state) => {
-        state.mine = initialState.mine;
+        state.mine = emptyMine();
       });
   },
 });
