@@ -128,6 +128,14 @@ Seul un client qui a **payé** une commande contenant le produit peut le noter (
 
 Les messages sont envoyés par l'API, qui vérifie la session, valide le texte (1 000 caractères au plus) et limite l'envoi à 20 messages par minute. Le serveur les pousse ensuite en temps réel (socket.io, sur le même port que l'API) aux seuls participants, avec leurs messages non lus et leur présence en ligne. Le socket est authentifié par le cookie de session et n'accepte que les origines de `CLIENT_URLS`.
 
+### Statistiques et analyse
+
+L'admin voit les chiffres de toute la plateforme (`GET /api/admin/analytics`), chaque vendeur ceux de sa boutique seulement (`GET /api/seller/analytics`). Paramètres : `from` et `to` (AAAA-MM-JJ, inclus, deux ans au plus) et `granularity` (`day`, `week` ou `month`, choisi selon la durée s'il est absent). Sans dates : les 30 derniers jours.
+
+- **Règles de calcul** : une vente est une commande **payée**, datée de son paiement, dans la devise actuelle (`CURRENCY`). Pour un vendeur, seule sa partie de chaque commande compte. Chaque indicateur est comparé à la période précédente de même durée.
+- **Fuseau horaire** : les jours, les semaines (du lundi) et les heures suivent `ANALYTICS_TIMEZONE` (`Africa/Abidjan` par défaut).
+- **Contenu** : chiffre d'affaires, commandes, panier moyen, articles vendus, clients, commission et gains nets ; courbe de la période et de la précédente ; taux de paiement abouti (payés / payés + abandonnés) ; statuts de préparation ; catégories et produits les plus vendus ; régions de livraison ; ventes par jour de la semaine et par heure ; histogramme des montants de commande ; nouveaux clients et clients fidèles ; délai moyen entre paiement et livraison ; avis ; stock faible (5 unités ou moins) ; retraits. L'admin a en plus le classement des boutiques et les inscriptions.
+
 ## Scripts utiles
 
 | Dossier | Commande | Rôle |
@@ -135,7 +143,7 @@ Les messages sont envoyés par l'API, qui vérifie la session, valide le texte (
 | `backend` | `npm run dev` | API avec rechargement automatique (nodemon) |
 | `backend` | `npm start` | API sans rechargement |
 | `backend` | `npm run check` | Vérifie la syntaxe de tous les fichiers JS |
-| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier, commandes et paiement avec un faux Stripe, avis, chat et temps réel, gains et retraits des vendeurs), sur une base MongoDB en mémoire |
+| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier, commandes et paiement avec un faux Stripe, avis, chat et temps réel, gains et retraits des vendeurs, statistiques), sur une base MongoDB en mémoire |
 | `backend` | `npm run reset:admin -- <email> <motDePasse>` | Réinitialise le mot de passe d'un admin |
 | `dashboard` | `npm start` | Serveur de développement React |
 | `dashboard` | `npm run lint` | Vérifie le code avec ESLint (0 avertissement toléré) |
