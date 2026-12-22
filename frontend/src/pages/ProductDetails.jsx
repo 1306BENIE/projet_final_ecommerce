@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { get_product } from "../store/productSlice";
 import useDocumentTitle from "../hooks/useDocumentTitle";
@@ -10,6 +10,8 @@ import Rating from "../components/ui/Rating";
 import ProductCard from "../components/product/ProductCard";
 import ProductImage from "../components/product/ProductImage";
 import AddToCart from "../components/product/AddToCart";
+import ProductTabs from "../components/product/ProductTabs";
+import ProductReviews from "../components/review/ProductReviews";
 import { DetailsSkeleton } from "../components/ui/Skeletons";
 import { ErrorMessage } from "../components/ui/StatusMessage";
 
@@ -52,13 +54,16 @@ const Gallery = ({ product }) => {
   );
 };
 
-const Info = ({ product }) => {
+const Info = ({ product, onShowReviews }) => {
   const inStock = product.stock > 0;
   return (
     <div className="flex flex-col gap-5">
       <h2 className="text-3xl font-bold text-slate-700">{product.name}</h2>
       <div className="flex items-center gap-3 text-sm">
-        {product.rating > 0 ? <Rating value={product.rating} className="text-lg" /> : <span className="text-slate-500">Pas encore d&apos;avis</span>}
+        {product.reviewCount > 0 && <Rating value={product.rating} className="text-lg" />}
+        <button type="button" onClick={onShowReviews} className="text-brand hover:underline">
+          {product.reviewCount > 0 ? `${product.reviewCount} avis` : "Pas encore d'avis"}
+        </button>
       </div>
       <Price product={product} size="lg" />
 
@@ -88,6 +93,95 @@ const Info = ({ product }) => {
       </dl>
       <AddToCart key={product._id} product={product} />
     </div>
+  );
+};
+
+// Fiche chargée. Remontée à chaque produit (key) : onglet, galerie et
+// formulaire d'avis repartent de zéro.
+const ProductView = ({ product, related, moreFromShop }) => {
+  const { hash } = useLocation();
+  // Lien direct vers les avis (#avis, retour après connexion) : onglet Avis ouvert.
+  const [tab, setTab] = useState(hash === "#avis" ? "reviews" : "description");
+  const tabRefs = useRef({});
+
+  useEffect(() => {
+    if (hash === "#avis") tabRefs.current.reviews?.scrollIntoView({ block: "center" });
+  }, [hash]);
+
+  const showReviews = () => {
+    setTab("reviews");
+    tabRefs.current.reviews?.focus();
+    tabRefs.current.reviews?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  const crumbs = [
+    { label: "Boutique", to: "/shop" },
+    ...(product.category ? [{ label: product.category.name, to: `/shop?category=${product.category.slug}` }] : []),
+    { label: product.name },
+  ];
+
+  return (
+    <>
+      <PageBanner title="Détails du produit" crumbs={crumbs} />
+
+      <div className="page mt-10 grid gap-10 md:grid-cols-2">
+        <Gallery product={product} />
+        <Info product={product} onShowReviews={showReviews} />
+      </div>
+
+      <div className="page mt-12 flex flex-col gap-10 lg:flex-row">
+        <section id="avis" className="min-w-0 flex-1 scroll-mt-24" aria-label="Description et avis">
+          <ProductTabs
+            label="Informations sur le produit"
+            tabs={[
+              {
+                key: "description",
+                label: "Description",
+                content: <p className="whitespace-pre-line leading-relaxed text-slate-600">{product.description}</p>,
+              },
+              {
+                key: "reviews",
+                label: `Avis (${product.reviewCount ?? 0})`,
+                content: <ProductReviews productId={product._id} />,
+              },
+            ]}
+            selected={tab}
+            onSelect={setTab}
+            tabRefs={tabRefs}
+          />
+        </section>
+
+        {moreFromShop.length > 0 && (
+          <aside className="lg:w-80" aria-labelledby="titre-boutique">
+            <h2 id="titre-boutique" className="mb-3 bg-slate-200 px-4 py-2 font-bold text-slate-700">
+              De la même boutique{product.shop?.name ? ` : ${product.shop.name}` : ""}
+            </h2>
+            <ul className="flex flex-col gap-4">
+              {moreFromShop.map((item) => (
+                <li key={item._id}>
+                  <ProductCard product={item} layout="list" />
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+      </div>
+
+      {related.length > 0 && (
+        <section className="page mt-14" aria-labelledby="titre-similaires">
+          <h2 id="titre-similaires" className="mb-6 text-2xl font-bold text-slate-700">
+            Produits similaires
+          </h2>
+          <HScroller label="Produits similaires">
+            {related.map((item) => (
+              <li key={item._id} className="w-56 shrink-0 snap-start">
+                <ProductCard product={item} />
+              </li>
+            ))}
+          </HScroller>
+        </section>
+      )}
+    </>
   );
 };
 
@@ -132,61 +226,7 @@ const ProductDetails = () => {
     );
   }
 
-  const crumbs = [
-    { label: "Boutique", to: "/shop" },
-    ...(product.category ? [{ label: product.category.name, to: `/shop?category=${product.category.slug}` }] : []),
-    { label: product.name },
-  ];
-
-  return (
-    <>
-      <PageBanner title="Détails du produit" crumbs={crumbs} />
-
-      <div className="page mt-10 grid gap-10 md:grid-cols-2">
-        <Gallery key={product._id} product={product} />
-        <Info product={product} />
-      </div>
-
-      <div className="page mt-12 flex flex-col gap-10 lg:flex-row">
-        <section className="min-w-0 flex-1" aria-labelledby="titre-description">
-          <h2 id="titre-description" className="mb-3 rounded-sm bg-brand px-5 py-2 font-semibold text-white">
-            Description
-          </h2>
-          <p className="whitespace-pre-line leading-relaxed text-slate-600">{product.description}</p>
-        </section>
-
-        {moreFromShop.length > 0 && (
-          <aside className="lg:w-80" aria-labelledby="titre-boutique">
-            <h2 id="titre-boutique" className="mb-3 bg-slate-200 px-4 py-2 font-bold text-slate-700">
-              De la même boutique{product.shop?.name ? ` : ${product.shop.name}` : ""}
-            </h2>
-            <ul className="flex flex-col gap-4">
-              {moreFromShop.map((item) => (
-                <li key={item._id}>
-                  <ProductCard product={item} layout="list" />
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )}
-      </div>
-
-      {related.length > 0 && (
-        <section className="page mt-14" aria-labelledby="titre-similaires">
-          <h2 id="titre-similaires" className="mb-6 text-2xl font-bold text-slate-700">
-            Produits similaires
-          </h2>
-          <HScroller label="Produits similaires">
-            {related.map((item) => (
-              <li key={item._id} className="w-56 shrink-0 snap-start">
-                <ProductCard product={item} />
-              </li>
-            ))}
-          </HScroller>
-        </section>
-      )}
-    </>
-  );
+  return <ProductView key={product._id} product={product} related={related} moreFromShop={moreFromShop} />;
 };
 
 export default ProductDetails;
