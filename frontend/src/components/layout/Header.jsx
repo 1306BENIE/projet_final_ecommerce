@@ -1,6 +1,7 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import CategoryMenu from "./CategoryMenu";
 import SearchBar from "./SearchBar";
+import HeaderActions from "./HeaderActions";
 
 const DASHBOARD_URL = import.meta.env.VITE_DASHBOARD_URL || "http://localhost:3000/register";
 
@@ -21,11 +22,12 @@ const Header = () => {
         </div>
       </div>
 
-      <div className="page flex h-20 items-center justify-between gap-4">
+      {/* Mobile : logo et icônes sur une ligne, navigation en dessous. */}
+      <div className="page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 sm:h-20 sm:flex-nowrap sm:py-0">
         <Link to="/" aria-label="Easy Shop, accueil">
           <img src="/images/logo.png" alt="" className="h-8 w-auto sm:h-10" />
         </Link>
-        <nav aria-label="Navigation principale">
+        <nav aria-label="Navigation principale" className="order-last w-full sm:order-none sm:mr-auto sm:w-auto">
           <ul className="flex items-center gap-4 sm:gap-8">
             <li>
               <NavLink to="/" end className={navClass}>
@@ -39,6 +41,7 @@ const Header = () => {
             </li>
           </ul>
         </nav>
+        <HeaderActions />
       </div>
 
       <div className="page grid gap-4 pb-4 md:grid-cols-[18rem_1fr]">

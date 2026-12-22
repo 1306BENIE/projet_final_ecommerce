@@ -71,8 +71,13 @@ Le dashboard tourne sur le port **3000** et la boutique sur le port **3001** : c
 | Inscription vendeur | http://localhost:3000/register |
 | Boutique (accueil) | http://localhost:3001 |
 | Catalogue et filtres | http://localhost:3001/shop |
+| Inscription / connexion client | http://localhost:3001/register · http://localhost:3001/login |
+| Panier (client connecté) | http://localhost:3001/cart |
+| Espace client : liste de souhaits, mot de passe | http://localhost:3001/account |
 
 La boutique n'affiche que les produits des vendeurs **actifs** qui ont renseigné leur **boutique** (profil vendeur).
+
+Les sessions client et vendeur utilisent deux cookies distincts (`customerToken` et `accessToken`) : on peut être connecté comme client dans la boutique et comme vendeur dans le dashboard, dans le même navigateur. Changer son mot de passe client déconnecte ses autres appareils.
 
 ## Scripts utiles
 
@@ -81,7 +86,7 @@ La boutique n'affiche que les produits des vendeurs **actifs** qui ont renseign�
 | `backend` | `npm run dev` | API avec rechargement automatique (nodemon) |
 | `backend` | `npm start` | API sans rechargement |
 | `backend` | `npm run check` | Vérifie la syntaxe de tous les fichiers JS |
-| `backend` | `npm test` | Tests de sécurité de l'API (authentification, rôles, validation) |
+| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier), sur une base MongoDB en mémoire |
 | `backend` | `npm run reset:admin -- <email> <motDePasse>` | Réinitialise le mot de passe d'un admin |
 | `dashboard` | `npm start` | Serveur de développement React |
 | `dashboard` | `npm run lint` | Vérifie le code avec ESLint (0 avertissement toléré) |

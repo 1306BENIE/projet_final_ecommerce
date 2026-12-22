@@ -9,6 +9,7 @@ import Price from "../components/ui/Price";
 import Rating from "../components/ui/Rating";
 import ProductCard from "../components/product/ProductCard";
 import ProductImage from "../components/product/ProductImage";
+import AddToCart from "../components/product/AddToCart";
 import { DetailsSkeleton } from "../components/ui/Skeletons";
 import { ErrorMessage } from "../components/ui/StatusMessage";
 
@@ -85,7 +86,7 @@ const Info = ({ product }) => {
           </>
         )}
       </dl>
-      <p className="text-sm text-slate-500">L&apos;ajout au panier arrive bientôt.</p>
+      <AddToCart key={product._id} product={product} />
     </div>
   );
 };
