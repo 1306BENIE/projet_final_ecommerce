@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { get_orders } from "../../store/orderSlice";
 import { FiHeart, FiPackage, FiShoppingCart } from "react-icons/fi";
 import useDocumentTitle from "../../hooks/useDocumentTitle";
 
@@ -31,6 +33,12 @@ const Overview = () => {
   const userInfo = useSelector((state) => state.auth.userInfo);
   const cartCount = useSelector((state) => state.cart.cart?.count ?? 0);
   const wishlistCount = useSelector((state) => state.wishlist.productIds.length);
+  const orders = useSelector((state) => state.order.list);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(get_orders(1));
+  }, [dispatch]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -38,7 +46,7 @@ const Overview = () => {
       <div className="grid gap-4 sm:grid-cols-3">
         <Tile icon={FiShoppingCart} label="Dans le panier" value={cartCount} to="/cart" />
         <Tile icon={FiHeart} label="Produits enregistrés" value={wishlistCount} to="/account/wishlist" />
-        <Tile icon={FiPackage} label="Commandes (bientôt)" value="–" />
+        <Tile icon={FiPackage} label="Commandes" value={orders.status === "succeeded" ? orders.total : "–"} to="/account/orders" />
       </div>
       <p className="text-slate-600">
         Continuez vos achats dans la{" "}

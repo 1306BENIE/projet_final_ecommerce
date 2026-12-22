@@ -29,16 +29,28 @@ const Summary = ({ cart }) => (
         <dd className="font-bold text-brand">{formatMoney(cart.subtotal)}</dd>
       </div>
     </dl>
-    <button
-      type="button"
-      disabled
-      className="mt-5 w-full cursor-not-allowed rounded-md bg-brand px-5 py-3 font-semibold text-white opacity-60"
-    >
-      Passer la commande
-    </button>
-    <p className="mt-2 text-center text-sm text-slate-500">
-      {cart.canCheckout ? "La commande en ligne arrive très bientôt." : "Corrigez les articles signalés pour commander."}
-    </p>
+    {cart.canCheckout ? (
+      <Link
+        to="/checkout"
+        className="mt-5 block w-full rounded-md bg-brand px-5 py-3 text-center font-semibold text-white hover:bg-brand-dark"
+      >
+        Passer la commande
+      </Link>
+    ) : (
+      <>
+        <button
+          type="button"
+          disabled
+          aria-describedby="commande-bloquee"
+          className="mt-5 w-full cursor-not-allowed rounded-md bg-brand px-5 py-3 font-semibold text-white opacity-60"
+        >
+          Passer la commande
+        </button>
+        <p id="commande-bloquee" className="mt-2 text-center text-sm text-slate-500">
+          Corrigez les articles signalés pour commander.
+        </p>
+      </>
+    )}
   </section>
 );
 

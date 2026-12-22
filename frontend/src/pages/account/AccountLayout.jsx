@@ -1,11 +1,12 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { FiGrid, FiHeart, FiLock, FiLogOut, FiShoppingCart } from "react-icons/fi";
+import { FiGrid, FiHeart, FiLock, FiLogOut, FiPackage, FiShoppingCart } from "react-icons/fi";
 import PageBanner from "../../components/ui/PageBanner";
 import useLogout from "../../hooks/useLogout";
 
 const LINKS = [
   { to: "/account", label: "Tableau de bord", icon: FiGrid, end: true },
+  { to: "/account/orders", label: "Mes commandes", icon: FiPackage },
   { to: "/account/wishlist", label: "Liste de souhaits", icon: FiHeart },
   { to: "/cart", label: "Mon panier", icon: FiShoppingCart },
   { to: "/account/password", label: "Mot de passe", icon: FiLock },
