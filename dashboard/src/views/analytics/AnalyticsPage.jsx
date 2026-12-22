@@ -186,9 +186,9 @@ const AnalyticsPage = ({ scope }) => {
   }, [dispatch, scope, filters, reloadKey]);
 
   const granularity = report?.range.granularity;
-  const labels = useMemo(() => report?.series.current.map((p) => periodLabel(p.period, granularity)) ?? [], [report, granularity]);
+  const labels = useMemo(() => report?.series.current.map((p) => periodLabel(p.period, granularity, report.range.to.slice(0, 4))) ?? [], [report, granularity]);
   const previousLabels = useMemo(
-    () => report?.series.previous.map((p) => periodLabel(p.period, granularity)) ?? [],
+    () => report?.series.previous.map((p) => periodLabel(p.period, granularity, report.range.to.slice(0, 4))) ?? [],
     [report, granularity]
   );
 
@@ -384,17 +384,17 @@ const AnalyticsPage = ({ scope }) => {
         <ChartCard title="Indicateurs clés" subtitle="Comparés à la période précédente de même durée" table={kpiTable} filename={file("indicateurs")}>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
             {kpiTiles.map((tile) => (
-              <div key={tile.label} className="border border-[#e7e7e7] rounded-md">
-                <StatTile
-                  label={tile.label}
-                  value={kpiFormat(tile)(tile.kpi.current)}
-                  kpi={tile.kpi}
-                  format={kpiFormat(tile)}
-                  points={tile.percent}
-                  neutral={tile.neutral}
-                  hint={tile.hint}
-                />
-              </div>
+              <StatTile
+                key={tile.label}
+                flat
+                label={tile.label}
+                value={kpiFormat(tile)(tile.kpi.current)}
+                kpi={tile.kpi}
+                format={kpiFormat(tile)}
+                points={tile.percent}
+                neutral={tile.neutral}
+                hint={tile.hint}
+              />
             ))}
           </div>
         </ChartCard>
@@ -433,8 +433,6 @@ const AnalyticsPage = ({ scope }) => {
             <BarChart
               rows={report.categories.map((c) => ({ label: c.name, value: c.revenue }))}
               format={formatMoney}
-              formatAxis={formatMoneyCompact}
-              seriesName="Ventes d'articles"
               summary={`Catégorie en tête : ${report.categories[0]?.name ?? "aucune"}.`}
             />
           </ChartCard>
@@ -442,8 +440,6 @@ const AnalyticsPage = ({ scope }) => {
             <BarChart
               rows={report.topProducts.map((p) => ({ label: p.name, value: p.revenue }))}
               format={formatMoney}
-              formatAxis={formatMoneyCompact}
-              seriesName="Ventes d'articles"
               summary={`Produit en tête : ${report.topProducts[0]?.name ?? "aucun"}.`}
             />
           </ChartCard>
@@ -452,8 +448,6 @@ const AnalyticsPage = ({ scope }) => {
               <BarChart
                 rows={report.topSellers.map((s) => ({ label: s.shopName, value: s.revenue }))}
                 format={formatMoney}
-                formatAxis={formatMoneyCompact}
-                seriesName="Ventes"
                 summary={`Boutique en tête : ${report.topSellers[0]?.shopName ?? "aucune"}.`}
               />
             </ChartCard>
@@ -462,8 +456,6 @@ const AnalyticsPage = ({ scope }) => {
             <BarChart
               rows={report.regions.map((r) => ({ label: r.region, value: r.revenue }))}
               format={formatMoney}
-              formatAxis={formatMoneyCompact}
-              seriesName={salesWord}
               summary={`Région en tête : ${report.regions[0]?.region ?? "aucune"}.`}
             />
           </ChartCard>
@@ -496,8 +488,6 @@ const AnalyticsPage = ({ scope }) => {
             <BarChart
               rows={statusTable.rows.map((s) => ({ label: s.label, value: s.count }))}
               format={formatNumber}
-              formatAxis={integerAxis}
-              seriesName="Commandes"
               summary={`${plural(report.fulfillment.delivered, "commande")} livrée${report.fulfillment.delivered > 1 ? "s" : ""}.`}
             />
           </ChartCard>
@@ -543,7 +533,7 @@ const AnalyticsPage = ({ scope }) => {
             empty={report.ratings.count === 0}
             emptyText="Aucun avis sur la période."
           >
-            <BarChart rows={ratingRows} format={formatNumber} formatAxis={integerAxis} seriesName="Avis" summary={`Note moyenne : ${report.ratings.average} sur 5.`} />
+            <BarChart rows={ratingRows} format={formatNumber} summary={`Note moyenne : ${report.ratings.average} sur 5.`} />
           </ChartCard>
         </div>
 

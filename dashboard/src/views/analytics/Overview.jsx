@@ -47,9 +47,9 @@ const Overview = ({ scope }) => {
   }, [dispatch, scope, isPlatform, reloadKey]);
 
   const granularity = report?.range.granularity;
-  const labels = useMemo(() => report?.series.current.map((p) => periodLabel(p.period, granularity)) ?? [], [report, granularity]);
+  const labels = useMemo(() => report?.series.current.map((p) => periodLabel(p.period, granularity, report.range.to.slice(0, 4))) ?? [], [report, granularity]);
   const previousLabels = useMemo(
-    () => report?.series.previous.map((p) => periodLabel(p.period, granularity)) ?? [],
+    () => report?.series.previous.map((p) => periodLabel(p.period, granularity, report.range.to.slice(0, 4))) ?? [],
     [report, granularity]
   );
 

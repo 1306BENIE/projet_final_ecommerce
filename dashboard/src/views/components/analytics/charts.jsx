@@ -64,48 +64,35 @@ export const TrendChart = ({ labels, current, previous, previousLabels, format, 
 };
 
 // --------------------------------------------------------- barres horizontales
-// Une seule teinte : la longueur porte la valeur, le libellé porte l'identité.
-export const BarChart = ({ rows, format, formatAxis, summary, seriesName }) => {
-  const options = useMemo(() => {
-    const base = baseOptions();
-    const max = Math.max(0, ...rows.map((r) => r.value));
-    return {
-      ...base,
-      chart: { ...base.chart, type: "bar" },
-      colors: [SERIES[0]],
-      plotOptions: {
-        bar: {
-          horizontal: true,
-          borderRadius: 4,
-          borderRadiusApplication: "end",
-          barHeight: "60%",
-          dataLabels: { position: "top" },
-        },
-      },
-      dataLabels: {
-        enabled: true,
-        formatter: (value) => format(value),
-        textAnchor: "start",
-        offsetX: 6,
-        style: { colors: [INK.primary], fontWeight: 500, fontSize: "12px" },
-      },
-      xaxis: {
-        categories: rows.map((r) => r.label),
-        max: max > 0 ? max * 1.3 : 1, // place pour la valeur au bout de la barre
-        tickAmount: 4,
-        labels: { formatter: (v) => formatAxis(Number(v)), style: { colors: INK.secondary } },
-        axisBorder: { color: INK.axis },
-        axisTicks: { show: false },
-      },
-      yaxis: { labels: { maxWidth: 170, style: { colors: INK.primary, fontSize: "12px" } } },
-      grid: { ...base.grid, xaxis: { lines: { show: true } }, yaxis: { lines: { show: false } } },
-      tooltip: { ...base.tooltip, y: { formatter: (v) => format(v), title: { formatter: () => `${seriesName} :` } } },
-    };
-  }, [rows, format, formatAxis, seriesName]);
-
+// Classement en HTML : une seule teinte (la longueur porte la valeur, le libellé
+// porte l'identité), barres de 20 px partant d'une même ligne de base, valeur
+// toujours lisible au bout de la barre : 6,5 rem lui sont réservés à droite.
+// Sur mobile, le libellé passe au-dessus de sa barre.
+export const BarChart = ({ rows, format, summary }) => {
+  const max = Math.max(0, ...rows.map((r) => r.value));
   return (
     <Figure summary={summary}>
-      <Chart options={options} series={[{ name: seriesName, data: rows.map((r) => r.value) }]} type="bar" height={rows.length * 36 + 50} />
+      <ul className="flex flex-col gap-2 text-sm text-[#191919]">
+        {rows.map((r) => (
+          <li key={r.label} className="grid grid-cols-1 sm:grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5">
+            <span className="truncate sm:text-right" title={r.label}>
+              {r.label}
+            </span>
+            <span className="flex items-center gap-2 min-w-0 border-l border-[#c2c2c2] py-0.5">
+              <span
+                aria-hidden="true"
+                className="h-5 rounded-r shrink-0"
+                style={{
+                  width: max ? `calc((100% - 6.5rem) * ${r.value / max})` : 0,
+                  minWidth: r.value > 0 ? 2 : 0,
+                  background: SERIES[0],
+                }}
+              />
+              <span className="tabular-nums whitespace-nowrap">{format(r.value)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </Figure>
   );
 };

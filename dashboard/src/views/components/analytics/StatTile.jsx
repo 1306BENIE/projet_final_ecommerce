@@ -29,8 +29,9 @@ const Delta = ({ current, previous, neutral, points }) => {
 };
 
 // Chiffre clé : libellé, valeur, évolution, et la valeur précédente en clair.
-const StatTile = ({ label, value, kpi, format, neutral = false, points = false, hint }) => (
-  <div className="bg-white rounded-md p-4 shadow-sm flex flex-col gap-1 min-w-0">
+// flat : simple filet, pour une tuile posée dans une carte.
+const StatTile = ({ label, value, kpi, format, neutral = false, points = false, hint, flat = false }) => (
+  <div className={`bg-white rounded-md p-4 flex flex-col gap-1 min-w-0 ${flat ? "border border-[#e7e7e7]" : "shadow-sm"}`}>
     <span className="text-sm text-[#666666]">{label}</span>
     <span className="text-2xl font-semibold text-[#191919] break-words">{value}</span>
     {kpi && (

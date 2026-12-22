@@ -55,11 +55,12 @@ const longDay = dateFormat({ day: "numeric", month: "short", year: "numeric" });
 const monthYear = dateFormat({ month: "short", year: "numeric" });
 
 // Libellé d'un intervalle de la courbe : « 2 nov. », « sem. du 2 nov. », « nov. 2026 ».
-export const periodLabel = (key, granularity) => {
+// refYear : l'année est ajoutée quand elle diffère (« sem. du 29 déc. 2025 »).
+export const periodLabel = (key, granularity, refYear) => {
   const date = toUtcDate(key);
   if (granularity === "month") return monthYear.format(date);
-  if (granularity === "week") return `sem. du ${shortDay.format(date)}`;
-  return shortDay.format(date);
+  const day = key.slice(0, 4) === refYear ? shortDay.format(date) : longDay.format(date);
+  return granularity === "week" ? `sem. du ${day}` : day;
 };
 
 export const dayLabel = (ymd) => longDay.format(toUtcDate(ymd));
