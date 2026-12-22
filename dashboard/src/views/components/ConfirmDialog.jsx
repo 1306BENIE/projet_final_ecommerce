@@ -4,7 +4,17 @@ import { OverrideStyle } from "../../utils/utils";
 
 // Boîte de confirmation accessible (remplace window.confirm) :
 // focus sur « Annuler » à l'ouverture, Échap pour fermer, clic hors de la boîte pour annuler.
-const ConfirmDialog = ({ open, title, message, confirmLabel = "Confirmer", loading = false, onConfirm, onCancel }) => {
+// tone : "danger" (rouge, par défaut) pour une suppression, "primary" pour une action normale.
+const ConfirmDialog = ({
+  open,
+  title,
+  message,
+  confirmLabel = "Confirmer",
+  loading = false,
+  tone = "danger",
+  onConfirm,
+  onCancel,
+}) => {
   const cancelRef = useRef(null);
 
   useEffect(() => {
@@ -52,7 +62,9 @@ const ConfirmDialog = ({ open, title, message, confirmLabel = "Confirmer", loadi
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="min-w-[110px] rounded-md bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700 disabled:opacity-70"
+            className={`min-w-[110px] rounded-md px-4 py-2 font-medium text-white disabled:opacity-70 ${
+              tone === "primary" ? "bg-[#6a5fdf] hover:bg-[#574bd2]" : "bg-red-600 hover:bg-red-700"
+            }`}
           >
             {loading ? <PropagateLoader color="#FFF" size={8} cssOverride={OverrideStyle} /> : confirmLabel}
           </button>
