@@ -7,9 +7,12 @@ import ProductDetails from "./pages/ProductDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 import AccountLayout from "./pages/account/AccountLayout";
 import Overview from "./pages/account/Overview";
 import Wishlist from "./pages/account/Wishlist";
+import Orders from "./pages/account/Orders";
+import OrderDetails from "./pages/account/OrderDetails";
 import ChangePassword from "./pages/account/ChangePassword";
 import NotFound from "./pages/NotFound";
 
@@ -25,8 +28,11 @@ const App = () => (
         {/* Réservé aux clients connectés. */}
         <Route element={<RequireAuth />}>
           <Route path="cart" element={<Cart />} />
+          <Route path="checkout" element={<Checkout />} />
           <Route path="account" element={<AccountLayout />}>
             <Route index element={<Overview />} />
+            <Route path="orders" element={<Orders />} />
+            <Route path="orders/:id" element={<OrderDetails />} />
             <Route path="wishlist" element={<Wishlist />} />
             <Route path="password" element={<ChangePassword />} />
           </Route>
