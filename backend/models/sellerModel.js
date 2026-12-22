@@ -57,11 +57,17 @@ const sellerSchema = new Schema(
     statusReason: { type: String, trim: true, maxlength: SELLER_LIMITS.REASON_MAX },
     statusUpdatedAt: { type: Date },
     statusUpdatedBy: { type: Schema.Types.ObjectId, ref: "admins" },
+    // Compte de versement Stripe Connect (Express) : active quand Stripe accepte
+    // d'y virer de l'argent (payouts_enabled et capacité transfers active).
+    // Relu chez Stripe au retour du formulaire, jamais déclaré par le navigateur.
     payment: {
       type: String,
       enum: ["inactive", "active"],
       default: "inactive",
     },
+    // Identifiant du compte Stripe Connect (acct_...). Jamais renvoyé au front :
+    // lu seulement par services/payouts.js (select("+stripeAccountId")).
+    stripeAccountId: { type: String, select: false },
     method: {
       type: String,
       required: true,

@@ -48,6 +48,9 @@ const shopOrderSchema = new Schema(
     subtotal: money,
     shippingFee: money,
     total: money,
+    // Part de la plateforme sur le sous-total (taux figé à l'achat). Le vendeur
+    // touche total - commission. Absente des commandes passées avant la phase 9 : 0.
+    commission: { type: Number, min: 0, default: 0, validate: isInteger },
     status: { type: String, enum: SHOP_STATUSES, default: "pending" },
     statusUpdatedAt: { type: Date },
   },
@@ -69,6 +72,8 @@ const orderSchema = new Schema(
   {
     customerId: { type: Schema.Types.ObjectId, ref: "customers", required: true },
     currency: { type: String, required: true },
+    // Taux de commission appliqué à cette commande (PLATFORM_COMMISSION_PERCENT au moment de l'achat).
+    commissionPercent: { type: Number, min: 0, max: 100 },
     shops: { type: [shopOrderSchema], required: true },
     subtotal: money,
     shippingFee: money,

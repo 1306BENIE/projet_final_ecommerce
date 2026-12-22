@@ -5,7 +5,8 @@ const cartItemModel = require("../models/cartItemModel");
 const HttpError = require("../utiles/httpError");
 const { loadCart } = require("./cart");
 const { stripe, isPaymentConfigured } = require("./payments");
-const { currency, shippingFeePerShop, shopUrl } = require("../utiles/shopConfig");
+const { currency, shippingFeePerShop, shopUrl, commissionPercent } = require("../utiles/shopConfig");
+const { commissionOn } = require("../utiles/pricing");
 
 const { ORDER_LIMITS } = orderModel;
 const PENDING = "pending_payment";
@@ -44,7 +45,8 @@ const summarize = (cart) => {
 };
 
 // Copie figée du panier : la commande ne bouge plus si les produits changent.
-const buildShops = (cart) => {
+// La commission de la plateforme est calculée ici, au taux du moment.
+const buildShops = (cart, percent) => {
   const fee = shippingFeePerShop();
   return cart.shops.map(({ shop, items }) => {
     const orderItems = items
@@ -66,6 +68,7 @@ const buildShops = (cart) => {
       subtotal,
       shippingFee: fee,
       total: subtotal + fee,
+      commission: commissionOn(subtotal, percent),
       status: "pending",
     };
   });
@@ -301,13 +304,15 @@ const createOrder = async (customer, shippingAddress) => {
     throw new HttpError(409, "Corrigez les quantités signalées dans votre panier avant de commander");
   }
 
-  const shops = buildShops(cart);
+  const percent = commissionPercent();
+  const shops = buildShops(cart, percent);
   const { subtotal, shippingFee, total } = summarize(cart);
   let order;
   try {
     order = await orderModel.create({
       customerId,
       currency: currency(),
+      commissionPercent: percent,
       shops,
       subtotal,
       shippingFee,
