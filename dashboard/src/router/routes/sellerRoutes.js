@@ -9,6 +9,7 @@ const DiscountProducts = lazy(() =>
 );
 const Orders = lazy(() => import("../../views/seller/Orders"));
 const Payments = lazy(() => import("../../views/seller/Payments"));
+const AnalyticsPage = lazy(() => import("../../views/analytics/AnalyticsPage"));
 const SellerToCustomer = lazy(() =>
   import("../../views/seller/SellerToCustomer")
 );
@@ -77,6 +78,13 @@ const sellerRoutes = [
     element: <Payments />,
     role: "seller",
     // Un vendeur suspendu garde le droit de retirer l'argent déjà gagné.
+    visibility: ["active", "deactive"],
+  },
+  {
+    path: "/seller/dashboard/analytics",
+    element: <AnalyticsPage scope="shop" />,
+    role: "seller",
+    // Un vendeur suspendu garde l'accès à l'historique de sa boutique.
     visibility: ["active", "deactive"],
   },
   {
