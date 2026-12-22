@@ -46,4 +46,4 @@ const productQuerySchema = z
 // Slug public d'un produit : "basket-running-3fa9c21b".
 const productSlugSchema = z.string().regex(/^[a-z0-9-]{1,100}$/);
 
-module.exports = { productQuerySchema, productSlugSchema, SORTS };
+module.exports = { productQuerySchema, productSlugSchema, SORTS, intParam };
