@@ -100,6 +100,23 @@ stripe listen --forward-to localhost:5000/api/payments/webhook   # affiche le se
 
 Le stock est réservé dès la création de la commande. Il est rendu si le client annule ou ne paie pas dans les 31 minutes.
 
+### Gains et retraits des vendeurs
+
+- **Commission** : la plateforme prend `PLATFORM_COMMISSION_PERCENT` % (10 % par défaut) du prix des articles. Les frais de livraison reviennent entièrement au vendeur. Le taux est figé dans chaque commande au moment de l'achat.
+- **Solde** : il est recalculé à partir des commandes payées. La part d'une boutique est « en attente de livraison » tant qu'elle n'est pas livrée, puis devient retirable.
+- **Demande de retrait** (page « Paiements » du vendeur) : le montant minimum est `PAYOUT_MIN_AMOUNT`, et il ne peut pas dépasser le solde disponible. Un vendeur n'a qu'une demande en attente à la fois.
+- **Versement** (page « Demande paiement » de l'admin), au choix :
+  - **virement Stripe Connect**, si le vendeur a relié un compte Stripe depuis sa page « Paiements » ;
+  - **paiement manuel** (mobile money, banque…) : l'admin paie en dehors de l'application puis saisit la référence de la transaction.
+
+  L'admin peut aussi refuser la demande avec un motif. Le montant redevient alors disponible.
+
+Stripe Connect en mode test :
+1. Avec `STRIPE_SECRET_KEY` renseignée, le vendeur clique sur « Relier un compte Stripe » et remplit le formulaire de test de Stripe. Les valeurs de test sont proposées par Stripe.
+2. Un virement puise dans le solde **disponible** de la plateforme Stripe. En mode test, une commande payée avec la carte `4000 0000 0000 0077` crédite ce solde immédiatement.
+
+> Les virements Stripe Connect ne sont proposés en libre-service que dans certains pays (États-Unis, Royaume-Uni, EEE, Canada, Suisse…). Pour des vendeurs ailleurs, en Afrique de l'Ouest par exemple, le paiement manuel prend le relais.
+
 ### Avis clients
 
 Seul un client qui a **payé** une commande contenant le produit peut le noter (1 à 5 étoiles et un commentaire). Il a un seul avis par produit : il peut le modifier ou le supprimer. La note moyenne et le nombre d'avis du produit sont recalculés par le serveur à chaque changement. L'administrateur peut retirer un avis abusif. Les avis d'un produit sont supprimés avec lui.
@@ -118,7 +135,7 @@ Les messages sont envoyés par l'API, qui vérifie la session, valide le texte (
 | `backend` | `npm run dev` | API avec rechargement automatique (nodemon) |
 | `backend` | `npm start` | API sans rechargement |
 | `backend` | `npm run check` | Vérifie la syntaxe de tous les fichiers JS |
-| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier, commandes et paiement avec un faux Stripe, avis, chat et temps réel), sur une base MongoDB en mémoire |
+| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier, commandes et paiement avec un faux Stripe, avis, chat et temps réel, gains et retraits des vendeurs), sur une base MongoDB en mémoire |
 | `backend` | `npm run reset:admin -- <email> <motDePasse>` | Réinitialise le mot de passe d'un admin |
 | `dashboard` | `npm start` | Serveur de développement React |
 | `dashboard` | `npm run lint` | Vérifie le code avec ESLint (0 avertissement toléré) |

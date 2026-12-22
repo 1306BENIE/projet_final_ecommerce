@@ -255,6 +255,36 @@ describe("Commandes et paiement", () => {
     assert.ok(minutes > 30 && minutes <= 31, "Stripe exige au moins 30 minutes");
   });
 
+  test("commission de la plateforme figée par boutique au taux du moment, jamais montrée au client", async () => {
+    const shoes = await product(shop, { price: 10000, discount: 10 });
+    const cap = await product(otherShop, { price: 2499 });
+    await inCart(awa, shoes, 2);
+    await inCart(awa, cap, 1);
+
+    process.env.PLATFORM_COMMISSION_PERCENT = "7.5";
+    let res;
+    try {
+      res = await order(awa);
+    } finally {
+      delete process.env.PLATFORM_COMMISSION_PERCENT;
+    }
+    assert.equal(res.status, 201);
+    assert.equal(res.body.order.shops[0].commission, undefined, "le client ne voit pas la commission");
+
+    const saved = await orderModel.findById(res.body.order._id).lean();
+    assert.equal(saved.commissionPercent, 7.5);
+    // Sur le sous-total seulement (pas la livraison), arrondi à l'unité : 18000 → 1350 ; 2499 → 187.
+    assert.deepEqual(saved.shops.map((s) => s.commission), [1350, 187]);
+
+    // Taux par défaut : 10 % (le panier est toujours là, la commande n'est pas payée).
+    await orderModel.deleteMany({});
+    const again = await order(awa);
+    assert.equal(again.status, 201);
+    const second = await orderModel.findById(again.body.order._id).lean();
+    assert.equal(second.commissionPercent, 10);
+    assert.deepEqual(second.shops.map((s) => s.commission), [1800, 250]);
+  });
+
   test("une seule commande en attente par client : la seconde → 409 avec son identifiant", async () => {
     const p = await product(shop, { stock: 5 });
     await inCart(awa, p, 2);
