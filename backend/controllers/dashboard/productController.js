@@ -3,6 +3,7 @@ const responseReturn = require("../../utiles/response");
 const { uploadImage, destroyImage } = require("../../utiles/cloudinary");
 const { parseImageForm, removeTempFiles, slugify } = require("../../utiles/upload");
 const productModel = require("../../models/productModel");
+const reviewModel = require("../../models/reviewModel");
 const categoryModel = require("../../models/categoryModel");
 const { productFieldsSchema } = require("../../validators/productSchemas");
 
@@ -138,7 +139,8 @@ class productController {
   product_delete = async (req, res) => {
     const product = await productModel.findOneAndDelete(ownProduct(req));
     if (!product) return responseReturn(res, 404, { error: NOT_FOUND });
-    await destroyImages(product.images);
+    // Ses avis disparaissent avec lui (les commandes gardent leur copie du produit).
+    await Promise.all([destroyImages(product.images), reviewModel.deleteMany({ productId: product._id })]);
     return responseReturn(res, 200, { productId: product._id, message: "Produit supprimé" });
   };
 

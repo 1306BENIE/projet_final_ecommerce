@@ -98,6 +98,10 @@ stripe listen --forward-to localhost:5000/api/payments/webhook   # affiche le se
 
 Le stock est réservé dès la création de la commande. Il est rendu si le client annule ou ne paie pas dans les 31 minutes.
 
+### Avis clients
+
+Seul un client qui a **payé** une commande contenant le produit peut le noter (1 à 5 étoiles et un commentaire). Il a un seul avis par produit : il peut le modifier ou le supprimer. La note moyenne et le nombre d'avis du produit sont recalculés par le serveur à chaque changement. L'administrateur peut retirer un avis abusif. Les avis d'un produit sont supprimés avec lui.
+
 ## Scripts utiles
 
 | Dossier | Commande | Rôle |
@@ -105,7 +109,7 @@ Le stock est réservé dès la création de la commande. Il est rendu si le clie
 | `backend` | `npm run dev` | API avec rechargement automatique (nodemon) |
 | `backend` | `npm start` | API sans rechargement |
 | `backend` | `npm run check` | Vérifie la syntaxe de tous les fichiers JS |
-| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier, commandes et paiement avec un faux Stripe), sur une base MongoDB en mémoire |
+| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier, commandes et paiement avec un faux Stripe, avis), sur une base MongoDB en mémoire |
 | `backend` | `npm run reset:admin -- <email> <motDePasse>` | Réinitialise le mot de passe d'un admin |
 | `dashboard` | `npm start` | Serveur de développement React |
 | `dashboard` | `npm run lint` | Vérifie le code avec ESLint (0 avertissement toléré) |
