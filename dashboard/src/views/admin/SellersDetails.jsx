@@ -109,9 +109,17 @@ const SellersDetails = () => {
     <div className="px-2 lg:px-7 pt-5">
       <div className="flex justify-between items-center mb-3">
         <h1 className="text-[20px] font-bold">Fiche du vendeur</h1>
-        <Link to={LIST_PATH[seller.status]} className="underline font-semibold">
-          Retour à la liste
-        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            to={`/admin/dashboard/chat-seller/${seller._id}`}
+            className="bg-blue-600 hover:bg-blue-700 text-white rounded-md px-4 py-2 font-semibold"
+          >
+            Contacter<span className="sr-only"> {seller.name}</span>
+          </Link>
+          <Link to={LIST_PATH[seller.status]} className="underline font-semibold">
+            Retour à la liste
+          </Link>
+        </div>
       </div>
 
       <div className="w-full p-4 bg-[#6a5fdf] rounded-md text-[#d0d2d6]">

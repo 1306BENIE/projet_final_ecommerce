@@ -64,6 +64,11 @@ const adminRoutes = [
     role: "admin",
   },
   {
+    path: "admin/dashboard/chat-seller/:sellerId",
+    element: <ChatSeller />,
+    role: "admin",
+  },
+  {
     path: "admin/dashboard/order/details/:orderId",
     element: <OrdersDetails />,
     role: "admin",

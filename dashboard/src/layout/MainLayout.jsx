@@ -2,9 +2,12 @@ import React, { useState } from "react";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 import { Outlet } from "react-router-dom";
+import useChatSocket from "../realtime/useChatSocket";
 
 const MainLayout = () => {
   const [showSidebar, setShowSidebar] = useState(false);
+  // Messages en temps réel (et non-lus du menu) tant que l'utilisateur est connecté.
+  useChatSocket();
 
   return (
     <div className="min-h-screen w-full bg-[#cdcae9]">

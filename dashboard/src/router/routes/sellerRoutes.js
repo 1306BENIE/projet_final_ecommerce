@@ -79,7 +79,7 @@ const sellerRoutes = [
     status: "active",
   },
   {
-    path: "/seller/dashboard/chat-customer/:customerId",
+    path: "/seller/dashboard/chat-customer/:conversationId",
     element: <SellerToCustomer />,
     role: "seller",
     status: "active",
