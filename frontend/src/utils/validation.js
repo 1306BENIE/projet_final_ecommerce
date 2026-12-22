@@ -29,3 +29,21 @@ export const checkConfirmation = (password, confirmation) =>
 
 // { champ: message } → true s'il n'y a aucune erreur.
 export const isValid = (errors) => Object.values(errors).every((message) => !message);
+
+// Adresse de livraison : mêmes règles que validators/orderSchemas.js.
+const PHONE = /^\+?[0-9 ().-]{8,20}$/;
+const lengthCheck = (label, value, min, max) => {
+  const length = value.trim().length;
+  if (length === 0) return `${label} est obligatoire`;
+  if (length < min) return `${label} : au moins ${min} caractères`;
+  if (length > max) return `${label} : ${max} caractères maximum`;
+  return "";
+};
+
+export const checkShippingAddress = ({ fullName, phone, address, city, region }) => ({
+  fullName: lengthCheck("Le nom complet", fullName, 2, 80),
+  phone: !phone.trim() ? "Le téléphone est obligatoire" : PHONE.test(phone.trim()) ? "" : "Numéro de téléphone invalide",
+  address: lengthCheck("L'adresse", address, 5, 200),
+  city: lengthCheck("La ville", city, 1, 60),
+  region: lengthCheck("La région", region, 1, 60),
+});
