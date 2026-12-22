@@ -27,4 +27,11 @@ const clearAuthCookie = (res, name = STAFF_COOKIE) => {
 const setCustomerCookie = (res, token) => setAuthCookie(res, token, CUSTOMER_COOKIE);
 const clearCustomerCookie = (res) => clearAuthCookie(res, CUSTOMER_COOKIE);
 
-module.exports = { setAuthCookie, clearAuthCookie, setCustomerCookie, clearCustomerCookie, CUSTOMER_COOKIE };
+module.exports = {
+  setAuthCookie,
+  clearAuthCookie,
+  setCustomerCookie,
+  clearCustomerCookie,
+  STAFF_COOKIE,
+  CUSTOMER_COOKIE,
+};

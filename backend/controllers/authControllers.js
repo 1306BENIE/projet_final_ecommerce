@@ -1,6 +1,5 @@
 const adminModel = require("../models/adminModel");
 const sellerModel = require("../models/sellerModel");
-const sellerCustomerModel = require("../models/chat/sellerCustomerModel");
 const responseReturn = require("../utiles/response");
 const createToken = require("../utiles/tokenCreate");
 const { setAuthCookie, clearAuthCookie } = require("../utiles/authCookie");
@@ -47,7 +46,6 @@ class authControllers {
       }
       throw error;
     }
-    await sellerCustomerModel.create({ myId: seller.id });
     const token = await createToken({ id: seller.id, role: seller.role });
     setAuthCookie(res, token);
     return responseReturn(res, 201, {
