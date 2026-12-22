@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import api, { errorPayload } from "../api/api";
+import { delete_review, save_review } from "./reviewSlice";
 
 // Fiche produit (page /product/:slug) et suggestions.
 
@@ -46,7 +47,17 @@ const productSlice = createSlice({
         state.status = "failed";
         state.notFound = payload?.status === 404;
         state.error = payload?.error || "Impossible de charger le produit";
-      });
+      })
+      // Après un avis ajouté, modifié ou supprimé : note et nombre d'avis à jour.
+      .addMatcher(
+        (action) => (save_review.fulfilled.match(action) || delete_review.fulfilled.match(action)) && action.payload.summary,
+        (state, { payload, meta }) => {
+          const productId = typeof meta.arg === "string" ? meta.arg : meta.arg.productId;
+          if (state.product?._id !== productId) return;
+          state.product.rating = payload.summary.average;
+          state.product.reviewCount = payload.summary.count;
+        }
+      );
   },
 });
 
