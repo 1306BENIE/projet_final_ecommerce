@@ -37,4 +37,25 @@ const payoutMinAmount = () => {
   return Number.isInteger(value) && value >= 1 ? value : DEFAULT_PAYOUT_MIN;
 };
 
-module.exports = { currency, shippingFeePerShop, shopUrl, dashboardUrl, commissionPercent, payoutMinAmount };
+// Fuseau horaire des statistiques : une vente de 23 h 30 compte pour le bon
+// jour et la bonne heure. Nom IANA (Africa/Abidjan, Europe/Paris...).
+const DEFAULT_TIMEZONE = "Africa/Abidjan";
+const analyticsTimezone = () => {
+  const value = (process.env.ANALYTICS_TIMEZONE || DEFAULT_TIMEZONE).trim();
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: value });
+    return value;
+  } catch {
+    return DEFAULT_TIMEZONE;
+  }
+};
+
+module.exports = {
+  currency,
+  shippingFeePerShop,
+  shopUrl,
+  dashboardUrl,
+  commissionPercent,
+  payoutMinAmount,
+  analyticsTimezone,
+};
