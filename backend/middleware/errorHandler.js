@@ -1,3 +1,5 @@
+const HttpError = require("../utiles/httpError");
+
 // Route inconnue : réponse JSON plutôt que la page HTML par défaut d'Express.
 const notFound = (req, res) => {
   res.status(404).json({ error: "Ressource introuvable" });
@@ -7,6 +9,9 @@ const notFound = (req, res) => {
 // transmet aussi les promesses rejetées). Aucun détail interne n'est renvoyé.
 // eslint-disable-next-line no-unused-vars
 const errorHandler = (err, req, res, next) => {
+  if (err instanceof HttpError) {
+    return res.status(err.status).json({ ...err.details, error: err.message });
+  }
   if (err.type === "entity.parse.failed") {
     return res.status(400).json({ error: "Corps de requête JSON invalide" });
   }
