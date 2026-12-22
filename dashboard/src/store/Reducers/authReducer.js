@@ -113,6 +113,18 @@ export const authReducer = createSlice({
     const resetSession = () => ({ ...initialState, authChecked: true });
     builder.addCase(logout.fulfilled, resetSession);
     builder.addCase(logout.rejected, resetSession);
+
+    // Compte de versement relu chez Stripe (page Paiements) : le profil affiche
+    // aussitôt le nouvel état. Action désignée par son type pour éviter un
+    // import circulaire avec payoutReducer.
+    builder.addMatcher(
+      (action) => action.type === "payout/refresh_stripe_account/fulfilled",
+      (state, { payload }) => {
+        if (state.userInfo?.role === "seller") {
+          state.userInfo.payment = payload.stripe.ready ? "active" : "inactive";
+        }
+      }
+    );
   },
 });
 

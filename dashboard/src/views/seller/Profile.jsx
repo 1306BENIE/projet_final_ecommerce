@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import { FaRegEdit } from "react-icons/fa";
 import { FadeLoader, PropagateLoader } from "react-spinners";
 import { toast } from "sonner";
@@ -160,9 +161,12 @@ const Profile = () => {
                     {statusLabel(userInfo.status)}
                   </span>
                 </div>
-                <div className="flex gap-2">
-                  <span>Compte de paiement :</span>
-                  <span>{userInfo.payment === "active" ? "Actif" : "Pas encore configuré"}</span>
+                <div className="flex flex-wrap gap-2">
+                  <span>Compte Stripe :</span>
+                  <span>{userInfo.payment === "active" ? "Prêt pour les virements" : "Pas encore relié"}</span>
+                  <Link to="/seller/dashboard/payments" className="underline font-semibold">
+                    Gérer mes paiements
+                  </Link>
                 </div>
               </div>
             </div>

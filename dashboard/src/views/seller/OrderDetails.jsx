@@ -118,9 +118,21 @@ const OrderDetails = () => {
                 <dd>{formatMoney(order.shippingFee)}</dd>
               </div>
               <div className="flex justify-between text-base font-bold">
-                <dt>Total</dt>
+                <dt>Total payé par le client</dt>
                 <dd>{formatMoney(order.total)}</dd>
               </div>
+              {order.earning !== undefined && (
+                <>
+                  <div className="flex justify-between">
+                    <dt>Commission de la plateforme</dt>
+                    <dd>− {formatMoney(order.commission)}</dd>
+                  </div>
+                  <div className="flex justify-between text-base font-bold">
+                    <dt>Votre gain</dt>
+                    <dd>{formatMoney(order.earning)}</dd>
+                  </div>
+                </>
+              )}
             </dl>
           </Card>
 
