@@ -80,6 +80,24 @@ La boutique n'affiche que les produits des vendeurs **actifs** qui ont renseign�
 
 Les sessions client et vendeur utilisent deux cookies distincts (`customerToken` et `accessToken`) : on peut être connecté comme client dans la boutique et comme vendeur dans le dashboard, dans le même navigateur. Changer son mot de passe client déconnecte ses autres appareils.
 
+### Paiement (Stripe, mode test)
+
+Le paiement passe par la page hébergée de Stripe (Checkout) : aucune donnée de carte ne transite par le projet.
+
+1. Crée un compte Stripe et récupère la **clé secrète de test** (`sk_test_...`) sur https://dashboard.stripe.com/test/apikeys.
+2. Ajoute-la dans `backend/.env` : `STRIPE_SECRET_KEY=sk_test_...` (jamais de clé `sk_live_` en développement, et jamais dans Git).
+3. Paie avec la carte de test `4242 4242 4242 4242`, une date d'expiration future et n'importe quel code à 3 chiffres.
+
+Sans clé, la boutique fonctionne mais le bouton de paiement est désactivé.
+
+Le serveur ne croit jamais le navigateur : une commande n'est marquée payée qu'après vérification auprès de Stripe (montant, devise, session). Cette vérification se fait au retour du client sur la boutique et, si `STRIPE_WEBHOOK_SECRET` est renseigné, par le webhook signé `POST /api/payments/webhook`. En local, la [CLI Stripe](https://docs.stripe.com/stripe-cli) relaie le webhook :
+
+```bash
+stripe listen --forward-to localhost:5000/api/payments/webhook   # affiche le secret whsec_... à copier dans .env
+```
+
+Le stock est réservé dès la création de la commande. Il est rendu si le client annule ou ne paie pas dans les 31 minutes.
+
 ## Scripts utiles
 
 | Dossier | Commande | Rôle |
@@ -87,7 +105,7 @@ Les sessions client et vendeur utilisent deux cookies distincts (`customerToken`
 | `backend` | `npm run dev` | API avec rechargement automatique (nodemon) |
 | `backend` | `npm start` | API sans rechargement |
 | `backend` | `npm run check` | Vérifie la syntaxe de tous les fichiers JS |
-| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier), sur une base MongoDB en mémoire |
+| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier, commandes et paiement avec un faux Stripe), sur une base MongoDB en mémoire |
 | `backend` | `npm run reset:admin -- <email> <motDePasse>` | Réinitialise le mot de passe d'un admin |
 | `dashboard` | `npm start` | Serveur de développement React |
 | `dashboard` | `npm run lint` | Vérifie le code avec ESLint (0 avertissement toléré) |

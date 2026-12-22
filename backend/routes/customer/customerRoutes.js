@@ -2,9 +2,12 @@ const express = require("express");
 const customerAuthController = require("../../controllers/customer/customerAuthController");
 const cartController = require("../../controllers/customer/cartController");
 const wishlistController = require("../../controllers/customer/wishlistController");
+const orderController = require("../../controllers/customer/orderController");
 const customerAuth = require("../../middleware/customerAuth");
 const validate = require("../../middleware/validate");
 const validateObjectId = require("../../middleware/validateObjectId");
+const validateQuery = require("../../middleware/validateQuery");
+const { createOrderSchema, customerOrderQuerySchema } = require("../../validators/orderSchemas");
 const {
   customerRegisterSchema,
   customerLoginSchema,
@@ -15,6 +18,7 @@ const {
 
 const router = express.Router();
 const productId = validateObjectId("productId");
+const orderId = validateObjectId("id");
 
 // Compte client (boutique). Cookie de session : customerToken.
 router.post("/customer/register", validate(customerRegisterSchema), customerAuthController.register);
@@ -33,5 +37,12 @@ router.delete("/customer/cart/:productId", customerAuth, productId, cartControll
 router.get("/customer/wishlist", customerAuth, wishlistController.wishlist_get);
 router.put("/customer/wishlist/:productId", customerAuth, productId, wishlistController.wishlist_add);
 router.delete("/customer/wishlist/:productId", customerAuth, productId, wishlistController.wishlist_remove);
+
+// Commandes et paiement (Stripe Checkout)
+router.get("/customer/checkout", customerAuth, orderController.checkout_get);
+router.post("/customer/orders", customerAuth, validate(createOrderSchema), orderController.order_create);
+router.get("/customer/orders", customerAuth, validateQuery(customerOrderQuerySchema), orderController.orders_get);
+router.get("/customer/orders/:id", customerAuth, orderId, orderController.order_get);
+router.post("/customer/orders/:id/cancel", customerAuth, orderId, orderController.order_cancel);
 
 module.exports = router;
