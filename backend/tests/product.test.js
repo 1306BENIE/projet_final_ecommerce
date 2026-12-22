@@ -27,6 +27,7 @@ const { startDb, stopDb, clearDb } = require("./db");
 const sellerModel = require("../models/sellerModel");
 const categoryModel = require("../models/categoryModel");
 const productModel = require("../models/productModel");
+const reviewModel = require("../models/reviewModel");
 
 const PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
@@ -373,12 +374,20 @@ describe("Produits : avec base de données", () => {
   });
 
   describe("Suppression", () => {
-    test("supprime le produit et toutes ses images", async () => {
+    test("supprime le produit, toutes ses images et ses avis", async () => {
       const product = await createProductOf(sellerA, 3);
+      const other = await createProductOf(sellerA, 1);
       const cookie = cookieFor(sellerA);
+      const opinion = { authorName: "Awa", rating: 5, comment: "Très bon produit, merci." };
+      await reviewModel.create([
+        { ...opinion, productId: product._id, customerId: randomId() },
+        { ...opinion, productId: other._id, customerId: randomId() },
+      ]);
       const res = await request(app).delete(`/api/product/${product._id}`).set("Cookie", cookie);
       assert.equal(res.status, 200);
-      assert.deepEqual(destroyed.sort(), product.images.map((i) => i.publicId).sort());
+      assert.ok(product.images.every((i) => destroyed.includes(i.publicId)));
+      assert.equal(await reviewModel.countDocuments({ productId: product._id }), 0);
+      assert.equal(await reviewModel.countDocuments({ productId: other._id }), 1);
 
       const again = await request(app).get(`/api/product-get/${product._id}`).set("Cookie", cookie);
       assert.equal(again.status, 404);

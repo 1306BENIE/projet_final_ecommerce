@@ -63,8 +63,10 @@ const productSchema = new Schema(
     // Prix payé par le client (après remise), calculé par le serveur à chaque
     // enregistrement : jamais envoyé par le client. Sert aux filtres et tris de prix.
     finalPrice: { type: Number, min: 0, validate: isInteger },
-    // Mise à jour par les avis clients (phase 7).
+    // Moyenne des avis (arrondie au dixième) et nombre d'avis : recalculés par le
+    // serveur à chaque avis ajouté, modifié ou supprimé (services/reviews.js).
     rating: { type: Number, default: 0, min: 0, max: 5 },
+    reviewCount: { type: Number, default: 0, min: 0, validate: isInteger },
   },
   { timestamps: true }
 );

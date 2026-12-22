@@ -18,7 +18,8 @@ const isVisibleSeller = (seller) => seller?.status === "active" && typeof seller
 
 // Champs publics d'un produit : ni publicId Cloudinary, ni données du vendeur
 // autres que sa boutique.
-const PUBLIC_FIELDS = "name slug brand price discount finalPrice stock rating images._id images.url categoryId sellerId createdAt";
+const PUBLIC_FIELDS =
+  "name slug brand price discount finalPrice stock rating reviewCount images._id images.url categoryId sellerId createdAt";
 
 const REFS = [
   { path: "categoryId", select: "name slug" },
@@ -77,6 +78,7 @@ const toPublicProduct = (p) => ({
   finalPrice: p.finalPrice,
   stock: p.stock,
   rating: p.rating,
+  reviewCount: p.reviewCount ?? 0,
   images: (p.images || []).map((image) => ({ _id: image._id, url: image.url })),
   category: p.categoryId ? { _id: p.categoryId._id, name: p.categoryId.name, slug: p.categoryId.slug } : null,
   shop: p.sellerId
