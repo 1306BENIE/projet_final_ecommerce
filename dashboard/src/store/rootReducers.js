@@ -5,6 +5,7 @@ import sellerReducer from "./Reducers/sellerReducer";
 import orderReducer from "./Reducers/orderReducer";
 import reviewReducer from "./Reducers/reviewReducer";
 import chatReducer from "./Reducers/chatReducer";
+import payoutReducer from "./Reducers/payoutReducer";
 
 const rootReducers = {
   auth: authReducer,
@@ -14,6 +15,7 @@ const rootReducers = {
   order: orderReducer,
   review: reviewReducer,
   chat: chatReducer,
+  payout: payoutReducer,
 };
 
 export default rootReducers;

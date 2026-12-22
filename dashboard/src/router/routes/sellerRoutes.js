@@ -76,7 +76,8 @@ const sellerRoutes = [
     path: "/seller/dashboard/payments",
     element: <Payments />,
     role: "seller",
-    status: "active",
+    // Un vendeur suspendu garde le droit de retirer l'argent déjà gagné.
+    visibility: ["active", "deactive"],
   },
   {
     path: "/seller/dashboard/chat-customer/:conversationId",

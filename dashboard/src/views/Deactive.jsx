@@ -20,7 +20,8 @@ const Deactive = () => {
           </p>
         )}
         <p className="mb-5">
-          Vous pouvez toujours consulter vos commandes et mettre à jour votre profil. Corrigez le problème indiqué puis
+          Vous pouvez toujours consulter vos commandes, retirer l'argent déjà gagné et mettre à jour votre profil.
+          Corrigez le problème indiqué puis
           écrivez à l'administrateur depuis l'assistance.
         </p>
         <div className="flex flex-wrap gap-3">
@@ -29,6 +30,9 @@ const Deactive = () => {
           </Link>
           <Link to="/seller/dashboard/orders" className="border border-[#d0d2d6] rounded-md px-5 py-2">
             Mes commandes
+          </Link>
+          <Link to="/seller/dashboard/payments" className="border border-[#d0d2d6] rounded-md px-5 py-2">
+            Mes paiements
           </Link>
           <Link to="/seller/dashboard/chat-support" className="border border-[#d0d2d6] rounded-md px-5 py-2">
             Contacter le support
