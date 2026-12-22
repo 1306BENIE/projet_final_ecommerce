@@ -1,12 +1,15 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { FiGrid, FiHeart, FiLock, FiLogOut, FiPackage, FiShoppingCart } from "react-icons/fi";
+import { FiGrid, FiHeart, FiLock, FiLogOut, FiMessageCircle, FiPackage, FiShoppingCart } from "react-icons/fi";
 import PageBanner from "../../components/ui/PageBanner";
 import useLogout from "../../hooks/useLogout";
+import { selectUnreadTotal } from "../../store/chatSlice";
+import { unreadLabel } from "../../utils/chat";
 
 const LINKS = [
   { to: "/account", label: "Tableau de bord", icon: FiGrid, end: true },
   { to: "/account/orders", label: "Mes commandes", icon: FiPackage },
+  { to: "/account/messages", label: "Messages", icon: FiMessageCircle, unread: true },
   { to: "/account/wishlist", label: "Liste de souhaits", icon: FiHeart },
   { to: "/cart", label: "Mon panier", icon: FiShoppingCart },
   { to: "/account/password", label: "Mot de passe", icon: FiLock },
@@ -21,6 +24,7 @@ const linkClass = ({ isActive }) =>
 const AccountLayout = () => {
   const userInfo = useSelector((state) => state.auth.userInfo);
   const logout = useLogout();
+  const unreadTotal = useSelector(selectUnreadTotal);
 
   return (
     <>
@@ -32,11 +36,17 @@ const AccountLayout = () => {
             <p className="mb-4 truncate text-sm text-slate-500">{userInfo.email}</p>
             <nav aria-label="Mon compte">
               <ul className="flex flex-col gap-1">
-                {LINKS.map(({ to, label, icon: Icon, end }) => (
+                {LINKS.map(({ to, label, icon: Icon, end, unread }) => (
                   <li key={to}>
                     <NavLink to={to} end={end} className={linkClass}>
                       <Icon aria-hidden="true" />
                       {label}
+                      {unread && unreadTotal > 0 && (
+                        <span className="ml-auto rounded-full bg-red-500 px-2 text-xs font-bold text-white">
+                          <span aria-hidden="true">{unreadTotal > 99 ? "99+" : unreadTotal}</span>
+                          <span className="sr-only">, {unreadLabel(unreadTotal)}</span>
+                        </span>
+                      )}
                     </NavLink>
                   </li>
                 ))}
