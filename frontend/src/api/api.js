@@ -1,7 +1,7 @@
 import axios from "axios";
 
 // URL de l'API configurable : VITE_API_URL dans frontend/.env.local
-// withCredentials : le cookie de session httpOnly sera envoyé (comptes clients, phase 5).
+// withCredentials : le navigateur envoie le cookie de session httpOnly (customerToken).
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
   withCredentials: true,

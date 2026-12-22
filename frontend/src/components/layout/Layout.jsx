@@ -1,19 +1,33 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { Toaster } from "sonner";
 import Header from "./Header";
 import Footer from "./Footer";
 import { get_categories } from "../../store/homeSlice";
+import { get_me } from "../../store/authSlice";
+import { get_cart } from "../../store/cartSlice";
+import { get_wishlist } from "../../store/wishlistSlice";
 
 // Cadre commun à toutes les pages : en-tête, contenu, pied de page.
 const Layout = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
+  const userId = useSelector((state) => state.auth.userInfo?._id);
 
-  // Catégories : utilisées par l'en-tête, l'accueil et les filtres.
+  // Catégories (en-tête, accueil, filtres) et session du client.
   useEffect(() => {
     dispatch(get_categories());
+    dispatch(get_me());
   }, [dispatch]);
+
+  // Client connecté (au démarrage ou après connexion) : compteurs du panier et
+  // de la liste de souhaits dans l'en-tête, cœurs des cartes produit.
+  useEffect(() => {
+    if (!userId) return;
+    dispatch(get_cart());
+    dispatch(get_wishlist());
+  }, [dispatch, userId]);
 
   // Nouvelle page → retour en haut (les changements de filtres ne bougent pas la page).
   useEffect(() => {
@@ -33,6 +47,7 @@ const Layout = () => {
         <Outlet />
       </main>
       <Footer />
+      <Toaster position="top-center" richColors closeButton />
     </div>
   );
 };
