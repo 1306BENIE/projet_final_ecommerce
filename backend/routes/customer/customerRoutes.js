@@ -4,7 +4,9 @@ const cartController = require("../../controllers/customer/cartController");
 const wishlistController = require("../../controllers/customer/wishlistController");
 const orderController = require("../../controllers/customer/orderController");
 const reviewController = require("../../controllers/customer/reviewController");
+const chatController = require("../../controllers/customer/chatController");
 const { reviewSchema } = require("../../validators/reviewSchemas");
+const { startConversationSchema, messageSchema, messageListQuerySchema } = require("../../validators/chatSchemas");
 const customerAuth = require("../../middleware/customerAuth");
 const validate = require("../../middleware/validate");
 const validateObjectId = require("../../middleware/validateObjectId");
@@ -21,6 +23,7 @@ const {
 const router = express.Router();
 const productId = validateObjectId("productId");
 const orderId = validateObjectId("id");
+const conversationId = validateObjectId("id");
 
 // Compte client (boutique). Cookie de session : customerToken.
 router.post("/customer/register", validate(customerRegisterSchema), customerAuthController.register);
@@ -51,5 +54,19 @@ router.post("/customer/orders/:id/cancel", customerAuth, orderId, orderControlle
 router.get("/customer/reviews/:productId", customerAuth, productId, reviewController.review_get);
 router.put("/customer/reviews/:productId", customerAuth, productId, validate(reviewSchema), reviewController.review_put);
 router.delete("/customer/reviews/:productId", customerAuth, productId, reviewController.review_delete);
+
+// Messages avec les boutiques (temps réel : realtime/socket.js)
+const chat = "/customer/chat/conversations";
+router.get(chat, customerAuth, chatController.conversations_get);
+router.post(chat, customerAuth, validate(startConversationSchema), chatController.conversation_start);
+router.get(
+  `${chat}/:id/messages`,
+  customerAuth,
+  conversationId,
+  validateQuery(messageListQuerySchema),
+  chatController.messages_get
+);
+router.post(`${chat}/:id/messages`, customerAuth, conversationId, validate(messageSchema), chatController.message_post);
+router.put(`${chat}/:id/read`, customerAuth, conversationId, chatController.read_put);
 
 module.exports = router;

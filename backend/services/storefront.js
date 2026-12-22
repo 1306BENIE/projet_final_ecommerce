@@ -88,6 +88,7 @@ const toPublicProduct = (p) => ({
 });
 
 module.exports = {
+  VISIBLE_SELLER,
   visibleSellerIds,
   isVisibleSeller,
   findVisibleProduct,
