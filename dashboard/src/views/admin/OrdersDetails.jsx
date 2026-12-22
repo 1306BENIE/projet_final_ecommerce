@@ -109,7 +109,7 @@ const OrdersDetails = () => {
         </div>
 
         {order.shops.map((shop) => (
-          <section key={shop.sellerId} className="rounded-md bg-[#8288ed] p-4">
+          <section key={shop.sellerId} className="rounded-md bg-[#9e97e9] p-4 text-[#000]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <h2 className="text-base font-bold">{shop.shopName}</h2>
               {order.status === "paid" && <StatusBadge statuses={SHOP_STATUS} status={shop.status} />}
