@@ -1,5 +1,7 @@
 require("dotenv").config();
+const http = require("http");
 const app = require("./app");
+const { initSocket } = require("./realtime/socket");
 const connectToDatabase = require("./utiles/db");
 const { expireStaleOrders } = require("./services/orders");
 
@@ -22,7 +24,10 @@ const start = async () => {
     console.warn("STRIPE_WEBHOOK_SECRET absent : les paiements sont confirmés au retour du client et par le balayage, pas par le webhook.");
   }
   await connectToDatabase();
-  app.listen(PORT, () => {
+  // Même port pour l'API et le temps réel (socket.io).
+  const server = http.createServer(app);
+  initSocket(server);
+  server.listen(PORT, () => {
     console.log(`le serveur a bien demaré sur le port http://localhost:${PORT}`);
   });
   sweepOrders();
