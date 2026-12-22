@@ -40,6 +40,9 @@ const toSellerOrder = (order) => {
     subtotal: shop.subtotal,
     shippingFee: shop.shippingFee,
     total: shop.total,
+    // Part de la plateforme et gain du vendeur sur cette commande.
+    commission: shop.commission ?? 0,
+    earning: shop.total - (shop.commission ?? 0),
     status: shop.status,
     statusUpdatedAt: shop.statusUpdatedAt ?? null,
   };
