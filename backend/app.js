@@ -6,6 +6,7 @@ const categoryRoute = require("./routes/dashboard/categoryRoutes");
 const productRoute = require("./routes/dashboard/productRoutes");
 const sellerRoute = require("./routes/dashboard/sellerRoutes");
 const homeRoute = require("./routes/home/homeRoutes");
+const customerRoute = require("./routes/customer/customerRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 
 // Origines autorisées : dashboard (3000) et boutique (3001) par défaut.
@@ -27,6 +28,7 @@ app.use("/api", categoryRoute);
 app.use("/api", productRoute);
 app.use("/api", sellerRoute);
 app.use("/api", homeRoute);
+app.use("/api", customerRoute);
 
 app.use(notFound);
 app.use(errorHandler);
