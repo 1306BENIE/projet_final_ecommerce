@@ -47,7 +47,15 @@ const Shop = () => {
     categories.find((c) => c.slug === params.category)?.name ||
     (category?.slug === params.category ? category.name : "");
   const title = params.q ? `Résultats pour « ${params.q} »` : categoryName || "Boutique";
-  useDocumentTitle(title);
+  // Adresse canonique : la catégorie seule (tri, prix et pages ne créent pas
+  // de nouvelles pages pour les moteurs de recherche) ; une recherche n'est pas indexée.
+  useDocumentTitle(title, {
+    path: params.category ? `/shop?category=${params.category}` : "/shop",
+    description: categoryName
+      ? `${categoryName} : comparez les prix et les avis des boutiques locales sur Easy Shop.`
+      : "Tous les produits des boutiques locales : filtrez par catégorie, prix et note.",
+    noindex: Boolean(params.q),
+  });
 
   // Forme fonctionnelle : part toujours de l'URL du moment (le curseur de prix
   // applique son filtre avec un léger délai).
@@ -92,6 +100,8 @@ const Shop = () => {
         </div>
 
         <div ref={resultsRef} className="min-w-0 flex-1 scroll-mt-4">
+          {/* Titre de section pour les cartes produit (h3) : ordre des titres respecté. */}
+          <h2 className="sr-only">Résultats</h2>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 px-4 py-3">
             <p className="font-medium text-slate-600" aria-live="polite">
               {loading && "Recherche…"}

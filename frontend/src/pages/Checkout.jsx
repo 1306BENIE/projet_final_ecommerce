@@ -30,7 +30,7 @@ const Summary = ({ cart, summary }) => (
           {group.items.map((item) => (
             <li key={item.product._id} className="flex justify-between gap-4">
               <span className="min-w-0 truncate">
-                {item.product.name} <span className="text-slate-400">× {item.quantity}</span>
+                {item.product.name} <span className="text-slate-500">× {item.quantity}</span>
               </span>
               <span className="shrink-0">{formatMoney(item.lineTotal)}</span>
             </li>
@@ -65,7 +65,7 @@ const Summary = ({ cart, summary }) => (
 );
 
 const Checkout = () => {
-  useDocumentTitle("Commander");
+  useDocumentTitle("Commander", { noindex: true });
   const dispatch = useDispatch();
   const { data, status, error } = useSelector((state) => state.order.checkout);
   const { field, submit, submitting, serverError, setValues } = useForm(EMPTY);

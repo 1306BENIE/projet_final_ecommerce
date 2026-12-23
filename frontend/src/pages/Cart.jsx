@@ -56,7 +56,7 @@ const Summary = ({ cart }) => (
 
 // Panier : articles groupés par boutique, puis articles indisponibles.
 const Cart = () => {
-  useDocumentTitle("Panier");
+  useDocumentTitle("Panier", { noindex: true });
   const dispatch = useDispatch();
   const { cart, status, error } = useSelector((state) => state.cart);
 

@@ -36,7 +36,7 @@ const AvailableItem = ({ product }) => {
         type="button"
         onClick={addToCart}
         disabled={adding || product.stock < 1}
-        className="flex items-center justify-center gap-2 rounded-md border border-brand px-3 py-2 text-sm font-semibold text-brand hover:bg-brand hover:text-white disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400 disabled:hover:bg-transparent"
+        className="flex items-center justify-center gap-2 rounded-md border border-brand px-3 py-2 text-sm font-semibold text-brand hover:bg-brand hover:text-white disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-500 disabled:hover:bg-transparent"
       >
         <FiShoppingCart aria-hidden="true" />
         {product.stock < 1 ? "Rupture de stock" : adding ? "Ajout…" : "Ajouter au panier"}
@@ -78,7 +78,7 @@ const UnavailableItem = ({ product }) => {
 };
 
 const Wishlist = () => {
-  useDocumentTitle("Liste de souhaits");
+  useDocumentTitle("Liste de souhaits", { noindex: true });
   const dispatch = useDispatch();
   const { items, status, error } = useSelector((state) => state.wishlist);
 

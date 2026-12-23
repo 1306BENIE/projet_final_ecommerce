@@ -27,7 +27,7 @@ const ProductCard = ({ product, layout = "grid" }) => {
             className={`aspect-square w-full transition duration-500 group-hover:scale-105 ${outOfStock ? "opacity-60" : ""}`}
           />
           {product.discount > 0 && (
-            <span className="absolute left-2 top-2 rounded-full bg-red-500 px-2 py-1 text-xs font-semibold text-white">
+            <span className="absolute left-2 top-2 rounded-full bg-red-600 px-2 py-1 text-xs font-semibold text-white">
               -{product.discount} %
             </span>
           )}

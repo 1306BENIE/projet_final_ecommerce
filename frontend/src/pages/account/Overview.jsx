@@ -29,7 +29,7 @@ const Tile = ({ icon: Icon, label, value, to }) => {
 
 // Accueil de l'espace client.
 const Overview = () => {
-  useDocumentTitle("Mon compte");
+  useDocumentTitle("Mon compte", { noindex: true });
   const userInfo = useSelector((state) => state.auth.userInfo);
   const cartCount = useSelector((state) => state.cart.cart?.count ?? 0);
   const wishlistCount = useSelector((state) => state.wishlist.productIds.length);

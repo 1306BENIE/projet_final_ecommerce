@@ -11,8 +11,8 @@ const Price = ({ product, size = "base" }) => {
       {product.discount > 0 && (
         <>
           <span className="sr-only">au lieu de</span>
-          <del className={`text-slate-400 ${big ? "text-lg" : "text-sm"}`}>{formatMoney(product.price)}</del>
-          {big && <span className="rounded bg-red-500 px-2 py-0.5 text-sm font-semibold text-white">-{product.discount} %</span>}
+          <del className={`text-slate-500 ${big ? "text-lg" : "text-sm"}`}>{formatMoney(product.price)}</del>
+          {big && <span className="rounded bg-red-600 px-2 py-0.5 text-sm font-semibold text-white">-{product.discount} %</span>}
         </>
       )}
     </span>

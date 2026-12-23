@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { get_categories, get_sections } from "../store/homeSlice";
+import { get_banners, get_categories, get_sections } from "../store/homeSlice";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import HScroller from "../components/ui/HScroller";
+import BannerCarousel from "../components/home/BannerCarousel";
+import { imageUrl } from "../utils/images";
 import ProductCard from "../components/product/ProductCard";
 import ProductMiniList from "../components/product/ProductMiniList";
 import { ProductGridSkeleton, LineSkeleton } from "../components/ui/Skeletons";
@@ -57,7 +59,7 @@ const Categories = () => {
             className="group relative block h-44 overflow-hidden rounded-md border border-slate-200"
           >
             <img
-              src={category.image}
+              src={imageUrl(category.image, 400)}
               alt=""
               loading="lazy"
               className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -74,11 +76,15 @@ const Categories = () => {
 
 const Home = () => {
   const dispatch = useDispatch();
-  const { sections, sectionsStatus, sectionsError } = useSelector((state) => state.home);
-  useDocumentTitle("Accueil");
+  const { sections, sectionsStatus, sectionsError, banners, bannersStatus } = useSelector((state) => state.home);
+  useDocumentTitle("Accueil", {
+    path: "/",
+    description: "Achetez en ligne auprès des boutiques locales vérifiées : promotions, nouveautés et produits les mieux notés.",
+  });
 
   useEffect(() => {
     dispatch(get_sections());
+    dispatch(get_banners());
   }, [dispatch]);
 
   const loading = sectionsStatus === "idle" || sectionsStatus === "loading";
@@ -88,9 +94,26 @@ const Home = () => {
     { title: "En promotion", products: sections.discounted },
   ].filter((column) => column.products.length > 0);
 
+  // Le temps de charger les bannières, la place du carrousel est réservée (pas
+  // de saut de mise en page) ; sans bannière, le bandeau par défaut s'affiche.
+  const bannersLoading = bannersStatus === "idle" || bannersStatus === "loading";
+  let top = <Hero />;
+  if (banners.length > 0) top = <BannerCarousel banners={banners} />;
+  else if (bannersLoading) {
+    top = (
+      <div className="page mt-2" aria-hidden="true">
+        <div className="aspect-[8/3] w-full animate-pulse rounded-xl bg-slate-100" />
+      </div>
+    );
+  }
+  // Le bandeau par défaut porte le titre de la page ; sans lui, un titre
+  // réservé aux lecteurs d'écran garde un h1 unique sur l'accueil.
+  const heroShown = banners.length === 0 && !bannersLoading;
+
   return (
     <>
-      <Hero />
+      {!heroShown && <h1 className="sr-only">Easy Shop : les boutiques locales près de chez vous</h1>}
+      {top}
 
       <section className="page mt-16" aria-labelledby="titre-categories">
         <SectionTitle>

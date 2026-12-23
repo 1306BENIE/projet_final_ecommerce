@@ -20,19 +20,25 @@ const useChatSocket = () => {
 
   useEffect(() => {
     if (!userId) return undefined;
-    const socket = createSocket();
-    socket.on("connect", () => {
-      dispatch(get_conversations());
-      const { conversationId } = store.getState().chat.thread;
-      if (conversationId) dispatch(get_messages({ conversationId }));
+    let socket = null;
+    let cancelled = false; // déconnexion avant la fin du chargement du client socket
+    createSocket().then((created) => {
+      if (cancelled) return;
+      socket = created;
+      socket.on("connect", () => {
+        dispatch(get_conversations());
+        const { conversationId } = store.getState().chat.thread;
+        if (conversationId) dispatch(get_messages({ conversationId }));
+      });
+      socket.on("chat:message", (payload) => dispatch(messageReceived(payload)));
+      socket.on("chat:read", (payload) => dispatch(conversationRead(payload)));
+      socket.on("chat:presence", (payload) => dispatch(presenceChanged(payload)));
+      socket.connect();
     });
-    socket.on("chat:message", (payload) => dispatch(messageReceived(payload)));
-    socket.on("chat:read", (payload) => dispatch(conversationRead(payload)));
-    socket.on("chat:presence", (payload) => dispatch(presenceChanged(payload)));
-    socket.connect();
     return () => {
-      socket.removeAllListeners();
-      socket.disconnect();
+      cancelled = true;
+      socket?.removeAllListeners();
+      socket?.disconnect();
     };
   }, [dispatch, store, userId]);
 

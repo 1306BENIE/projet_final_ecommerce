@@ -19,7 +19,7 @@ const validate = ({ oldPassword, newPassword, confirmation }) => ({
 });
 
 const ChangePassword = () => {
-  useDocumentTitle("Mot de passe");
+  useDocumentTitle("Mot de passe", { noindex: true });
   const dispatch = useDispatch();
   const { field, submit, submitting, serverError, setValues } = useForm(EMPTY);
 

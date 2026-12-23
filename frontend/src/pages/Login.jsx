@@ -17,7 +17,7 @@ const validate = ({ email, password }) => ({
 });
 
 const Login = () => {
-  useDocumentTitle("Connexion");
+  useDocumentTitle("Connexion", { noindex: true });
   const dispatch = useDispatch();
   const [params] = useSearchParams();
   const redirect = safeRedirect(params.get("redirect"));

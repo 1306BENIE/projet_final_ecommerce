@@ -12,7 +12,7 @@ const ShopProgress = ({ status }) => {
           <li
             key={step.key}
             aria-current={i === current ? "step" : undefined}
-            className={`flex items-center gap-1 ${done ? "font-semibold text-brand-dark" : "text-slate-400"}`}
+            className={`flex items-center gap-1 ${done ? "font-semibold text-brand-dark" : "text-slate-500"}`}
           >
             {i > 0 && <span aria-hidden="true" className={`mr-1 h-px w-4 ${done ? "bg-brand" : "bg-slate-300"}`} />}
             <span

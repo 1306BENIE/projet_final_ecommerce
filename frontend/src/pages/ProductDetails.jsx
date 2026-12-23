@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { get_product } from "../store/productSlice";
 import useDocumentTitle from "../hooks/useDocumentTitle";
+import { productSeo } from "../utils/seo";
 import PageBanner from "../components/ui/PageBanner";
 import HScroller from "../components/ui/HScroller";
 import Price from "../components/ui/Price";
@@ -70,7 +71,7 @@ const Info = ({ product, onShowReviews }) => {
 
       <dl className="grid grid-cols-[8rem_1fr] gap-y-3 border-y border-slate-200 py-5 text-slate-600">
         <dt className="font-semibold text-slate-800">Disponibilité</dt>
-        <dd className={inStock ? "font-semibold text-green-600" : "font-semibold text-red-600"}>
+        <dd className={inStock ? "font-semibold text-green-700" : "font-semibold text-red-600"}>
           {inStock ? `En stock (${product.stock})` : "Rupture de stock"}
         </dd>
         <dt className="font-semibold text-slate-800">Marque</dt>
@@ -200,7 +201,12 @@ const ProductDetails = () => {
 
   // Tant que la fiche affichée n'est pas celle de l'URL, on montre le chargement.
   const current = loadedSlug === slug && status === "succeeded" && product?.slug === slug;
-  useDocumentTitle(current ? product.name : notFound ? "Produit introuvable" : "Produit");
+  const seo = useMemo(() => (current ? productSeo(product) : {}), [current, product]);
+  useDocumentTitle(current ? product.name : notFound ? "Produit introuvable" : "Produit", {
+    ...seo,
+    // Produit inexistant : la page ne doit pas être indexée.
+    noindex: !current && notFound,
+  });
 
   if (loadedSlug === slug && status === "failed") {
     return (

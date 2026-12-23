@@ -12,7 +12,7 @@ import { EmptyMessage, ErrorMessage } from "../../components/ui/StatusMessage";
 // Messages avec les boutiques : liste à gauche, conversation à droite
 // (sur mobile, l'une OU l'autre). Les nouveaux messages arrivent en temps réel.
 const Messages = () => {
-  useDocumentTitle("Messages");
+  useDocumentTitle("Messages", { noindex: true });
   const dispatch = useDispatch();
   const { conversationId } = useParams();
   const { conversations, status, error, thread, sending } = useSelector((state) => state.chat);
