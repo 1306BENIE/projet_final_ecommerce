@@ -16,7 +16,7 @@ export const BANNER_SIZE = Object.freeze({ width: 1600, height: 600 });
 
 export const BANNER_STATUS = {
   pending: { label: "En attente", badge: "bg-yellow-500 text-black" },
-  approved: { label: "Approuvée", badge: "bg-green-600 text-white" },
+  approved: { label: "Approuvée", badge: "bg-green-700 text-white" },
   rejected: { label: "Refusée", badge: "bg-slate-600 text-white" },
 };
 

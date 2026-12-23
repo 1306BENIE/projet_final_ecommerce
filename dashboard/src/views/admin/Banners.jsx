@@ -280,7 +280,7 @@ const Banners = () => {
             onClick={() => setDialog({ type: "reject", banner })}
             disabled={saving}
             aria-label={`Retirer la bannière ${label}`}
-            className={`${actionClass} bg-orange-600 text-white`}
+            className={`${actionClass} bg-orange-700 text-white`}
           >
             Retirer
           </button>
@@ -320,7 +320,7 @@ const Banners = () => {
             <img src={banner.imageUrl} alt={banner.title} loading="lazy" className="w-full aspect-[8/3] object-cover rounded" />
             <div className="flex flex-col gap-1 text-sm min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base font-semibold break-words">{banner.title}</h3>
+                <h2 className="text-base font-semibold break-words">{banner.title}</h2>
                 <StatusBadge statuses={BANNER_STATUS} status={banner.status} />
               </div>
               <p>
@@ -365,12 +365,12 @@ const Banners = () => {
         <button
           type="button"
           onClick={() => setDialog({ type: "create", banner: null })}
-          className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-4 py-2 font-medium"
+          className="bg-red-600 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-4 py-2 font-medium"
         >
           Nouvelle bannière
         </button>
       </div>
-      <div className="w-full p-4 bg-[#6a5fdf] rounded-md text-[#d0d2d6]">
+      <div className="w-full p-4 bg-[#6a5fdf] rounded-md text-white">
         <div role="group" aria-label="Filtrer par statut" className="flex flex-wrap gap-2 mb-4">
           {FILTERS.map((filter) => {
             const count = filter.value ? counts[filter.value] : null;

@@ -10,7 +10,7 @@ import { DEFAULT_SELLER_AVATAR, SELLER_STATUS, statusLabel } from "../../utils/s
 import { OverrideStyle } from "../../utils/utils";
 
 const inputClass =
-  "px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6] placeholder:text-[#c5c7cf]";
+  "px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-white placeholder:text-[#c5c7cf]";
 
 const SHOP_FIELDS = [
   { name: "shopName", label: "Nom de la boutique", placeholder: "Exemple : Chez Ami", max: 60 },
@@ -110,7 +110,7 @@ const Profile = () => {
 
       <div className="w-full flex flex-wrap">
         <div className="w-full md:w-6/12">
-          <div className="w-full p-4 bg-[#6a5fdf] text-[#d0d2d6] rounded-md">
+          <div className="w-full p-4 bg-[#6a5fdf] text-white rounded-md">
             <div className="flex justify-center items-center py-3">
               <label
                 className={`h-[150px] w-[150px] relative overflow-hidden rounded-full ${
@@ -194,7 +194,7 @@ const Profile = () => {
                     <div className="flex gap-3">
                       <button
                         type="submit"
-                        className="min-w-[140px] bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 my-2 disabled:opacity-70"
+                        className="min-w-[140px] bg-red-600 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 my-2 disabled:opacity-70"
                       >
                         {profileBusy === "shop" ? (
                           <PropagateLoader color="#fff" size={8} cssOverride={OverrideStyle} />
@@ -239,7 +239,7 @@ const Profile = () => {
 
         <div className="w-full md:w-6/12">
           <div className="w-full md:pl-7 mt-6 md:mt-0">
-            <div className="bg-[#6a5fdf] text-[#d0d2d6] rounded-md p-4">
+            <div className="bg-[#6a5fdf] text-white rounded-md p-4">
               <h2 className="text-lg font-semibold mb-3">Changer de mot de passe</h2>
               <form onSubmit={savePassword} noValidate>
                 <fieldset disabled={profileBusy === "password"}>
@@ -264,7 +264,7 @@ const Profile = () => {
                   ))}
                   <button
                     type="submit"
-                    className="min-w-[160px] bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 my-2 disabled:opacity-70"
+                    className="min-w-[160px] bg-red-600 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 my-2 disabled:opacity-70"
                   >
                     {profileBusy === "password" ? (
                       <PropagateLoader color="#fff" size={8} cssOverride={OverrideStyle} />

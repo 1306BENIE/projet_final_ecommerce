@@ -197,7 +197,7 @@ const Category = () => {
               disabled={deletingId === category._id}
               aria-label={`Supprimer ${category.name}`}
               title="Supprimer"
-              className="p-[6px] bg-red-500 hover:shadow-md hover:shadow-red-500/50 rounded disabled:opacity-50"
+              className="p-[6px] bg-red-600 hover:shadow-md hover:shadow-red-500/50 rounded disabled:opacity-50"
             >
               <FaTrash />
             </button>
@@ -210,14 +210,14 @@ const Category = () => {
   return (
     <div className="px-2 lg:px-7 pt-5">
       <div className="flex lg:hidden justify-between items-center mb-5 p-4 bg-[#6a5fdf] rounded-md">
-        <h1 className="text-[#d0d2d6] font-semibold text-lg">Catégorie</h1>
+        <h1 className="text-white font-semibold text-lg">Catégorie</h1>
         <button
           type="button"
           onClick={() => {
             resetForm();
             setShow(true);
           }}
-          className="bg-red-500 shadow-lg hover:shadow-red-500/40 px-4 py-2 cursor-pointer text-white text-sm rounded-sm"
+          className="bg-red-600 shadow-lg hover:shadow-red-500/40 px-4 py-2 cursor-pointer text-white text-sm rounded-sm"
         >
           Ajouter
         </button>
@@ -234,7 +234,7 @@ const Category = () => {
                   setCurrentPage(1);
                 }}
                 value={parPage}
-                className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
+                className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-white"
               >
                 <option value="5">5</option>
                 <option value="10">10</option>
@@ -243,7 +243,7 @@ const Category = () => {
               </select>
               <input
                 aria-label="Rechercher une catégorie"
-                className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
+                className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-white"
                 type="text"
                 placeholder="Recherche"
                 value={searchValue}
@@ -252,8 +252,8 @@ const Category = () => {
             </div>
 
             <div className="overflow-x-auto relative">
-              <table className="w-full text-left text-sm text-[#d0d2d6]">
-                <thead className="text-sm uppercase text-[#d0d2d6] border-b border-slate-700">
+              <table className="w-full text-left text-sm text-white">
+                <thead className="text-sm uppercase text-white border-b border-slate-700">
                   <tr>
                     <th scope="col" className="text-left px-4 py-3">
                       No
@@ -269,7 +269,7 @@ const Category = () => {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="text-sm text-[#d0d2d6] border-b border-slate-700">{renderRows()}</tbody>
+                <tbody className="text-sm text-white border-b border-slate-700">{renderRows()}</tbody>
               </table>
             </div>
 
@@ -293,9 +293,9 @@ const Category = () => {
           } z-[999] top-0 transition-all duration-500`}
         >
           <div className="w-full pl-5">
-            <div className="bg-[#6a5fdf] h-screen lg:h-auto px-3 py-2 lg:rounded-md text-[#d0d2d6]">
+            <div className="bg-[#6a5fdf] h-screen lg:h-auto px-3 py-2 lg:rounded-md text-white">
               <div className="flex justify-between items-center mb-4">
-                <h1 className="w-full text-center font-semibold text-xl mb-4 text-[#d0d2d6]">
+                <h1 className="w-full text-center font-semibold text-xl mb-4 text-white">
                   {editing ? "Modifier la catégorie" : "Ajouter Catégorie"}
                 </h1>
                 <button

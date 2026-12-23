@@ -123,8 +123,8 @@ const SellerList = ({ status }) => {
         />
 
         <div className="relative overflow-x-auto mt-5">
-          <table className="w-full text-left text-sm text-[#d0d2d6]">
-            <thead className="text-sm uppercase text-[#d0d2d6] border-b border-slate-700">
+          <table className="w-full text-left text-sm text-white">
+            <thead className="text-sm uppercase text-white border-b border-slate-700">
               <tr>
                 {columns.map((column) => (
                   <th key={column} scope="col" className="px-4 py-3">

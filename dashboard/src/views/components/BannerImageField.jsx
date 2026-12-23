@@ -69,7 +69,7 @@ const BannerImageField = ({ currentUrl, file, onChange, disabled = false, requir
           aria-invalid={Boolean(message)}
         />
       </label>
-      <p id={`${id}-hint`} className={`mt-1 text-xs ${dark ? "text-[#d0d2d6]" : "text-[#4b5563]"}`}>
+      <p id={`${id}-hint`} className={`mt-1 text-xs ${dark ? "text-white" : "text-[#4b5563]"}`}>
         JPEG, PNG, WebP ou GIF, 5 Mo maximum. L'image est recadrée au format {BANNER_SIZE.width} × {BANNER_SIZE.height}{" "}
         (8:3) : gardez le sujet au centre et évitez le texte près des bords.
       </p>

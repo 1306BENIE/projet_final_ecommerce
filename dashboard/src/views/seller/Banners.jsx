@@ -19,7 +19,7 @@ import { OverrideStyle } from "../../utils/utils";
 
 const EMPTY_FORM = { title: "", product: null, image: null };
 const inputClass =
-  "w-full px-4 py-2 focus:border-indigo-300 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]";
+  "w-full px-4 py-2 focus:border-indigo-300 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-white";
 
 // Recherche parmi SES produits (le serveur filtre sur la session).
 const loadOwnProducts = async (search) => {
@@ -111,7 +111,7 @@ const Banners = () => {
       <h1 className="text-[20px] font-bold mb-3">Bannières de la boutique</h1>
 
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,420px)_minmax(0,1fr)] gap-5">
-        <section aria-labelledby="banner-form-title" className="p-4 bg-[#6a5fdf] rounded-md text-[#d0d2d6] h-fit">
+        <section aria-labelledby="banner-form-title" className="p-4 bg-[#6a5fdf] rounded-md text-white h-fit">
           <h2 id="banner-form-title" className="text-lg font-semibold mb-1">
             {editing ? "Modifier la bannière" : "Proposer une bannière"}
           </h2>
@@ -172,7 +172,7 @@ const Banners = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="min-w-[180px] bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-5 py-2 font-medium disabled:opacity-70"
+                  className="min-w-[180px] bg-red-600 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-5 py-2 font-medium disabled:opacity-70"
                 >
                   {saving ? (
                     <PropagateLoader color="#fff" size={8} cssOverride={OverrideStyle} />
@@ -192,7 +192,7 @@ const Banners = () => {
           )}
         </section>
 
-        <section aria-labelledby="banner-list-title" className="p-4 bg-[#6a5fdf] rounded-md text-[#d0d2d6]">
+        <section aria-labelledby="banner-list-title" className="p-4 bg-[#6a5fdf] rounded-md text-white">
           <h2 id="banner-list-title" className="text-lg font-semibold mb-4">
             Mes bannières
           </h2>

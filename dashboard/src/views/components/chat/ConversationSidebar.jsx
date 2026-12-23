@@ -54,7 +54,7 @@ const ConversationSidebar = ({ title, items, activeId, status, error, onRetry, e
                 {item.unread > 0 && (
                   <span
                     aria-hidden="true"
-                    className="min-w-[20px] h-[20px] px-1 rounded-full bg-red-500 text-xs font-bold flex items-center justify-center"
+                    className="min-w-[20px] h-[20px] px-1 rounded-full bg-red-600 text-xs font-bold flex items-center justify-center"
                   >
                     {item.unread > 99 ? "99+" : item.unread}
                   </span>

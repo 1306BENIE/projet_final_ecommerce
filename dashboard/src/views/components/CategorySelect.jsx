@@ -87,8 +87,8 @@ const CategorySelect = ({ id, value, onChange, disabled = false }) => {
         <button
           type="button"
           onClick={() => choose(category)}
-          className={`w-full text-left px-4 py-2 hover:bg-indigo-500 hover:text-white ${
-            value?._id === category._id ? "bg-indigo-500 text-white" : ""
+          className={`w-full text-left px-4 py-2 hover:bg-indigo-600 hover:text-white ${
+            value?._id === category._id ? "bg-indigo-600 text-white" : ""
           }`}
         >
           {category.name}
@@ -106,13 +106,13 @@ const CategorySelect = ({ id, value, onChange, disabled = false }) => {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className="w-full text-left px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6] disabled:opacity-60"
+        className="w-full text-left px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-white disabled:opacity-60"
       >
         {value?.name || "-- Choisir une catégorie --"}
       </button>
 
       {open && (
-        <div className="absolute top-[101%] left-0 z-20 w-full bg-[#475569] rounded-md shadow-lg text-[#d0d2d6]">
+        <div className="absolute top-[101%] left-0 z-20 w-full bg-[#475569] rounded-md shadow-lg text-white">
           <div className="p-2">
             <input
               ref={searchRef}
