@@ -1,12 +1,7 @@
-import { useEffect } from "react";
+import useSeo from "./useSeo";
 
-const SITE = "Easy Shop";
-
-// Titre de l'onglet : « Basket Running | Easy Shop ».
-const useDocumentTitle = (title) => {
-  useEffect(() => {
-    document.title = title ? `${title} | ${SITE}` : SITE;
-  }, [title]);
-};
+// Titre de l'onglet (« Basket Running | Easy Shop ») et métadonnées de la page.
+// options : voir useSeo (description, noindex, jsonLd...).
+const useDocumentTitle = (title, options = {}) => useSeo({ title, ...options });
 
 export default useDocumentTitle;

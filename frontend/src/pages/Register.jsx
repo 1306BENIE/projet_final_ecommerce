@@ -19,7 +19,7 @@ const validate = ({ name, email, password, confirmation }) => ({
 });
 
 const Register = () => {
-  useDocumentTitle("Créer un compte");
+  useDocumentTitle("Créer un compte", { noindex: true });
   const dispatch = useDispatch();
   const [params] = useSearchParams();
   const redirect = safeRedirect(params.get("redirect"));

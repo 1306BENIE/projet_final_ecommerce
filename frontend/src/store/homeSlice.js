@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import api, { errorPayload } from "../api/api";
 
-// Catégories (en-tête, accueil, filtres) et blocs de la page d'accueil.
+// Catégories (en-tête, accueil, filtres), bannières et blocs de la page d'accueil.
 
 export const get_categories = createAsyncThunk(
   "home/get_categories",
@@ -28,6 +28,17 @@ export const get_sections = createAsyncThunk("home/get_sections", async (_, { re
   }
 });
 
+// Carrousel de l'accueil : bannières approuvées par l'admin. Un échec n'est
+// pas affiché : l'accueil montre alors son bandeau par défaut.
+export const get_banners = createAsyncThunk("home/get_banners", async (_, { rejectWithValue }) => {
+  try {
+    const { data } = await api.get("/home/banners");
+    return data.banners;
+  } catch (error) {
+    return rejectWithValue(errorPayload(error));
+  }
+});
+
 const homeSlice = createSlice({
   name: "home",
   initialState: {
@@ -37,6 +48,8 @@ const homeSlice = createSlice({
     sections: { featured: [], latest: [], topRated: [], discounted: [] },
     sectionsStatus: "idle",
     sectionsError: "",
+    banners: [],
+    bannersStatus: "idle", // idle | loading | succeeded | failed
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -65,6 +78,18 @@ const homeSlice = createSlice({
       .addCase(get_sections.rejected, (state, { payload }) => {
         state.sectionsStatus = "failed";
         state.sectionsError = payload?.error || "Impossible de charger les produits";
+      })
+
+      .addCase(get_banners.pending, (state) => {
+        state.bannersStatus = "loading";
+      })
+      .addCase(get_banners.fulfilled, (state, { payload }) => {
+        state.bannersStatus = "succeeded";
+        state.banners = payload;
+      })
+      .addCase(get_banners.rejected, (state) => {
+        state.bannersStatus = "failed";
+        state.banners = [];
       });
   },
 });

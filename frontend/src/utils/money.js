@@ -14,6 +14,8 @@ try {
   formatter = createFormatter("EUR");
 }
 
+// Code ISO de la devise réellement utilisée (données structurées des produits).
+export const CURRENCY = formatter.resolvedOptions().currency;
 export const CURRENCY_DIGITS = formatter.resolvedOptions().maximumFractionDigits;
 // Nombre d'unités mineures dans une unité (100 pour l'euro, 1 pour le franc CFA).
 export const MINOR_FACTOR = 10 ** CURRENCY_DIGITS;

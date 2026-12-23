@@ -78,7 +78,7 @@ const UnavailableItem = ({ product }) => {
 };
 
 const Wishlist = () => {
-  useDocumentTitle("Liste de souhaits");
+  useDocumentTitle("Liste de souhaits", { noindex: true });
   const dispatch = useDispatch();
   const { items, status, error } = useSelector((state) => state.wishlist);
 

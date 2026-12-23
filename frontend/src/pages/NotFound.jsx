@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 
 const NotFound = () => {
-  useDocumentTitle("Page introuvable");
+  useDocumentTitle("Page introuvable", { noindex: true });
   return (
     <div className="page flex flex-col items-center gap-4 py-24 text-center">
       <p className="text-6xl font-bold text-brand">404</p>

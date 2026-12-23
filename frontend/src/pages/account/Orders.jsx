@@ -51,7 +51,7 @@ const OrderRow = ({ order }) => (
 
 // Historique des commandes du client, de la plus récente à la plus ancienne.
 const Orders = () => {
-  useDocumentTitle("Mes commandes");
+  useDocumentTitle("Mes commandes", { noindex: true });
   const dispatch = useDispatch();
   const [params, setParams] = useSearchParams();
   const page = Math.max(Number.parseInt(params.get("page"), 10) || 1, 1);

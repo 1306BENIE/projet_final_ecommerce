@@ -1,21 +1,25 @@
+import { lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import RequireAuth from "./components/auth/RequireAuth";
 import Home from "./pages/Home";
-import Shop from "./pages/Shop";
-import ProductDetails from "./pages/ProductDetails";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Cart from "./pages/Cart";
-import Checkout from "./pages/Checkout";
-import AccountLayout from "./pages/account/AccountLayout";
-import Overview from "./pages/account/Overview";
-import Wishlist from "./pages/account/Wishlist";
-import Orders from "./pages/account/Orders";
-import OrderDetails from "./pages/account/OrderDetails";
-import ChangePassword from "./pages/account/ChangePassword";
-import Messages from "./pages/account/Messages";
-import NotFound from "./pages/NotFound";
+
+// L'accueil est dans le paquet principal (première page vue) ; les autres pages
+// sont chargées à la demande : le premier affichage télécharge moins de code.
+const Shop = lazy(() => import("./pages/Shop"));
+const ProductDetails = lazy(() => import("./pages/ProductDetails"));
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const AccountLayout = lazy(() => import("./pages/account/AccountLayout"));
+const Overview = lazy(() => import("./pages/account/Overview"));
+const Wishlist = lazy(() => import("./pages/account/Wishlist"));
+const Orders = lazy(() => import("./pages/account/Orders"));
+const OrderDetails = lazy(() => import("./pages/account/OrderDetails"));
+const ChangePassword = lazy(() => import("./pages/account/ChangePassword"));
+const Messages = lazy(() => import("./pages/account/Messages"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const App = () => (
   <BrowserRouter>

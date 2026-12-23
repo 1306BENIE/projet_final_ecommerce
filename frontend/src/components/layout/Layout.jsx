@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Toaster } from "sonner";
@@ -47,7 +47,16 @@ const Layout = () => {
       </a>
       <Header />
       <main id="contenu" className="flex-1">
-        <Outlet />
+        {/* Page chargée à la demande : en-tête et pied de page restent affichés. */}
+        <Suspense
+          fallback={
+            <div className="page py-20 text-center text-slate-500" role="status">
+              Chargement…
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <Toaster position="top-center" richColors closeButton />

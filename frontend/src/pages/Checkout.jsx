@@ -65,7 +65,7 @@ const Summary = ({ cart, summary }) => (
 );
 
 const Checkout = () => {
-  useDocumentTitle("Commander");
+  useDocumentTitle("Commander", { noindex: true });
   const dispatch = useDispatch();
   const { data, status, error } = useSelector((state) => state.order.checkout);
   const { field, submit, submitting, serverError, setValues } = useForm(EMPTY);

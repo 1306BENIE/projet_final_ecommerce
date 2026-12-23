@@ -47,7 +47,15 @@ const Shop = () => {
     categories.find((c) => c.slug === params.category)?.name ||
     (category?.slug === params.category ? category.name : "");
   const title = params.q ? `Résultats pour « ${params.q} »` : categoryName || "Boutique";
-  useDocumentTitle(title);
+  // Adresse canonique : la catégorie seule (tri, prix et pages ne créent pas
+  // de nouvelles pages pour les moteurs de recherche) ; une recherche n'est pas indexée.
+  useDocumentTitle(title, {
+    path: params.category ? `/shop?category=${params.category}` : "/shop",
+    description: categoryName
+      ? `${categoryName} : comparez les prix et les avis des boutiques locales sur Easy Shop.`
+      : "Tous les produits des boutiques locales : filtrez par catégorie, prix et note.",
+    noindex: Boolean(params.q),
+  });
 
   // Forme fonctionnelle : part toujours de l'URL du moment (le curseur de prix
   // applique son filtre avec un léger délai).

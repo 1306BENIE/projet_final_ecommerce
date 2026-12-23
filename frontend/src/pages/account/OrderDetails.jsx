@@ -60,7 +60,7 @@ const OrderDetails = () => {
   const [pollState, setPollState] = useState({ id, count: 0 });
   const polls = pollState.id === id ? pollState.count : 0;
   const celebrated = useRef(false);
-  useDocumentTitle(`Commande n° ${orderNumber(id)}`);
+  useDocumentTitle(`Commande n° ${orderNumber(id)}`, { noindex: true });
 
   useEffect(() => {
     dispatch(get_order(id));
