@@ -21,7 +21,7 @@ const Field = ({ label, children }) => (
 
 const Message = ({ children }) => (
   <div className="px-2 lg:px-7 pt-5">
-    <div className="w-full p-6 bg-[#6a5fdf] rounded-md text-center text-[#d0d2d6]">{children}</div>
+    <div className="w-full p-6 bg-[#6a5fdf] rounded-md text-center text-white">{children}</div>
   </div>
 );
 
@@ -66,7 +66,7 @@ const OrdersDetails = () => {
         </Link>
       </div>
 
-      <div className="w-full p-4 bg-[#6a5fdf] rounded-md text-[#d0d2d6] flex flex-col gap-4">
+      <div className="w-full p-4 bg-[#6a5fdf] rounded-md text-white flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p>Passée le {formatDateTime(order.createdAt)}</p>
           <StatusBadge statuses={ORDER_STATUS} status={order.status} />

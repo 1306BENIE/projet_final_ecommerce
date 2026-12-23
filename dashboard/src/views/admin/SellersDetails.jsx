@@ -85,7 +85,7 @@ const SellersDetails = () => {
   if (sellerError) {
     return (
       <div className="px-2 lg:px-7 pt-5">
-        <div className="w-full p-6 bg-[#6a5fdf] rounded-md text-center text-[#d0d2d6]">
+        <div className="w-full p-6 bg-[#6a5fdf] rounded-md text-center text-white">
           <p className="mb-2">{sellerError}</p>
           <button type="button" onClick={() => setReloadKey((k) => k + 1)} className="underline font-semibold">
             Réessayer
@@ -97,7 +97,7 @@ const SellersDetails = () => {
   if (sellerLoading || !seller) {
     return (
       <div className="px-2 lg:px-7 pt-5">
-        <div className="w-full p-6 bg-[#6a5fdf] rounded-md text-center text-[#d0d2d6]">Chargement du vendeur…</div>
+        <div className="w-full p-6 bg-[#6a5fdf] rounded-md text-center text-white">Chargement du vendeur…</div>
       </div>
     );
   }
@@ -122,7 +122,7 @@ const SellersDetails = () => {
         </div>
       </div>
 
-      <div className="w-full p-4 bg-[#6a5fdf] rounded-md text-[#d0d2d6]">
+      <div className="w-full p-4 bg-[#6a5fdf] rounded-md text-white">
         <div className="w-full flex flex-wrap">
           <div className="w-full md:w-3/12 flex justify-center items-start py-3">
             <img
@@ -200,7 +200,7 @@ const SellersDetails = () => {
                   title={blocked ? "Le vendeur doit d'abord renseigner sa boutique" : undefined}
                   onClick={() => askConfirmation(action)}
                   className={`px-6 py-2 rounded-md text-white disabled:opacity-50 ${
-                    action.status === "active" ? "bg-green-600 hover:bg-green-700" : "bg-red-600 hover:bg-red-700"
+                    action.status === "active" ? "bg-green-700 hover:bg-green-800" : "bg-red-600 hover:bg-red-700"
                   }`}
                 >
                   {action.label}

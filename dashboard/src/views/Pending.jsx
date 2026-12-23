@@ -34,7 +34,7 @@ const Pending = () => {
 
   return (
     <div className="px-2 lg:px-7 pt-5">
-      <div className="max-w-[640px] mx-auto p-6 bg-[#6a5fdf] text-[#d0d2d6] rounded-md">
+      <div className="max-w-[640px] mx-auto p-6 bg-[#6a5fdf] text-white rounded-md">
         <h1 className="text-xl font-semibold mb-3">Compte en attente de validation</h1>
         <p className="mb-4">
           Merci pour votre inscription{userInfo?.name ? `, ${userInfo.name}` : ""}. Un administrateur doit valider votre
@@ -56,7 +56,7 @@ const Pending = () => {
         </ol>
 
         <div className="flex flex-wrap gap-3">
-          <Link to="/seller/dashboard/profile" className="bg-red-500 text-white rounded-md px-5 py-2">
+          <Link to="/seller/dashboard/profile" className="bg-red-600 text-white rounded-md px-5 py-2">
             {hasShop ? "Voir mon profil" : "Compléter mon profil"}
           </Link>
           <button

@@ -11,6 +11,7 @@ const ChatSeller = lazy(() => import("../../views/admin/ChatSeller"));
 const OrdersDetails = lazy(() => import("../../views/admin/OrdersDetails"));
 const Reviews = lazy(() => import("../../views/admin/Reviews"));
 const AnalyticsPage = lazy(() => import("../../views/analytics/AnalyticsPage"));
+const AdminBanners = lazy(() => import("../../views/admin/Banners"));
 
 const adminRoutes = [
   {
@@ -21,6 +22,11 @@ const adminRoutes = [
   {
     path: "admin/dashboard/analytics",
     element: <AnalyticsPage scope="platform" />,
+    role: "admin",
+  },
+  {
+    path: "admin/dashboard/banners",
+    element: <AdminBanners />,
     role: "admin",
   },
 

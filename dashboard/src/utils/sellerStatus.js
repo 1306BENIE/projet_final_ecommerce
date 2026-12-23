@@ -1,7 +1,7 @@
 // Libellés et couleurs des statuts vendeur, partagés par les écrans admin et vendeur.
 export const SELLER_STATUS = {
   pending: { label: "En attente", badge: "bg-yellow-500 text-black" },
-  active: { label: "Actif", badge: "bg-green-600 text-white" },
+  active: { label: "Actif", badge: "bg-green-700 text-white" },
   deactive: { label: "Désactivé", badge: "bg-red-600 text-white" },
 };
 
