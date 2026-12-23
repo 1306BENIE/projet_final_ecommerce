@@ -106,9 +106,13 @@ const Home = () => {
       </div>
     );
   }
+  // Le bandeau par défaut porte le titre de la page ; sans lui, un titre
+  // réservé aux lecteurs d'écran garde un h1 unique sur l'accueil.
+  const heroShown = banners.length === 0 && !bannersLoading;
 
   return (
     <>
+      {!heroShown && <h1 className="sr-only">Easy Shop : les boutiques locales près de chez vous</h1>}
       {top}
 
       <section className="page mt-16" aria-labelledby="titre-categories">

@@ -40,7 +40,7 @@ const ConversationList = ({ conversations, activeId }) => (
             {conversation.unread > 0 && (
               <span
                 aria-hidden="true"
-                className="flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white"
+                className="flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-red-600 px-1 text-xs font-bold text-white"
               >
                 {conversation.unread > 99 ? "99+" : conversation.unread}
               </span>

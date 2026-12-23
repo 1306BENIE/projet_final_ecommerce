@@ -17,7 +17,7 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 const controlClass =
-  "flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-md hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-md hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 // Carrousel de l'accueil, selon le modèle « carrousel à rotation automatique »
 // du W3C (WAI-ARIA APG) :
@@ -70,7 +70,7 @@ const BannerCarousel = ({ banners }) => {
       <div className="relative overflow-hidden rounded-xl bg-slate-100">
         {/* Contrôles d'abord dans l'ordre de tabulation (recommandation APG). */}
         {count > 1 && (
-          <div className="absolute bottom-3 left-3 z-10 flex gap-2">
+          <div className="absolute bottom-2 left-2 z-10 flex gap-2 sm:bottom-3 sm:left-3">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
@@ -128,23 +128,25 @@ const BannerCarousel = ({ banners }) => {
 
         {count > 1 && (
           <>
+            {/* Flèches masquées sur petit écran (carrousel trop bas pour trois
+                boutons) : les points et le glissement au doigt les remplacent. */}
             <button
               type="button"
               onClick={() => go(index - 1)}
               aria-label="Offre précédente"
-              className={`${controlClass} absolute left-3 top-1/2 z-10 -translate-y-1/2`}
+              className={`${controlClass} absolute left-3 top-1/2 z-10 hidden -translate-y-1/2 sm:flex`}
             >
-              <FiChevronLeft aria-hidden="true" className="text-xl" />
+              <FiChevronLeft aria-hidden="true" className="text-lg sm:text-xl" />
             </button>
             <button
               type="button"
               onClick={() => go(index + 1)}
               aria-label="Offre suivante"
-              className={`${controlClass} absolute right-3 top-1/2 z-10 -translate-y-1/2`}
+              className={`${controlClass} absolute right-3 top-1/2 z-10 hidden -translate-y-1/2 sm:flex`}
             >
-              <FiChevronRight aria-hidden="true" className="text-xl" />
+              <FiChevronRight aria-hidden="true" className="text-lg sm:text-xl" />
             </button>
-            <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1 rounded-full bg-slate-900/50 px-2 py-1">
+            <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 sm:bottom-3 gap-1 rounded-full bg-slate-900/50 px-2 py-1">
               {banners.map((banner, i) => (
                 <button
                   key={banner._id}

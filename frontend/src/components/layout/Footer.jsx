@@ -54,7 +54,7 @@ const Footer = () => {
           </nav>
         )}
       </div>
-      <p className="border-t border-slate-200 py-5 text-center text-sm text-slate-500">
+      <p className="border-t border-slate-200 py-5 text-center text-sm text-slate-600">
         © {YEAR} Easy Shop. Tous droits réservés.
       </p>
     </footer>

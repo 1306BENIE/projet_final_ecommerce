@@ -54,7 +54,7 @@ const PriceFilter = ({ range, minPrice, maxPrice, onCommit }) => {
             className="my-4 h-1.5 w-full rounded-full"
             style={{
               ...props.style,
-              background: getTrackBackground({ values, colors: ["#e2e8f0", "#059473", "#e2e8f0"], min: low, max: high }),
+              background: getTrackBackground({ values, colors: ["#e2e8f0", "#047a5f", "#e2e8f0"], min: low, max: high }),
             }}
           >
             {children}

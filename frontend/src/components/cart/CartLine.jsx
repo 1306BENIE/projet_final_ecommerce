@@ -59,7 +59,7 @@ const CartLine = ({ item }) => {
               <>
                 {" "}
                 <span className="sr-only">au lieu de</span>
-                <del className="text-slate-400">{formatMoney(product.price)}</del>
+                <del className="text-slate-500">{formatMoney(product.price)}</del>
               </>
             )}
           </p>
@@ -86,7 +86,7 @@ const CartLine = ({ item }) => {
         {!blocked &&
           (issue === "insufficient_stock" ? (
             // Hors total tant que la quantité n'est pas corrigée.
-            <p className="w-28 text-right font-bold text-slate-400 line-through">{formatMoney(lineTotal)}</p>
+            <p className="w-28 text-right font-bold text-slate-500 line-through">{formatMoney(lineTotal)}</p>
           ) : (
             <p className="w-28 text-right font-bold text-slate-800">{formatMoney(lineTotal)}</p>
           ))}

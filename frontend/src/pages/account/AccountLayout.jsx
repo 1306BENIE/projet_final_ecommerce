@@ -42,7 +42,7 @@ const AccountLayout = () => {
                       <Icon aria-hidden="true" />
                       {label}
                       {unread && unreadTotal > 0 && (
-                        <span className="ml-auto rounded-full bg-red-500 px-2 text-xs font-bold text-white">
+                        <span className="ml-auto rounded-full bg-red-600 px-2 text-xs font-bold text-white">
                           <span aria-hidden="true">{unreadTotal > 99 ? "99+" : unreadTotal}</span>
                           <span className="sr-only">, {unreadLabel(unreadTotal)}</span>
                         </span>

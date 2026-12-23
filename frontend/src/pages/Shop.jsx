@@ -100,6 +100,8 @@ const Shop = () => {
         </div>
 
         <div ref={resultsRef} className="min-w-0 flex-1 scroll-mt-4">
+          {/* Titre de section pour les cartes produit (h3) : ordre des titres respecté. */}
+          <h2 className="sr-only">Résultats</h2>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 px-4 py-3">
             <p className="font-medium text-slate-600" aria-live="polite">
               {loading && "Recherche…"}

@@ -71,7 +71,7 @@ const Info = ({ product, onShowReviews }) => {
 
       <dl className="grid grid-cols-[8rem_1fr] gap-y-3 border-y border-slate-200 py-5 text-slate-600">
         <dt className="font-semibold text-slate-800">Disponibilité</dt>
-        <dd className={inStock ? "font-semibold text-green-600" : "font-semibold text-red-600"}>
+        <dd className={inStock ? "font-semibold text-green-700" : "font-semibold text-red-600"}>
           {inStock ? `En stock (${product.stock})` : "Rupture de stock"}
         </dd>
         <dt className="font-semibold text-slate-800">Marque</dt>

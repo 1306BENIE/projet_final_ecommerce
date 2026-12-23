@@ -18,7 +18,7 @@ const IconLink = ({ to, icon: Icon, label, count, countLabel = (n) => plural(n, 
     {count > 0 && (
       <span
         aria-hidden="true"
-        className="absolute -right-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white"
+        className="absolute -right-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-red-600 px-1 text-xs font-bold text-white"
       >
         {count > 99 ? "99+" : count}
       </span>

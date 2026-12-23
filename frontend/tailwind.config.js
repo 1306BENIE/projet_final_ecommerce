@@ -5,7 +5,7 @@ export default {
     extend: {
       colors: {
         // Vert de la charte de la boutique (repris du projet de référence).
-        brand: { DEFAULT: "#059473", dark: "#047a5f", light: "#dbf3ed" },
+        brand: { DEFAULT: "#047a5f", dark: "#03644d", light: "#dbf3ed" },
       },
     },
   },
