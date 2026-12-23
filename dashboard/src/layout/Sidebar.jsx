@@ -39,7 +39,8 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
         } w-screen h-screen bg-[#8cbce780] top-0 left-0 z-10`}
       ></div>
 
-      <div
+      <aside
+        aria-label="Barre latérale"
         className={`w-[260px] fixed bg-[#e6e7fb] z-50 top-0 h-screen shadow-[0_0_15px_0_rgba(34_41_47_/_5%)] transition-all
           ${showSidebar ? "left-0" : "-left-[260px] lg:left-0"}`}
       >
@@ -48,17 +49,18 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
             <img
               className="w-full h-full"
               src="/images/logo.png"
-              alt="Logo"
+              alt="Easy Shop, tableau de bord"
             />
           </Link>
         </div>
 
-        <div className="px-[16px]">
+        <nav aria-label="Menu principal" className="px-[16px]">
           <ul>
             {allNav.map((nav, i) => (
               <li key={i}>
                 <Link
                   to={nav.path}
+                  aria-current={pathname === nav.path ? "page" : undefined}
                   className={`${
                     pathname === nav.path
                       ? "bg-blue-600 shadow-indigo-500/50 text-white duration-500"
@@ -69,7 +71,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
                   <span>{nav.icon}</span>
                   <span>{nav.title}</span>
                   {badges[nav.path] > 0 && (
-                    <span className="ml-auto min-w-[20px] h-[20px] px-1 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">
+                    <span className="ml-auto min-w-[20px] h-[20px] px-1 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center">
                       <span aria-hidden="true">{badges[nav.path] > 99 ? "99+" : badges[nav.path]}</span>
                       <span className="sr-only">{unreadLabel(badges[nav.path])}</span>
                     </span>
@@ -91,8 +93,8 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
               </button>
             </li>
           </ul>
-        </div>
-      </div>
+        </nav>
+      </aside>
     </div>
   );
 };

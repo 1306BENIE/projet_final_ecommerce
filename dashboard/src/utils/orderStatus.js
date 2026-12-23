@@ -3,16 +3,16 @@
 // Paiement de la commande entière (confirmé par Stripe, côté serveur).
 export const ORDER_STATUS = {
   pending_payment: { label: "En attente de paiement", badge: "bg-yellow-500 text-black" },
-  paid: { label: "Payée", badge: "bg-green-600 text-white" },
+  paid: { label: "Payée", badge: "bg-green-700 text-white" },
   cancelled: { label: "Annulée", badge: "bg-slate-600 text-white" },
 };
 
 // Préparation de la partie d'une boutique, dans l'ordre.
 export const SHOP_STATUS = {
   pending: { label: "À préparer", badge: "bg-yellow-500 text-black" },
-  processing: { label: "En préparation", badge: "bg-sky-600 text-white" },
+  processing: { label: "En préparation", badge: "bg-sky-700 text-white" },
   shipped: { label: "Expédiée", badge: "bg-indigo-800 text-white" },
-  delivered: { label: "Livrée", badge: "bg-green-600 text-white" },
+  delivered: { label: "Livrée", badge: "bg-green-700 text-white" },
 };
 
 // Étapes que le vendeur peut atteindre depuis chaque statut (jamais de retour en arrière).

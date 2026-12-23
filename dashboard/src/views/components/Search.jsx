@@ -1,7 +1,7 @@
 import React from "react";
 
 const inputClass =
-  "px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]";
+  "px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-white";
 
 // Barre de liste : nombre d'éléments par page + recherche.
 // label : nom des éléments listés, pour les libellés accessibles ("produits", "commandes"...).

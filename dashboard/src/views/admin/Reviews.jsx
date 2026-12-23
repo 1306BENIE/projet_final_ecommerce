@@ -11,7 +11,7 @@ import { formatDateTime } from "../../utils/orderStatus";
 const SHOP_URL = (process.env.REACT_APP_SHOP_URL || "http://localhost:3001").replace(/\/$/, "");
 const COLUMNS = ["Date", "Produit", "Client", "Note", "Commentaire", "Action"];
 const inputClass =
-  "px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]";
+  "px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-white";
 
 const Stars = ({ value }) => (
   <span role="img" aria-label={`${value} sur 5`} title={`${value} sur 5`} className="inline-flex gap-0.5 text-amber-300">
@@ -105,7 +105,7 @@ const Reviews = () => {
             onClick={() => setToDelete(review)}
             aria-label={`Supprimer l'avis de ${review.authorName}`}
             title="Supprimer l'avis"
-            className="inline-flex p-[6px] bg-red-500 rounded hover:shadow-lg hover:shadow-red-500/50"
+            className="inline-flex p-[6px] bg-red-600 rounded hover:shadow-lg hover:shadow-red-500/50"
           >
             <FaTrash />
           </button>
@@ -153,8 +153,8 @@ const Reviews = () => {
         </div>
 
         <div className="relative overflow-x-auto mt-5">
-          <table className="w-full text-left text-sm text-[#d0d2d6]">
-            <thead className="text-sm uppercase text-[#d0d2d6] border-b border-slate-700">
+          <table className="w-full text-left text-sm text-white">
+            <thead className="text-sm uppercase text-white border-b border-slate-700">
               <tr>
                 {COLUMNS.map((column) => (
                   <th key={column} scope="col" className="px-4 py-3">

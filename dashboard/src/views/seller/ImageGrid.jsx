@@ -34,7 +34,7 @@ const ImageGrid = ({ images, max, onAdd, onReplace, onRemove, busyKey = null, di
   };
 
   return (
-    <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-3 sm:gap-4 w-full text-[#d0d2d6] mb-4">
+    <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-3 sm:gap-4 w-full text-white mb-4">
       {images.map((image, index) => {
         const inputId = `replace-image-${image.key}`;
         const busy = busyKey === image.key;

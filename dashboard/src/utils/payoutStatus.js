@@ -1,7 +1,7 @@
 // Libellés et couleurs des demandes de retrait, partagés par les écrans vendeur et admin.
 export const PAYOUT_STATUS = {
   pending: { label: "En attente", badge: "bg-yellow-500 text-black" },
-  paid: { label: "Versée", badge: "bg-green-600 text-white" },
+  paid: { label: "Versée", badge: "bg-green-700 text-white" },
   rejected: { label: "Refusée", badge: "bg-slate-600 text-white" },
 };
 

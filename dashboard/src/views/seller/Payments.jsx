@@ -21,7 +21,7 @@ const CURRENCY_SYMBOL =
     .find((part) => part.type === "currency")?.value || CURRENCY;
 
 const COLUMNS = ["Demandée le", "Montant", "Statut", "Détails", "Traitée le"];
-const panel = "bg-[#6a5fdf] text-[#d0d2d6] rounded-md p-5";
+const panel = "bg-[#6a5fdf] text-white rounded-md p-5";
 const button =
   "rounded-md px-5 py-2 font-medium text-white disabled:cursor-not-allowed disabled:opacity-60 hover:shadow-md";
 
@@ -51,7 +51,7 @@ const StripeAccount = ({ stripe, busy, onConnect, onRefresh }) => {
   if (stripe.ready) {
     return (
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <span className="px-2 py-0.5 rounded bg-green-600 text-white font-semibold">Prêt pour les virements</span>
+        <span className="px-2 py-0.5 rounded bg-green-700 text-white font-semibold">Prêt pour les virements</span>
         <span>Vos retraits peuvent être versés directement sur votre compte Stripe.</span>
       </div>
     );
@@ -133,7 +133,7 @@ const RequestForm = ({ balance, minAmount, busy, onSubmit }) => {
           disabled={!canWithdraw || busy === "request"}
           aria-invalid={Boolean(error)}
           aria-describedby={`${id}-help${error ? ` ${id}-error` : ""}`}
-          className="px-4 py-2 flex-1 min-w-[140px] focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6] disabled:opacity-60"
+          className="px-4 py-2 flex-1 min-w-[140px] focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-white disabled:opacity-60"
         />
         <button
           type="button"
@@ -146,7 +146,7 @@ const RequestForm = ({ balance, minAmount, busy, onSubmit }) => {
         >
           Tout retirer
         </button>
-        <button type="submit" disabled={!canWithdraw || busy === "request"} className={`${button} bg-red-500`}>
+        <button type="submit" disabled={!canWithdraw || busy === "request"} className={`${button} bg-red-600`}>
           {busy === "request" ? "Envoi…" : "Envoyer la demande"}
         </button>
       </div>

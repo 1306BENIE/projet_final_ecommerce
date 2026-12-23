@@ -81,10 +81,10 @@ const EditProduct = () => {
 
   const header = (
     <div className="flex justify-between items-center pb-4">
-      <h1 className="font-semibold text-lg text-[#d0d2d6]">Modifier le produit</h1>
+      <h1 className="font-semibold text-lg text-white">Modifier le produit</h1>
       <Link
         to="/seller/dashboard/products"
-        className="px-7 py-2 my-2 rounded-md text-white hover:shadow-lg bg-blue-500 hover:shadow-blue-500/50"
+        className="px-7 py-2 my-2 rounded-md text-white hover:shadow-lg bg-blue-600 hover:shadow-blue-500/50"
       >
         Mes produits
       </Link>
@@ -94,7 +94,7 @@ const EditProduct = () => {
   let content;
   if (productError) {
     content = (
-      <div className="py-10 text-center text-[#d0d2d6]">
+      <div className="py-10 text-center text-white">
         <p className="mb-2">{productError}</p>
         <button type="button" onClick={() => setReloadKey((k) => k + 1)} className="underline font-semibold">
           Réessayer
@@ -102,14 +102,14 @@ const EditProduct = () => {
       </div>
     );
   } else if (productLoading || !product) {
-    content = <p className="py-10 text-center text-[#d0d2d6]">Chargement du produit…</p>;
+    content = <p className="py-10 text-center text-white">Chargement du produit…</p>;
   } else {
     content = (
       <form onSubmit={submit} noValidate>
         <ProductFields form={form} setForm={setForm} disabled={saving} />
 
-        <h2 className="text-[#d0d2d6] font-semibold mb-1">Images</h2>
-        <p className="text-[#d0d2d6] text-xs mb-3">
+        <h2 className="text-white font-semibold mb-1">Images</h2>
+        <p className="text-white text-xs mb-3">
           Les changements d'images sont enregistrés immédiatement. Cliquez sur une image pour la remplacer.
         </p>
         <ImageGrid
@@ -126,7 +126,7 @@ const EditProduct = () => {
         <button
           type="submit"
           disabled={saving}
-          className="bg-red-500 w-[280px] hover:shadow-red-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3 disabled:opacity-70"
+          className="bg-red-600 w-[280px] hover:shadow-red-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3 disabled:opacity-70"
         >
           {saving ? <PropagateLoader color="#fff" cssOverride={OverrideStyle} /> : "Enregistrer les modifications"}
         </button>
