@@ -5,6 +5,7 @@ const { parseImageForm, removeTempFiles, slugify } = require("../../utiles/uploa
 const productModel = require("../../models/productModel");
 const reviewModel = require("../../models/reviewModel");
 const categoryModel = require("../../models/categoryModel");
+const { deleteBannersOfProduct } = require("../../services/banners");
 const { productFieldsSchema } = require("../../validators/productSchemas");
 
 const { MAX_IMAGES } = productModel.PRODUCT_LIMITS;
@@ -139,8 +140,13 @@ class productController {
   product_delete = async (req, res) => {
     const product = await productModel.findOneAndDelete(ownProduct(req));
     if (!product) return responseReturn(res, 404, { error: NOT_FOUND });
-    // Ses avis disparaissent avec lui (les commandes gardent leur copie du produit).
-    await Promise.all([destroyImages(product.images), reviewModel.deleteMany({ productId: product._id })]);
+    // Ses avis et ses bannières disparaissent avec lui (les commandes gardent
+    // leur copie du produit).
+    await Promise.all([
+      destroyImages(product.images),
+      reviewModel.deleteMany({ productId: product._id }),
+      deleteBannersOfProduct(product._id),
+    ]);
     return responseReturn(res, 200, { productId: product._id, message: "Produit supprimé" });
   };
 
