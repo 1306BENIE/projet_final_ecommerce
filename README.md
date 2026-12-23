@@ -136,6 +136,19 @@ L'admin voit les chiffres de toute la plateforme (`GET /api/admin/analytics`), c
 - **Fuseau horaire** : les jours, les semaines (du lundi) et les heures suivent `ANALYTICS_TIMEZONE` (`Africa/Abidjan` par défaut).
 - **Contenu** : chiffre d'affaires, commandes, panier moyen, articles vendus, clients, commission et gains nets ; courbe de la période et de la précédente ; taux de paiement abouti (payés / payés + abandonnés) ; statuts de préparation ; catégories et produits les plus vendus ; régions de livraison ; ventes par jour de la semaine et par heure ; histogramme des montants de commande ; nouveaux clients et clients fidèles ; délai moyen entre paiement et livraison ; avis ; stock faible (5 unités ou moins) ; retraits. L'admin a en plus le classement des boutiques et les inscriptions.
 
+### Bannières de l'accueil
+
+Le carrousel de l'accueil de la boutique (`GET /api/home/banners`) montre au plus 6 bannières **approuvées**, dans l'ordre choisi par l'admin et pendant leurs dates de diffusion.
+
+- **Vendeur** (`/api/seller/banners`) : propose une bannière (image, titre) vers **un de ses produits**, 3 au plus en attente ou diffusées. Toute modification la renvoie en validation.
+- **Admin** (`/api/admin/banners`) : approuve (ordre, dates de début et de fin, incluses), refuse ou retire avec un motif, et crée ses propres bannières vers un produit, une catégorie ou tout le catalogue, diffusées sans validation. Il approuve une **révision** précise : si le vendeur modifie sa bannière entre-temps, l'approbation est refusée.
+- **Règles** : jamais de lien externe ; l'image est recadrée au format 1600 × 600 par Cloudinary ; les dates suivent `ANALYTICS_TIMEZONE`. Une bannière dont la destination n'est plus visible (vendeur suspendu, catégorie supprimée) n'est plus montrée ; un produit supprimé emporte ses bannières.
+
+### Référencement et performances
+
+- `GET /api/sitemap.xml` : plan du site pour les moteurs de recherche (accueil, catalogue, catégories, produits visibles), construit avec `SHOP_URL`.
+- Les réponses de l'API sont compressées (gzip). Les catégories (5 min), les blocs de l'accueil et les bannières (1 min) sont mis en cache par le navigateur.
+
 ## Scripts utiles
 
 | Dossier | Commande | Rôle |
@@ -143,7 +156,7 @@ L'admin voit les chiffres de toute la plateforme (`GET /api/admin/analytics`), c
 | `backend` | `npm run dev` | API avec rechargement automatique (nodemon) |
 | `backend` | `npm start` | API sans rechargement |
 | `backend` | `npm run check` | Vérifie la syntaxe de tous les fichiers JS |
-| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier, commandes et paiement avec un faux Stripe, avis, chat et temps réel, gains et retraits des vendeurs, statistiques), sur une base MongoDB en mémoire |
+| `backend` | `npm test` | Tests de l'API (sécurité, vitrine, comptes clients, panier, commandes et paiement avec un faux Stripe, avis, chat et temps réel, gains et retraits des vendeurs, statistiques, bannières et plan du site), sur une base MongoDB en mémoire |
 | `backend` | `npm run reset:admin -- <email> <motDePasse>` | Réinitialise le mot de passe d'un admin |
 | `dashboard` | `npm start` | Serveur de développement React |
 | `dashboard` | `npm run lint` | Vérifie le code avec ESLint (0 avertissement toléré) |

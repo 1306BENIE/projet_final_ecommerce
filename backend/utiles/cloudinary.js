@@ -9,8 +9,9 @@ cloudinary.config({
 });
 
 // Envoie un fichier local vers Cloudinary. Renvoie l'URL HTTPS et l'identifiant.
-const uploadImage = async (filepath, folder) => {
-  const result = await cloudinary.uploader.upload(filepath, { folder });
+// options : réglages Cloudinary supplémentaires (ex. transformation à l'envoi).
+const uploadImage = async (filepath, folder, options = {}) => {
+  const result = await cloudinary.uploader.upload(filepath, { ...options, folder });
   return { url: result.secure_url, publicId: result.public_id };
 };
 
