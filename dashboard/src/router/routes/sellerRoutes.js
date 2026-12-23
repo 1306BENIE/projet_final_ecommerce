@@ -9,6 +9,7 @@ const DiscountProducts = lazy(() =>
 );
 const Orders = lazy(() => import("../../views/seller/Orders"));
 const Payments = lazy(() => import("../../views/seller/Payments"));
+const Banners = lazy(() => import("../../views/seller/Banners"));
 const AnalyticsPage = lazy(() => import("../../views/analytics/AnalyticsPage"));
 const SellerToCustomer = lazy(() =>
   import("../../views/seller/SellerToCustomer")
@@ -46,6 +47,12 @@ const sellerRoutes = [
   {
     path: "/seller/dashboard/edit-product/:productId",
     element: <EditProduct />,
+    role: "seller",
+    status: "active",
+  },
+  {
+    path: "/seller/dashboard/banners",
+    element: <Banners />,
     role: "seller",
     status: "active",
   },

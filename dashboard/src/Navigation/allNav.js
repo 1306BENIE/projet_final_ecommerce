@@ -3,7 +3,7 @@ import React from "react";
 import { AiOutlineDashboard, AiOutlineShoppingCart } from "react-icons/ai";
 import { BiCategory } from "react-icons/bi";
 import { FaUsers, FaUserTimes } from "react-icons/fa";
-import { MdPayment, MdInsights } from "react-icons/md";
+import { MdPayment, MdInsights, MdViewCarousel } from "react-icons/md";
 import { FaCodePullRequest } from "react-icons/fa6";
 import { IoIosChatbubbles } from "react-icons/io";
 import { IoAddSharp } from "react-icons/io5";
@@ -48,6 +48,13 @@ export const allNav = [
     icon: <MdRateReview />,
     role: "admin",
     path: "/admin/dashboard/reviews",
+  },
+  {
+    id: 21,
+    title: "Bannières",
+    icon: <MdViewCarousel />,
+    role: "admin",
+    path: "/admin/dashboard/banners",
   },
   {
     id: 4,
@@ -111,6 +118,13 @@ export const allNav = [
     icon: <MdViewList />,
     role: "seller",
     path: "/seller/dashboard/products",
+  },
+  {
+    id: 22,
+    title: "Bannières",
+    icon: <MdViewCarousel />,
+    role: "seller",
+    path: "/seller/dashboard/banners",
   },
   {
     id: 12,
