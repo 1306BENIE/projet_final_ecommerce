@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
+const compression = require("compression");
 const authRoute = require("./routes/authRoutes");
 const categoryRoute = require("./routes/dashboard/categoryRoutes");
 const productRoute = require("./routes/dashboard/productRoutes");
@@ -12,12 +13,16 @@ const paymentController = require("./controllers/paymentController");
 const chatRoute = require("./routes/dashboard/chatRoutes");
 const payoutRoute = require("./routes/dashboard/payoutRoutes");
 const analyticsRoute = require("./routes/dashboard/analyticsRoutes");
+const bannerRoute = require("./routes/dashboard/bannerRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 const { allowedOrigins } = require("./utiles/origins");
 
 const app = express();
 
 app.disable("x-powered-by");
+
+// Réponses compressées (gzip) : les listes de produits JSON pèsent 5 à 10 fois moins.
+app.use(compression());
 
 // Webhook Stripe AVANT express.json : la signature se vérifie sur le corps brut.
 // Pas de CORS ni de cookie ici : seul Stripe l'appelle, authentifié par la signature.
@@ -41,6 +46,7 @@ app.use("/api", orderRoute);
 app.use("/api", chatRoute);
 app.use("/api", payoutRoute);
 app.use("/api", analyticsRoute);
+app.use("/api", bannerRoute);
 
 app.use(notFound);
 app.use(errorHandler);
